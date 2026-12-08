@@ -328,7 +328,8 @@ that is not actionable. If you cannot quote the plan entry, don't report it.
 [`references/review-report.md`](references/review-report.md), naming the path
 `docs/reviews/<skill>-<YYYY-MM-DD>.md`. This skill does not write files; it
 produces the content and the session performs the write, so the read-only
-guarantee holds. Include the suppressions-honored and not-assessed sections.
+guarantee holds. Include the suppressions-honored and not-assessed sections. When the caller names where findings go (a pull request comment, an issue, a CI log),
+put the report there in that place's format and do not propose or name a `docs/reviews/` file.
 
 **References**, loaded on demand:
 - **[Force-replacement attributes](./references/force-new.md)** — which attributes are

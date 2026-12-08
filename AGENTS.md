@@ -294,7 +294,8 @@ can't quote it, don't report it.
 [`references/review-report.md`](references/review-report.md), naming the path
 `docs/reviews/<skill>-<YYYY-MM-DD>.md`. This skill does not write files; it
 produces the content and the session performs the write, so the read-only
-guarantee holds. Include the suppressions-honored and not-assessed sections.
+guarantee holds. Include the suppressions-honored and not-assessed sections. When the caller names where findings go (a pull request comment, an issue, a CI log),
+put the report there in that place's format and do not propose or name a `docs/reviews/` file.
 
 > Evals for this catalog live in [`evals/`](./evals/) — each case is an input
 > fixture plus the exact rule IDs it must surface. See that folder's README to run them.
@@ -501,7 +502,8 @@ explicit sign-off and usually a forward-fix plan, not a rollback.
 [`references/review-report.md`](references/review-report.md), naming the path
 `docs/reviews/<skill>-<YYYY-MM-DD>.md`. This skill does not write files; it
 produces the content and the session performs the write, so the read-only
-guarantee holds. Include the suppressions-honored and not-assessed sections.
+guarantee holds. Include the suppressions-honored and not-assessed sections. When the caller names where findings go (a pull request comment, an issue, a CI log),
+put the report there in that place's format and do not propose or name a `docs/reviews/` file.
 
 ## Agent mode
 
@@ -653,7 +655,8 @@ listed under the table.
 [`references/review-report.md`](references/review-report.md), naming the path
 `docs/reviews/<skill>-<YYYY-MM-DD>.md`. This skill does not write files; it
 produces the content and the session performs the write, so the read-only
-guarantee holds. Include the suppressions-honored and not-assessed sections.
+guarantee holds. Include the suppressions-honored and not-assessed sections. When the caller names where findings go (a pull request comment, an issue, a CI log),
+put the report there in that place's format and do not propose or name a `docs/reviews/` file.
 
 > Evals for this catalog live in [`evals/`](./evals/) — each case is an input
 > fixture plus the exact rule IDs it must surface. See that folder's README to run them.
@@ -1297,7 +1300,8 @@ Load these as the task requires:
 [`references/review-report.md`](references/review-report.md), naming the path
 `docs/reviews/<skill>-<YYYY-MM-DD>.md`. This skill does not write files; it
 produces the content and the session performs the write, so the read-only
-guarantee holds. Include the suppressions-honored and not-assessed sections.
+guarantee holds. Include the suppressions-honored and not-assessed sections. When the caller names where findings go (a pull request comment, an issue, a CI log),
+put the report there in that place's format and do not propose or name a `docs/reviews/` file.
 
 
 ## /github-actions
@@ -1695,7 +1699,8 @@ Output as a unified diff or per-file edit list, never silently rewrite.
 [`references/review-report.md`](references/review-report.md), naming the path
 `docs/reviews/<skill>-<YYYY-MM-DD>.md`. This skill does not write files; it
 produces the content and the session performs the write, so the read-only
-guarantee holds. Include the suppressions-honored and not-assessed sections.
+guarantee holds. Include the suppressions-honored and not-assessed sections. When the caller names where findings go (a pull request comment, an issue, a CI log),
+put the report there in that place's format and do not propose or name a `docs/reviews/` file.
 
 
 ## /github-repo
@@ -2063,7 +2068,8 @@ Never tag or publish yourself. Releases are visible to anyone with repo access a
 [`references/review-report.md`](references/review-report.md), naming the path
 `docs/reviews/<skill>-<YYYY-MM-DD>.md`. This skill does not write files; it
 produces the content and the session performs the write, so the read-only
-guarantee holds. Include the suppressions-honored and not-assessed sections.
+guarantee holds. Include the suppressions-honored and not-assessed sections. When the caller names where findings go (a pull request comment, an issue, a CI log),
+put the report there in that place's format and do not propose or name a `docs/reviews/` file.
 
 
 ## /gitlab-ci
@@ -2412,7 +2418,8 @@ Next steps:
 [`references/review-report.md`](references/review-report.md), naming the path
 `docs/reviews/<skill>-<YYYY-MM-DD>.md`. This skill does not write files; it
 produces the content and the session performs the write, so the read-only
-guarantee holds. Include the suppressions-honored and not-assessed sections.
+guarantee holds. Include the suppressions-honored and not-assessed sections. When the caller names where findings go (a pull request comment, an issue, a CI log),
+put the report there in that place's format and do not propose or name a `docs/reviews/` file.
 
 
 ## /gitlab-repo
@@ -2697,7 +2704,8 @@ Plan only. The agent runs the read-only checks; create and upload commands are f
 [`references/review-report.md`](references/review-report.md), naming the path
 `docs/reviews/<skill>-<YYYY-MM-DD>.md`. This skill does not write files; it
 produces the content and the session performs the write, so the read-only
-guarantee holds. Include the suppressions-honored and not-assessed sections.
+guarantee holds. Include the suppressions-honored and not-assessed sections. When the caller names where findings go (a pull request comment, an issue, a CI log),
+put the report there in that place's format and do not propose or name a `docs/reviews/` file.
 
 
 ## /gitops
@@ -3053,7 +3061,8 @@ rules turn on context the manifest alone may not carry.
 [`references/review-report.md`](references/review-report.md), naming the path
 `docs/reviews/<skill>-<YYYY-MM-DD>.md`. This skill does not write files; it
 produces the content and the session performs the write, so the read-only
-guarantee holds. Include the suppressions-honored and not-assessed sections.
+guarantee holds. Include the suppressions-honored and not-assessed sections. When the caller names where findings go (a pull request comment, an issue, a CI log),
+put the report there in that place's format and do not propose or name a `docs/reviews/` file.
 
 > Evals for this catalog live in [`evals/`](./evals/) — each case is an input
 > fixture plus the exact rule IDs it must surface. See that folder's README to run them.
@@ -3888,7 +3897,8 @@ Next steps:
 [`references/review-report.md`](references/review-report.md), naming the path
 `docs/reviews/<skill>-<YYYY-MM-DD>.md`. This skill does not write files; it
 produces the content and the session performs the write, so the read-only
-guarantee holds. Include the suppressions-honored and not-assessed sections.
+guarantee holds. Include the suppressions-honored and not-assessed sections. When the caller names where findings go (a pull request comment, an issue, a CI log),
+put the report there in that place's format and do not propose or name a `docs/reviews/` file.
 
 
 ## /observability
@@ -4221,7 +4231,8 @@ missing, so a wrong conclusion is visible rather than authoritative.
 [`references/review-report.md`](references/review-report.md), naming the path
 `docs/reviews/<skill>-<YYYY-MM-DD>.md`. This skill does not write files; it
 produces the content and the session performs the write, so the read-only
-guarantee holds. Include the suppressions-honored and not-assessed sections.
+guarantee holds. Include the suppressions-honored and not-assessed sections. When the caller names where findings go (a pull request comment, an issue, a CI log),
+put the report there in that place's format and do not propose or name a `docs/reviews/` file.
 
 > Evals for this catalog live in [`evals/`](./evals/) — each case is an input
 > fixture plus the exact rule IDs it must surface. See that folder's README to run them.
@@ -4396,7 +4407,8 @@ For agentic AI security + ASVS → read `agentic.md`
 [`references/review-report.md`](references/review-report.md), naming the path
 `docs/reviews/<skill>-<YYYY-MM-DD>.md`. This skill does not write files; it
 produces the content and the session performs the write, so the read-only
-guarantee holds. Include the suppressions-honored and not-assessed sections.
+guarantee holds. Include the suppressions-honored and not-assessed sections. When the caller names where findings go (a pull request comment, an issue, a CI log),
+put the report there in that place's format and do not propose or name a `docs/reviews/` file.
 
 ## Agent mode
 
@@ -4759,7 +4771,8 @@ IDs, GUIDs); use `mock_resource` defaults for those.
 [`references/review-report.md`](references/review-report.md), naming the path
 `docs/reviews/<skill>-<YYYY-MM-DD>.md`. This skill does not write files; it
 produces the content and the session performs the write, so the read-only
-guarantee holds. Include the suppressions-honored and not-assessed sections.
+guarantee holds. Include the suppressions-honored and not-assessed sections. When the caller names where findings go (a pull request comment, an issue, a CI log),
+put the report there in that place's format and do not propose or name a `docs/reviews/` file.
 
 
 ## /terraform-plan-review
@@ -5068,7 +5081,8 @@ that is not actionable. If you cannot quote the plan entry, don't report it.
 [`references/review-report.md`](references/review-report.md), naming the path
 `docs/reviews/<skill>-<YYYY-MM-DD>.md`. This skill does not write files; it
 produces the content and the session performs the write, so the read-only
-guarantee holds. Include the suppressions-honored and not-assessed sections.
+guarantee holds. Include the suppressions-honored and not-assessed sections. When the caller names where findings go (a pull request comment, an issue, a CI log),
+put the report there in that place's format and do not propose or name a `docs/reviews/` file.
 
 **References**, loaded on demand:
 - **[Force-replacement attributes](./references/force-new.md)** — which attributes are
@@ -5516,7 +5530,8 @@ Mark `❌ MISSING` for any control where the responsible module is absent from `
 [`references/review-report.md`](references/review-report.md), naming the path
 `docs/reviews/<skill>-<YYYY-MM-DD>.md`. This skill does not write files; it
 produces the content and the session performs the write, so the read-only
-guarantee holds. Include the suppressions-honored and not-assessed sections.
+guarantee holds. Include the suppressions-honored and not-assessed sections. When the caller names where findings go (a pull request comment, an issue, a CI log),
+put the report there in that place's format and do not propose or name a `docs/reviews/` file.
 
 
 ## /terraform
@@ -5911,7 +5926,8 @@ Do not suggest upgrading multiple major versions in one step.
 [`references/review-report.md`](references/review-report.md), naming the path
 `docs/reviews/<skill>-<YYYY-MM-DD>.md`. This skill does not write files; it
 produces the content and the session performs the write, so the read-only
-guarantee holds. Include the suppressions-honored and not-assessed sections.
+guarantee holds. Include the suppressions-honored and not-assessed sections. When the caller names where findings go (a pull request comment, an issue, a CI log),
+put the report there in that place's format and do not propose or name a `docs/reviews/` file.
 
 
 ## /vulnerability-management
@@ -6129,5 +6145,6 @@ justification; `affected` needs an action statement.
 [`references/review-report.md`](references/review-report.md), naming the path
 `docs/reviews/<skill>-<YYYY-MM-DD>.md`. This skill does not write files; it
 produces the content and the session performs the write, so the read-only
-guarantee holds. Include the suppressions-honored and not-assessed sections.
+guarantee holds. Include the suppressions-honored and not-assessed sections. When the caller names where findings go (a pull request comment, an issue, a CI log),
+put the report there in that place's format and do not propose or name a `docs/reviews/` file.
 
