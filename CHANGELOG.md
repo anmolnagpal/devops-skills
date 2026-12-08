@@ -6,6 +6,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-08
+
+Upgrade notes: update any `/clouddrove:<old-name>` you call (table below). Plugin
+users run `/plugin marketplace update devops-skills`; `npx skills` users remove the
+old names and add the new ones; Cursor users re-run the installer, which now removes
+rules for renamed skills.
+
 ### Changed (BREAKING)
 
 - **Ten skills renamed** to full, topic-first names. Each name is the folder, the
@@ -27,6 +34,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Unchanged: `adr`, `docker`, `finops`, `github-actions`, `gitops`, `observability`, `owasp`.
   Rule IDs are unchanged, so existing waivers and saved reports still match.
 
+### Added
+
+- **Azure support** in `terraform`, `terraform-plan-review`, `kubernetes` (AKS),
+  `github-actions` (OIDC to Azure) and `finops`, as `references/azure.md` (`aks.md`)
+  files that map the existing rule IDs to Azure. Each SKILL.md has a Clouds section
+  saying when to load them. New Azure eval fixtures for terraform and github-actions.
+- **`gitlab-repo` skill**: GitLab project settings audit (protected branches, merge
+  request approvals, CODEOWNERS, protected environments, job token scope, pipeline
+  variable override role, secret push protection, Renovate). Reuses the `REPO-*` IDs.
+- **`vulnerability-management` skill**: CVE triage by CISA KEV, EPSS, CVSS,
+  reachability and exposure; "are we affected by CVE-X"; scanner configuration and
+  ignore-file review; end-of-life images and runtimes; SBOM and OpenVEX.
+- New rule IDs: `REPO-PR-005/006`, `CICD-PERM-003/004`, `VULN-*`.
+- **`llms.txt`**, generated with `index.json`, so chat assistants can find and fetch
+  every skill. README section on using the skills from any AI tool, and a cloud
+  roadmap (Google Cloud, DigitalOcean, Hetzner Cloud).
+- ADR 0001: one skill per topic with a reference file per cloud, naming rules, and the
+  public-repository rule.
+- **agentskills.io conformance, enforced.** `scripts/check-agentskills.sh` (and a new CI gate) assert every skill meets the [agentskills.io](https://agentskills.io) open Agent Skills standard: `name` + `description` present, name lowercase-kebab ≤ 64 chars matching its directory and free of reserved vendor words, description ≤ 1024 chars, and no angle brackets in any frontmatter value. `scripts/agentskills-skill.schema.json` carries the schema. All skills conform, so the repo can be listed on agentskills.io.
+
+### Changed
+
+- Backlog spec drafts moved from `skills/specs/` to `_docs/specs/`, so installers no
+  longer copy them as if they were a skill.
+- `REPO-DEP-001/002` now cover any dependency update tool (Dependabot, Renovate).
+
 ### Fixed
 
 - **Skills work when installed on their own** (#83). Fourteen skills linked to
@@ -35,18 +68,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   one source by `scripts/generate.sh` (and checked by `--check`). `check-skills.sh`
   now fails on any link that leaves a skill's folder.
 - `scripts/generate.sh` removes Cursor rules for skills that no longer exist, so a
-  rename does not leave a stale duplicate in `.cursor/rules/`.
+  rename does not leave a stale duplicate in `.cursor/rules/`, and
+  `scripts/install-cursor.sh` removes the matching dangling links on install.
+- Workflow names in nine eval fixtures restored after the rename changed them.
 - Terraform plan review now checks actual JSON values for credential exposure
   regardless of sensitivity metadata. Added a marked-sensitive plaintext fixture
   and corrected the omitted-value control. Review findings name attribute paths
   without repeating secrets.
-
-### Added
-
-- **agentskills.io conformance, enforced.** `scripts/check-agentskills.sh` (and a new CI gate) assert every skill meets the [agentskills.io](https://agentskills.io) open Agent Skills standard: `name` + `description` present, name lowercase-kebab ≤ 64 chars matching its directory and free of reserved vendor words, description ≤ 1024 chars, and no angle brackets in any frontmatter value. `scripts/agentskills-skill.schema.json` carries the schema. All 18 skills conform, so the repo can be listed on agentskills.io.
-
-### Fixed
-
 - **`mcp.sh` no longer crashes when no TTY is usable.** `_ask` guarded on `[ -e /dev/tty ]`, which passes on macOS even when opening `/dev/tty` fails with "Device not configured" (ssh without `-t`, and the shells Claude Code spawns); the read then aborted with `answer: unbound variable` under `set -u`. It now tests by actually opening `/dev/tty` and defaults `answer`, so non-interactive MCP setup skips cleanly as documented. Same defect class as the bash-3.2 install fix in #11.
 
 ## [1.5.0] — 2026-08-29
@@ -208,5 +236,6 @@ First public release.
 - Bootstrap one-liner falls back to default install dir when no TTY is available, so `curl … | bash` and SSH (without `-t`) both work.
 - Generated adapters (`.cursor/rules/*.mdc`, `AGENTS.md`) are committed and CI enforces they stay in sync with the canonical `skills/*.md` sources.
 
-[Unreleased]: https://github.com/anmolnagpal/devops-skills/compare/v0.0.1...HEAD
+[Unreleased]: https://github.com/anmolnagpal/devops-skills/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/anmolnagpal/devops-skills/compare/v1.5.0...v2.0.0
 [0.0.1]: https://github.com/anmolnagpal/devops-skills/releases/tag/v0.0.1

@@ -359,9 +359,9 @@ If it comes from a new marketplace, also add that to `config/marketplaces.txt`. 
 
 ## Promote a backlog spec
 
-`skills/specs/` contains spec drafts that have not been authored as runnable skills yet. To promote one:
+`_docs/specs/` contains spec drafts that have not been authored as runnable skills yet. To promote one:
 
-1. Pick a spec (e.g. `skills/specs/aws-cost.md`).
+1. Pick a spec (e.g. `_docs/specs/aws-cost.md`).
 2. Create `skills/aws-cost/SKILL.md` with proper frontmatter.
 3. Distill the spec into actionable instructions following the [skill file format](#skill-file-format).
 4. Register its rule IDs, add eval cases, run `scripts/generate.sh`.
