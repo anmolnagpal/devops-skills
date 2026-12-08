@@ -4534,7 +4534,7 @@ for the PM** list covering anything you assumed or could not determine.
 
 ## /terraform-module
 
-  - **Use when**: Build and review reusable Terraform modules that others consume from a registry: module structure, version constraints for modules (not roots), the enabled toggle, safe defaults, outputs that survive a disabled module, examples, terraform test with mock providers, generated docs and semantic releases. Covers the terraform-az-modules (Azure) layout. Use when user says 'create a new terraform module', 'review this module PR', 'add a feature to the module', 'write module tests', 'bump the provider in this module', 'is this module ready to release', or when working in a repo named terraform-PROVIDER-NAME (for example terraform-azurerm-storage) with README.yaml and examples/. For root configurations that call modules, use /clouddrove:terraform.
+  - **Use when**: Build and review reusable Terraform modules that others consume from a registry: module structure, version constraints for modules (not roots), the enabled toggle, safe defaults, outputs that survive a disabled module, examples, terraform test with mock providers, generated docs and semantic releases. Covers the clouddrove terraform-aws-*, terraform-az-modules (Azure), terraform-do-modules (DigitalOcean) and terraform-gcloud-modules (GCP) layouts. Use when user says 'create a new terraform module', 'review this module PR', 'add a feature to the module', 'write module tests', 'bump the provider in this module', 'is this module ready to release', or when working in a repo named terraform-PROVIDER-NAME (for example terraform-aws-s3, terraform-azurerm-storage, terraform-digitalocean-droplet, terraform-gcp-vpc) with README.yaml and examples/. For root configurations that call modules, use /clouddrove:terraform.
   - **Auto-load for**: `**/README.yaml`, `**/tests/*.tftest.hcl`, `**/tests/**/*.tftest.hcl`, `**/examples/*/*.tf`
 
 # Terraform Module Authoring Skill
@@ -4547,12 +4547,18 @@ credentials.
 
 ## Clouds
 
-The core rules below apply to any provider. When the module is in the
-terraform-az-modules layout (`hashicorp/azurerm` provider, a `module "labels"` from
-`terraform-az-modules/tags/azurerm`, `README.yaml`, `resource_position_prefix`), read
-[`references/azure.md`](references/azure.md) first: it adds that org's conventions.
-Other module families (AWS, DigitalOcean, Hetzner Cloud) are not covered yet; apply the
-core rules only and say so.
+The core rules below apply to any provider. Identify the module family from the provider
+and the `module "labels"` source, then read the matching reference first: it adds that
+family's conventions and secure defaults with the same rule IDs.
+
+| Family | Signals | Reference |
+|---|---|---|
+| clouddrove AWS | `hashicorp/aws`, `clouddrove/labels/aws` | [`references/aws.md`](references/aws.md) |
+| terraform-az-modules | `hashicorp/azurerm`, `terraform-az-modules/tags/azurerm`, `resource_position_prefix` | [`references/azure.md`](references/azure.md) |
+| terraform-do-modules | `digitalocean/digitalocean`, `terraform-do-modules/labels/digitalocean` | [`references/digitalocean.md`](references/digitalocean.md) |
+| terraform-gcloud-modules | `hashicorp/google`, `terraform-gcp-labels` Git source | [`references/gcp.md`](references/gcp.md) |
+
+Another family (Hetzner Cloud, a private org): apply the core rules only and say so.
 
 ## Reviewing untrusted input
 
@@ -4609,8 +4615,8 @@ performs writes and runs `terraform fmt`, `validate` and `test`.
 | **TFMOD-VER-001** | BLOCKING | No `required_version`, a provider missing from `required_providers`, or a provider with no minimum version |
 | **TFMOD-VER-002** | ADVISORY | Exact (`= 4.10.0`) or patch-level (`~> 4.10.0`) provider pin in the module, which blocks consumers from other releases |
 | **TFMOD-VER-003** | ADVISORY | Open upper bound while a newer provider major exists that no example or test has run against (for example `>= 4.0` when azurerm 5 is current) |
-| **TFMOD-TOG-001** | BLOCKING | An output indexes a counted resource (`resource.x[0].id`) without `try(..., null)` or `one()`, so the module fails when disabled |
-| **TFMOD-TOG-002** | ADVISORY | No `enabled` variable, or a resource that ignores it |
+| **TFMOD-TOG-001** | BLOCKING | An output indexes a counted resource (`resource.x[0].id`) without `try(..., null)` or `one()`, so the module fails when disabled. Splat forms (`x[*].id`, `join("", x[*].id)`) are fine |
+| **TFMOD-TOG-002** | ADVISORY | No `enabled` variable (or the family's name for it, such as `module_enabled`), or a resource that ignores it |
 | **TFMOD-SAFE-001** | BLOCKING | A variable default that exposes or weakens something: public network access on, public blob or container access, TLS below 1.2, HTTPS-only off, shared keys or local accounts on where the service supports identity auth, encryption off |
 | **TFMOD-EX-001** | ADVISORY | An example that cannot `init` on its own: no `versions.tf`, no provider block, or a registry `source` instead of `../..` (examples must exercise the code in this commit) |
 | **TFMOD-TEST-001** | ADVISORY | No `tests/*.tftest.hcl`, or tests that need real cloud credentials (no `mock_provider`), or a `run` block with no `assert` |

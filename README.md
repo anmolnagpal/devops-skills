@@ -11,11 +11,11 @@
 
 ![skills](https://img.shields.io/badge/skills-20-brightgreen)
 ![rule IDs](https://img.shields.io/badge/rule_IDs-196-blue)
-![eval fixtures](https://img.shields.io/badge/eval_fixtures-109-green)
+![eval fixtures](https://img.shields.io/badge/eval_fixtures-115-green)
 [![frameworks](https://img.shields.io/badge/mapped-MITRE_ATT%26CK_·_NIST_CSF_2.0_·_D3FEND-8A2BE2)](FRAMEWORKS.md)
 [![agentskills.io](https://img.shields.io/badge/agentskills.io-conformant-0aa)](https://agentskills.io)
 
-**20 skills · 196 stable rule IDs · 109 eval fixtures · AWS and Azure · mapped to MITRE ATT&CK, NIST CSF 2.0 & D3FEND.** Findings are tested against fixtures, not asserted, and one rule was [live-validated against a real k3s cluster](skills/security-logging/SKILL.md).
+**20 skills · 196 stable rule IDs · 115 eval fixtures · AWS and Azure · mapped to MITRE ATT&CK, NIST CSF 2.0 & D3FEND.** Findings are tested against fixtures, not asserted, and one rule was [live-validated against a real k3s cluster](skills/security-logging/SKILL.md).
 
 ## Install
 
@@ -72,7 +72,7 @@ A markdown file that teaches your coding agent one job properly: what to check, 
 |---|---|---|---|
 | **IaC** | [`terraform`](skills/terraform/SKILL.md) | Terraform review, scaffolding and provider upgrades for AWS and Azure | `**/*.tf`, `**/*.tfvars` |
 |  | [`terraform-wrapper`](skills/terraform-wrapper/SKILL.md) | CloudDrove wrapper-module pattern, SOC2/GDPR control mapping. Supersedes `terraform` on these repos | `_modules/**/*.tf`, `environments/**/*.tf` |
-|  | [`terraform-module`](skills/terraform-module/SKILL.md) | Build and review reusable registry modules: version floors, enabled toggle, secure defaults, mocked `terraform test`, releases. Covers the terraform-az-modules layout | `**/README.yaml`, `**/tests/*.tftest.hcl` |
+|  | [`terraform-module`](skills/terraform-module/SKILL.md) | Build and review reusable registry modules: version floors, enabled toggle, secure defaults, mocked `terraform test`, releases. Covers the clouddrove AWS, terraform-az-modules, terraform-do-modules and terraform-gcloud-modules layouts | `**/README.yaml`, `**/tests/*.tftest.hcl` |
 |  | [`terraform-plan-review`](skills/terraform-plan-review/SKILL.md) | Reviews the **plan**, not the source: what this apply destroys, replaces, or leaks | `**/tfplan*.json` |
 | **Containers** | [`kubernetes`](skills/kubernetes/SKILL.md) | Helm values review and scaffolding, workload and RBAC security (EKS, AKS) | `**/values*.yaml`, `**/Chart.yaml` |
 |  | [`docker`](skills/docker/SKILL.md) | Dockerfile review, image size, Compose, registry workflows | `**/Dockerfile`, `**/docker-compose*.yml` |
@@ -151,7 +151,7 @@ Ask to save a review and you get a [diffable markdown report](_docs/REVIEW-REPOR
 
 **Every skill declares what it can touch.** `read-only`, `runs-commands`, or `writes-files` in frontmatter, and CI fails if the label disagrees with the skill's tool list. Eleven of the twenty cannot modify your repo at all. The bundled bash-guard hook blocks destructive commands too, though it stops accidents rather than attacks: it matches command text, so it is a speed bump, not a boundary.
 
-**Findings are tested, not asserted.** 109 fixtures across 17 skills exercise the catalog, and the last live run scored [60/63 with every failure being a bad expectation rather than a bad skill](_docs/EVAL-RESULTS.md). Each skill also ships trigger-phrase evals, because a skill with a weak description never loads at all and no rule test would notice.
+**Findings are tested, not asserted.** 115 fixtures across 17 skills exercise the catalog, and the last live run scored [60/63 with every failure being a bad expectation rather than a bad skill](_docs/EVAL-RESULTS.md). Each skill also ships trigger-phrase evals, because a skill with a weak description never loads at all and no rule test would notice.
 
 ## Clouds and roadmap
 
@@ -160,9 +160,9 @@ One skill per topic. Cloud-specific detail lives in `skills/<skill>/references/<
 | Cloud | Status | Covered in |
 |---|---|---|
 | **AWS** | Supported | every infra, cost and security skill |
-| **Azure** | Supported (2.0) | `terraform`, `terraform-plan-review`, `kubernetes` (AKS), `github-actions` (OIDC), `finops`, `security-logging` |
-| **Google Cloud** | Planned | `terraform`, `terraform-plan-review`, `kubernetes` (GKE), `github-actions` (Workload Identity Federation), `finops`. `security-logging` already covers GKE |
-| **DigitalOcean** | Planned | `terraform` (digitalocean provider), `kubernetes` (DOKS), `finops` |
+| **Azure** | Supported (2.0) | `terraform`, `terraform-module`, `terraform-plan-review`, `kubernetes` (AKS), `github-actions` (OIDC), `finops`, `security-logging` |
+| **Google Cloud** | Started (2.2): `terraform-module` | Planned: `terraform`, `terraform-plan-review`, `kubernetes` (GKE), `github-actions` (Workload Identity Federation), `finops`. `security-logging` already covers GKE |
+| **DigitalOcean** | Started (2.2): `terraform-module` | Planned: `terraform` (digitalocean provider), `kubernetes` (DOKS), `finops` |
 | **Hetzner Cloud** | Planned | `terraform` (hcloud provider), `kubernetes` (k3s on Hetzner), `finops` |
 
 Also planned: cloud security posture checks drawn from the [backlog specs](_docs/specs/), and live behavioral evals for the Azure fixtures. Want a cloud sooner? [Open an issue](https://github.com/anmolnagpal/devops-skills/issues) or send a `references/<cloud>.md` with one bad and one clean fixture.
