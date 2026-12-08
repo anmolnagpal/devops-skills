@@ -481,7 +481,7 @@
     },
     {
       "name": "terraform",
-      "description": "Generic Terraform review, scaffolding, and version upgrades for AWS infrastructure using the terraform-aws-modules ecosystem. Use when user says 'review my terraform', 'before I raise an MR', 'scaffold a lambda/rds/s3/eks/vpc', 'check my .tf files', 'upgrade provider', or when working in .tf or .tfvars files. NOTE: if the repo has an `_modules/` directory wrapping `clouddrove/*/aws` modules, use /clouddrove:terraform-aws-wrapper instead — the two patterns conflict.",
+      "description": "Generic Terraform review, scaffolding, and version upgrades for AWS infrastructure using the terraform-aws-modules ecosystem. Use when user says 'review my terraform', 'before I raise an MR', 'scaffold a lambda/rds/s3/eks/vpc', 'check my .tf files', 'upgrade provider', or when working in .tf or .tfvars files. NOTE: if the repo has an `_modules/` directory wrapping `clouddrove/*/aws` modules, use /clouddrove:terraform-wrapper-modules instead — the two patterns conflict.",
       "safety": "read-only",
       "category": "devops",
       "version": "1.4.0",
@@ -517,7 +517,39 @@
       }
     },
     {
-      "name": "terraform-aws-wrapper",
+      "name": "terraform-plan-review",
+      "description": "Review a Terraform plan before applying it: destroys and replacements of data-bearing resources, secrets readable in plan output, out-of-band drift, blast radius, and whether the apply is bound to the plan you actually reviewed. Use when user says 'review my plan', 'is this plan safe to apply', 'check tfplan', 'what will this destroy', 'why is it replacing', 'review before apply', or shares terraform plan output. Complements /clouddrove:terraform and /clouddrove:terraform-wrapper-modules, which review .tf source; this reviews the diff Terraform intends to make.",
+      "safety": "read-only",
+      "category": "devops",
+      "version": "0.1.0",
+      "updated": "2026-07-29",
+      "paths": [
+        "**/tfplan*.json",
+        "**/*.tfplan.json"
+      ],
+      "allowed_tools": [
+        "Glob",
+        "Read"
+      ],
+      "frameworks": {
+        "mitre_attack": [
+          "T1485",
+          "T1578"
+        ],
+        "nist_csf": [
+          "PR.PS-06",
+          "PR.DS-11",
+          "ID.RA-01",
+          "DE.CM-09"
+        ],
+        "d3fend": [
+          "Configuration Inventory",
+          "System Configuration Permissions"
+        ]
+      }
+    },
+    {
+      "name": "terraform-wrapper-modules",
       "description": "Team standard for AWS Terraform repos built on the CloudDrove wrapper-module pattern. Use when working in a repo with an `_modules/` directory that wraps `clouddrove/*/aws` modules, scaffolding a new wrapper module, generating Terraform GitHub Actions CI, reviewing wrapper-pattern PRs, or mapping the pattern to SOC2/GDPR controls. Supersedes /terraform on CloudDrove repos.",
       "safety": "runs-commands",
       "category": "devops",
@@ -558,38 +590,6 @@
           "Configuration Inventory",
           "System Configuration Permissions",
           "Disk Encryption"
-        ]
-      }
-    },
-    {
-      "name": "terraform-plan-review",
-      "description": "Review a Terraform plan before applying it: destroys and replacements of data-bearing resources, secrets readable in plan output, out-of-band drift, blast radius, and whether the apply is bound to the plan you actually reviewed. Use when user says 'review my plan', 'is this plan safe to apply', 'check tfplan', 'what will this destroy', 'why is it replacing', 'review before apply', or shares terraform plan output. Complements /clouddrove:terraform and /clouddrove:terraform-aws-wrapper, which review .tf source; this reviews the diff Terraform intends to make.",
-      "safety": "read-only",
-      "category": "devops",
-      "version": "0.1.0",
-      "updated": "2026-07-29",
-      "paths": [
-        "**/tfplan*.json",
-        "**/*.tfplan.json"
-      ],
-      "allowed_tools": [
-        "Glob",
-        "Read"
-      ],
-      "frameworks": {
-        "mitre_attack": [
-          "T1485",
-          "T1578"
-        ],
-        "nist_csf": [
-          "PR.PS-06",
-          "PR.DS-11",
-          "ID.RA-01",
-          "DE.CM-09"
-        ],
-        "d3fend": [
-          "Configuration Inventory",
-          "System Configuration Permissions"
         ]
       }
     }

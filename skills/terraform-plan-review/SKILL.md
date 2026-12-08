@@ -1,6 +1,6 @@
 ---
 name: terraform-plan-review
-description: "Review a Terraform plan before applying it: destroys and replacements of data-bearing resources, secrets readable in plan output, out-of-band drift, blast radius, and whether the apply is bound to the plan you actually reviewed. Use when user says 'review my plan', 'is this plan safe to apply', 'check tfplan', 'what will this destroy', 'why is it replacing', 'review before apply', or shares terraform plan output. Complements /clouddrove:terraform and /clouddrove:terraform-aws-wrapper, which review .tf source; this reviews the diff Terraform intends to make."
+description: "Review a Terraform plan before applying it: destroys and replacements of data-bearing resources, secrets readable in plan output, out-of-band drift, blast radius, and whether the apply is bound to the plan you actually reviewed. Use when user says 'review my plan', 'is this plan safe to apply', 'check tfplan', 'what will this destroy', 'why is it replacing', 'review before apply', or shares terraform plan output. Complements /clouddrove:terraform and /clouddrove:terraform-wrapper-modules, which review .tf source; this reviews the diff Terraform intends to make."
 safety: read-only
 metadata:
   version: 0.1.0
@@ -111,7 +111,7 @@ or asks what an apply will do.
 1. **Locate the plan.** Glob for `tfplan*.json`, `*.tfplan.json`, or a pasted plan
    in the conversation. If there is none, print the two commands above and stop.
    Do not review `.tf` source and call it a plan review; hand that to
-   `/clouddrove:terraform` or `/clouddrove:terraform-aws-wrapper` instead.
+   `/clouddrove:terraform` or `/clouddrove:terraform-wrapper-modules` instead.
 2. **Establish the target environment** from the plan's `variables`, the workspace,
    resource tags, or module addresses. There is **no** top-level `backend` key in
    `terraform show -json` output, so do not look for one. Say which environment you
@@ -303,7 +303,7 @@ the same source can produce a safe plan today and a destructive one tomorrow.
 Sharing IDs would make a baseline meaningless, because suppressing "the source is
 fine" would also suppress "this apply eats the database".
 
-**Relationship to `/clouddrove:terraform` and `/clouddrove:terraform-aws-wrapper`.** Those review
+**Relationship to `/clouddrove:terraform` and `/clouddrove:terraform-wrapper-modules`.** Those review
 `.tf` files and never see state; this reviews the plan and never judges style. Run
 source review before the MR, plan review before the apply. `TF-VAR-001`
 (hardcoded secret in source) and `TF-PLAN-002` (secret readable in plan output)

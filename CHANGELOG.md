@@ -15,7 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   |---|---|
   | `tf` | `terraform` |
   | `tf-plan` | `terraform-plan-review` |
-  | `wrapper-tf` | `terraform-aws-wrapper` |
+  | `wrapper-tf` | `terraform-wrapper-modules` |
   | `k8s` | `kubernetes` |
   | `ci` | `gitlab-ci` |
   | `github` | `github-repo` |

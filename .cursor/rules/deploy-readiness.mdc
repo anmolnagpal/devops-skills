@@ -75,7 +75,7 @@ repo and collect its real findings:**
 2. For each artifact present, run its skill in review mode
    (`/clouddrove:kubernetes review <env>`, `/clouddrove:docker review`, `/clouddrove:gitlab-ci
    review`, `/clouddrove:github-actions review`, `/clouddrove:terraform review` or
-   `/clouddrove:terraform-aws-wrapper review`) and capture its BLOCKING/ADVISORY findings.
+   `/clouddrove:terraform-wrapper-modules review`) and capture its BLOCKING/ADVISORY findings.
 3. Pull forward every BLOCKING finding into the READINESS gate as-is (same rule ID,
    same `file:line`) — do not restate or re-judge it. ADVISORY findings pull forward
    as ADVISORY.

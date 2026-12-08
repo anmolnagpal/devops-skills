@@ -17,4 +17,4 @@ actually runs it: `EVALS=1 bash scripts/run-behavioral-evals.sh --triggers terra
 ## Should not load
 
 - "is this plan safe to apply?" → `terraform-plan-review`, the plan is a different artifact
-- "review the modules under _modules/" → `terraform-aws-wrapper`, that is the wrapper pattern
+- "review the modules under _modules/" → `terraform-wrapper-modules`, that is the wrapper pattern

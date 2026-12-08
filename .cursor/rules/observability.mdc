@@ -302,7 +302,7 @@ API: never renumber a shipped rule; deprecate and add. Severities are the
 
 **Why every rule here is ADVISORY.** Severity belongs to the rule ID, not to the
 skill that raised it, and `OBS-MON-001` is already ADVISORY in
-`/clouddrove:terraform-aws-wrapper`. An observability gap is real but it is not a reason to
+`/clouddrove:terraform-wrapper-modules`. An observability gap is real but it is not a reason to
 block a merge, so nothing in this catalog is BLOCKING. The one documented
 escalation is `/clouddrove:deploy-readiness`, where `OBS-MON-001` and `OBS-MON-002` are
 BLOCKING inside the production-readiness gate: shipping a first prod release with

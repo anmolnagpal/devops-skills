@@ -43,7 +43,7 @@ A markdown file that teaches your coding agent one job properly: what to check, 
 | | Skill | What it does | Auto-triggers on |
 |---|---|---|---|
 | **IaC** | [`terraform`](skills/terraform/SKILL.md) | Terraform review, AWS resource scaffolding, provider upgrades | `**/*.tf`, `**/*.tfvars` |
-|  | [`terraform-aws-wrapper`](skills/terraform-aws-wrapper/SKILL.md) | CloudDrove wrapper-module pattern, SOC2/GDPR control mapping. Supersedes `terraform` on these repos | `_modules/**/*.tf`, `environments/**/*.tf` |
+|  | [`terraform-wrapper-modules`](skills/terraform-wrapper-modules/SKILL.md) | CloudDrove wrapper-module pattern, SOC2/GDPR control mapping. Supersedes `terraform` on these repos | `_modules/**/*.tf`, `environments/**/*.tf` |
 |  | [`terraform-plan-review`](skills/terraform-plan-review/SKILL.md) | Reviews the **plan**, not the source: what this apply destroys, replaces, or leaks | `**/tfplan*.json` |
 | **Containers** | [`kubernetes`](skills/kubernetes/SKILL.md) | Helm values review and scaffolding, workload and RBAC security | `**/values*.yaml`, `**/Chart.yaml` |
 |  | [`docker`](skills/docker/SKILL.md) | Dockerfile review, image size, Compose, registry workflows | `**/Dockerfile`, `**/docker-compose*.yml` |

@@ -143,7 +143,7 @@ allowed-tools:            # Optional: restrict available tools
 | `/clouddrove:finops` | `skills/finops/SKILL.md` | Manual only |
 | `/clouddrove:deploy-readiness` | `skills/deploy-readiness/SKILL.md` | Manual only |
 | `/clouddrove:adr` | `skills/adr/SKILL.md` | `**/docs/adr/*.md` |
-| `/clouddrove:terraform-aws-wrapper` | `skills/terraform-aws-wrapper/SKILL.md` | `_modules/**/*.tf`, `environments/**/*.tf` |
+| `/clouddrove:terraform-wrapper-modules` | `skills/terraform-wrapper-modules/SKILL.md` | `_modules/**/*.tf`, `environments/**/*.tf` |
 | `/clouddrove:terraform-plan-review` | `skills/terraform-plan-review/SKILL.md` | `**/tfplan*.json`, `**/*.tfplan.json` |
 | `/clouddrove:gitops` | `skills/gitops/SKILL.md` | `**/argocd/**/*.yaml`, `**/flux-system/**/*.yaml`, `**/*helmrelease*.yaml` |
 | `/clouddrove:observability` | `skills/observability/SKILL.md` | `**/prometheus*.yaml`, `**/alertmanager*.yaml`, `**/servicemonitor*.yaml` |

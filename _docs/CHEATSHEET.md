@@ -9,17 +9,17 @@ Real example prompts for every skill, plugin, and MCP server in this repo.
 > **Command namespacing** — these skills ship as the `clouddrove` plugin, so in Claude Code the slash commands are namespaced: `/clouddrove:terraform`, `/clouddrove:kubernetes`, etc. Examples below use the short `/terraform` form for brevity — prefix with `clouddrove:` when typing them.
 
 **Auto-trigger** — skills activate automatically when you open relevant files. You don't need to type the skill name:
-- `*.tf` / `*.tfvars` → `/terraform` (or `/clouddrove:terraform-aws-wrapper` if the repo has an `_modules/` directory)
+- `*.tf` / `*.tfvars` → `/terraform` (or `/clouddrove:terraform-wrapper-modules` if the repo has an `_modules/` directory)
 - `values.yaml`, `Chart.yaml`, Helm templates → `/kubernetes`
 - `.gitlab-ci.yml` → `/gitlab-ci`
 - `.github/workflows/*.yml` → `/github-actions`
 - `CODEOWNERS`, `.github/dependabot.yml`, PR/issue templates → `/github-repo`
 - `Dockerfile`, `docker-compose*.yml` → `/docker`
-- `_modules/**/*.tf`, `environments/**/*.tf`, `.github/workflows/terraform.yml` → `/clouddrove:terraform-aws-wrapper`
+- `_modules/**/*.tf`, `environments/**/*.tf`, `.github/workflows/terraform.yml` → `/clouddrove:terraform-wrapper-modules`
 
 **Which Terraform skill?** Two skills cover Terraform — pick one per repo:
 - `/terraform` — generic Terraform / `terraform-aws-modules` ecosystem
-- `/clouddrove:terraform-aws-wrapper` — repo wraps `clouddrove/*/aws` modules under `_modules/` (team standard)
+- `/clouddrove:terraform-wrapper-modules` — repo wraps `clouddrove/*/aws` modules under `_modules/` (team standard)
 
 Don't mix them in the same repo — they give conflicting recommendations.
 
@@ -71,16 +71,16 @@ Don't mix them in the same repo — they give conflicting recommendations.
 
 ---
 
-### `/clouddrove:terraform-aws-wrapper` — Team Standard for CloudDrove Wrapper Repos
+### `/clouddrove:terraform-wrapper-modules` — Team Standard for CloudDrove Wrapper Repos
 
 Use on any repo where `_modules/<name>/` wraps `clouddrove/<name>/aws`. Supersedes `/terraform` on these repos.
 
 ```
-/clouddrove:terraform-aws-wrapper new monitoring       # Scaffold _modules/monitoring/ with module "labels" + standard vars
-/clouddrove:terraform-aws-wrapper new vpc              # Scaffold _modules/vpc/
-/clouddrove:terraform-aws-wrapper ci                   # Generate .github/workflows/terraform.yml + drift.yml
-/clouddrove:terraform-aws-wrapper review               # Pre-PR check: wrapper pattern, naming, CloudDrove gotchas, security baseline
-/clouddrove:terraform-aws-wrapper controls             # SOC2 CC6/CC7/C1/A1 + GDPR Art.5/25/32/33 coverage table
+/clouddrove:terraform-wrapper-modules new monitoring       # Scaffold _modules/monitoring/ with module "labels" + standard vars
+/clouddrove:terraform-wrapper-modules new vpc              # Scaffold _modules/vpc/
+/clouddrove:terraform-wrapper-modules ci                   # Generate .github/workflows/terraform.yml + drift.yml
+/clouddrove:terraform-wrapper-modules review               # Pre-PR check: wrapper pattern, naming, CloudDrove gotchas, security baseline
+/clouddrove:terraform-wrapper-modules controls             # SOC2 CC6/CC7/C1/A1 + GDPR Art.5/25/32/33 coverage table
 ```
 
 **Example conversations:**
