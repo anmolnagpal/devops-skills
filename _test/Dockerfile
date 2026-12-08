@@ -37,7 +37,7 @@ assert any(p['name']=='clouddrove' for p in m['plugins']), 'clouddrove not liste
 p=json.load(open('.claude-plugin/plugin.json')); \
 assert p['name']=='clouddrove', 'plugin.json name mismatch'; \
 print('  ✓ manifests valid, clouddrove plugin listed')" && \
-    for skill in adr app-security-scan deploy-readiness docker finops github-actions github-repo gitlab-ci gitops incident-response kubernetes observability owasp security-logging terraform terraform-plan-review terraform-wrapper-modules; do \
+    for skill in adr app-security-scan deploy-readiness docker finops github-actions github-repo gitlab-ci gitops incident-response kubernetes observability owasp security-logging terraform terraform-plan-review terraform-wrapper; do \
       [ -f "skills/$skill/SKILL.md" ] \
         && echo "  ✓ skills/$skill/SKILL.md" \
         || (echo "  ✗ skills/$skill/SKILL.md MISSING" && exit 1); \

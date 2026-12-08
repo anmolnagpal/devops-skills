@@ -1,6 +1,6 @@
 # Architecture
 
-How the 19 skills relate, what a rule ID guarantees, why there are three severity
+How the 20 skills relate, what a rule ID guarantees, why there are three severity
 models, and what each skill is allowed to touch. Read this when you want to know
 *why* a finding says what it says; the [README](../README.md) is enough to use them.
 
@@ -68,7 +68,7 @@ flowchart TD
 
 What that means in practice:
 
-- **`terraform` and `terraform-wrapper-modules` are mutually exclusive.** If the repo has an `_modules/` directory wrapping `clouddrove/*/aws` modules, use `terraform-wrapper-modules`; the two patterns conflict.
+- **`terraform` and `terraform-wrapper` are mutually exclusive.** If the repo has an `_modules/` directory wrapping `clouddrove/*/aws` modules, use `terraform-wrapper`; the two patterns conflict.
 - **`deploy-readiness` aggregates, it does not re-derive.** Its readiness gate runs the artifact skills that apply to the repo and reuses their findings and rule IDs. If an artifact type exists but its skill was not run, the gate returns `INCOMPLETE` rather than claiming `READY`.
 - **`app-security-scan` and `owasp` split by determinism.** `app-security-scan` checks things with a yes/no answer (a vulnerable lockfile entry, a missing header, a `*` CORS origin). `owasp` judges exploitability in context. Run `app-security-scan` first, escalate the judgment calls.
 - **`github-repo` and `finops` share one waiver file**, same format and location, so a suppression written for one is readable by the other.
@@ -83,7 +83,7 @@ A finding's severity means something different depending on which skill raised i
 
 | Model | Used by | Meaning |
 |---|---|---|
-| **BLOCKING / ADVISORY**, fixed per rule ID | `terraform`, `kubernetes`, `docker`, `gitlab-ci`, `github-actions`, `github-repo`, `app-security-scan`, `terraform-wrapper-modules`, `deploy-readiness` | Severity is baked into the rule catalog; the skill never invents it. BLOCKING = fix before merge/deploy. |
+| **BLOCKING / ADVISORY**, fixed per rule ID | `terraform`, `kubernetes`, `docker`, `gitlab-ci`, `github-actions`, `github-repo`, `app-security-scan`, `terraform-wrapper`, `deploy-readiness` | Severity is baked into the rule catalog; the skill never invents it. BLOCKING = fix before merge/deploy. |
 | **BLOCKING / ADVISORY**, judged per finding | `owasp` | Same two labels, but severity depends on exploitability *in this codebase* (reachable? already mitigated?), assessed each time, not looked up. |
 | **HIGH / MED / LOW $-impact** | `finops` | Cost findings are opportunities ranked by savings magnitude, never merge-blockers. There is no "block the MR" concept for a cost lever. |
 
@@ -96,7 +96,7 @@ Every skill declares its blast radius in frontmatter, and `scripts/check-skills.
 | Label | Skills | Means |
 |---|---|---|
 | `read-only` | `terraform`, `terraform-plan-review`, `kubernetes`, `gitlab-ci`, `github-actions`, `gitops`, `owasp`, `deploy-readiness`, `observability` | Cannot mutate anything. Reads files, reports findings. |
-| `runs-commands` | `docker`, `finops`, `github-repo`, `app-security-scan`, `terraform-wrapper-modules` | Shells out to real tooling (`npm audit`, `gh api`, `aws`, `docker`), writes no files. |
+| `runs-commands` | `docker`, `finops`, `github-repo`, `app-security-scan`, `terraform-wrapper` | Shells out to real tooling (`npm audit`, `gh api`, `aws`, `docker`), writes no files. |
 | `writes-files` | `adr`, `incident-response` | Creates or edits files in your repo. |
 
 Check any skill's label with `grep '^safety:' skills/<name>/SKILL.md`. The repo also ships a `PreToolUse` bash-guard hook that blocks destructive commands regardless of which skill asked.

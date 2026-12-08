@@ -1,6 +1,6 @@
 ---
 name: terraform
-description: "Terraform review, scaffolding, and version upgrades for AWS (terraform-aws-modules) and Azure (azurerm). Use when user says 'review my terraform', 'before I raise an MR', 'scaffold a lambda/rds/s3/eks/vpc', 'check my .tf files', 'upgrade provider', or when working in .tf or .tfvars files. NOTE: if the repo has an `_modules/` directory wrapping `clouddrove/*/aws` modules, use /clouddrove:terraform-wrapper-modules instead — the two patterns conflict."
+description: "Terraform review, scaffolding, and version upgrades for AWS (terraform-aws-modules) and Azure (azurerm). Use when user says 'review my terraform', 'before I raise an MR', 'scaffold a lambda/rds/s3/eks/vpc', 'check my .tf files', 'upgrade provider', or when working in .tf or .tfvars files. NOTE: if the repo has an `_modules/` directory wrapping `clouddrove/*/aws` modules, use /clouddrove:terraform-wrapper instead — the two patterns conflict. For reusable modules published to a registry (terraform-PROVIDER-NAME repos), use /clouddrove:terraform-module."
 safety: read-only
 metadata:
   version: 1.4.0
@@ -93,7 +93,7 @@ shipped rule; deprecate and add. Reused vs new-to-registry IDs are listed under 
 | **TF-VAR-004** | BLOCKING | Hardcoded env-specific value (region, account ID, ARN, env name, CIDR/IP) outside a `backend` block |
 | **TF-OUT-001** | BLOCKING | `output` block missing `description` |
 | **TF-OUT-002** | BLOCKING | Output exposing a secret not marked `sensitive = true` |
-| **TF-PROV-001** | BLOCKING | Provider version unpinned or `>=` (use `~>`) |
+| **TF-PROV-001** | BLOCKING | Provider version unpinned or `>=` (use `~>`). Root configurations only: a reusable module declares `>=` floors on purpose (see `terraform-module`) |
 | **TF-PROV-002** | BLOCKING | No `terraform{}` block / `required_version` / `required_providers` |
 | **TF-STATE-001** | BLOCKING | No remote backend (local state in a shared repo) |
 | **TF-STATE-002** | ADVISORY | S3 backend without `use_lockfile = true` (native S3 state locking, Terraform >= 1.10), or still locking via the deprecated `dynamodb_table` |

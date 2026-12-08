@@ -6,6 +6,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-08
+
+### Changed
+
+- **`terraform-wrapper-modules` renamed to `terraform-wrapper`** (released in 2.0.0 a few
+  hours earlier). Strictly a breaking rename; it ships in a minor because 2.0.0 had been out
+  for less than a day. If you already call `/clouddrove:terraform-wrapper-modules`, switch
+  to `/clouddrove:terraform-wrapper`. Rule IDs are unchanged.
+- The Terraform skills now split by what the repo is: `terraform` (root configurations),
+  `terraform-plan-review` (plans), `terraform-module` (published modules) and
+  `terraform-wrapper` (infra repos built from wrapped modules). Cloud detail lives in each
+  skill's `references/<cloud>.md`.
+- `terraform`: `TF-PROV-001` applies to root configurations only; module repos route to
+  `terraform-module`.
+
+### Added
+
+- **`terraform-module` skill**: build and review reusable Terraform modules (structure,
+  version floors instead of pins, the `enabled` toggle, outputs that survive a disabled
+  module, secure variable defaults, standalone examples, `terraform test` with
+  `mock_provider`, conventional-commit releases). `references/azure.md` covers the
+  terraform-az-modules layout. New `TFMOD-*` rule IDs and fixtures; the clean fixture's
+  tests pass under `terraform test` with no cloud credentials.
+- `terraform-wrapper` has a Clouds section: AWS today, other clouds via
+  `references/<cloud>.md`.
+
 ## [2.0.0] - 2026-12-08
 
 Upgrade notes: update any `/clouddrove:<old-name>` you call (table below). Plugin
@@ -236,6 +262,7 @@ First public release.
 - Bootstrap one-liner falls back to default install dir when no TTY is available, so `curl … | bash` and SSH (without `-t`) both work.
 - Generated adapters (`.cursor/rules/*.mdc`, `AGENTS.md`) are committed and CI enforces they stay in sync with the canonical `skills/*.md` sources.
 
-[Unreleased]: https://github.com/anmolnagpal/devops-skills/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/anmolnagpal/devops-skills/compare/v2.1.0...HEAD
+[2.1.0]: https://github.com/anmolnagpal/devops-skills/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/anmolnagpal/devops-skills/compare/v1.5.0...v2.0.0
 [0.0.1]: https://github.com/anmolnagpal/devops-skills/releases/tag/v0.0.1
