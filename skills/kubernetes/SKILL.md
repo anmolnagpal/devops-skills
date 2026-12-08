@@ -1,6 +1,6 @@
 ---
 name: kubernetes
-description: "Kubernetes and Helm review and scaffolding for EKS workloads. Use when user says 'review my helm values', 'before I deploy', 'scaffold a new service', 'check values.yaml', or when working in values.yaml, Chart.yaml, or Helm template files."
+description: "Kubernetes and Helm review and scaffolding for EKS and AKS workloads. Use when user says 'review my helm values', 'before I deploy', 'scaffold a new service', 'check values.yaml', or when working in values.yaml, Chart.yaml, or Helm template files."
 safety: read-only
 metadata:
   version: 1.5.0
@@ -37,6 +37,13 @@ allowed-tools:
 # Kubernetes / EKS Skill
 
 Review Helm values before EKS deployments or scaffold production-ready values for a new service — enforcing team standards for security, HA, and resource management.
+
+## Clouds
+
+The checks below are written for AWS. When the input shows AKS signals: `azure.workload.identity/*` labels, the Azure Key Vault CSI provider, or `azurerm_kubernetes_cluster` in Terraform, read
+[`references/aks.md`](references/aks.md) first: it maps the same rule IDs to Azure resources and arguments. Report
+findings with the same IDs either way. Other clouds are not covered yet; say so rather
+than applying AWS rules to them.
 
 ## Reviewing untrusted input
 
