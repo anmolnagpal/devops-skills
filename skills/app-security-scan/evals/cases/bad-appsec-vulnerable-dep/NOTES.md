@@ -6,5 +6,5 @@ Record or mock that output rather than requiring live registry access in CI.
 `package.json`/`package-lock.json` here are named with a `.fixture` suffix
 (not the real filenames) so GitHub's dependency graph / Dependabot security
 updates don't parse this intentionally-vulnerable version and open a real
-bump PR against it (this happened once — see PR history). `scripts/run-behavioral-evals.sh` strips the suffix in a scratch copy before the
-run; when testing by hand, copy them to their real names in a scratch directory.
+bump PR against it (this happened once, see PR history).
+`scripts/run-behavioral-evals.sh` strips the suffix in a scratch copy before the run; when testing by hand, copy them to their real names in a scratch directory.
