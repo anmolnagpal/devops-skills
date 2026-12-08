@@ -25,7 +25,7 @@ evals/
    case expects nothing. Catches typos, renamed/deleted rules, and drift between
    the catalog and the evals. No model invocation.
 
-2. **Model grading (manual / harness).** Run the `/tf review` skill against
+2. **Model grading (manual / harness).** Run the `/terraform review` skill against
    each `cases/<name>/` input and compare reported rule IDs to `expected.txt`:
    - **Recall (the pass/fail gate):** every ID in `expected.txt` MUST be reported.
      A missing one = false negative = case fails. `expected.txt` is the

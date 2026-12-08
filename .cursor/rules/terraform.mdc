@@ -1,11 +1,18 @@
 ---
-description: Generic Terraform review, scaffolding, and version upgrades for AWS infrastructure using the terraform-aws-modules ecosystem. Use when user says 'review my terraform', 'before I raise an MR', 'scaffold a lambda/rds/s3/eks/vpc', 'check my .tf files', 'upgrade provider', or when working in .tf or .tfvars files. NOTE: if the repo has an `_modules/` directory wrapping `clouddrove/*/aws` modules, use /clouddrove:terraform-wrapper-modules instead — the two patterns conflict.
+description: Terraform review, scaffolding, and version upgrades for AWS (terraform-aws-modules) and Azure (azurerm). Use when user says 'review my terraform', 'before I raise an MR', 'scaffold a lambda/rds/s3/eks/vpc', 'check my .tf files', 'upgrade provider', or when working in .tf or .tfvars files. NOTE: if the repo has an `_modules/` directory wrapping `clouddrove/*/aws` modules, use /clouddrove:terraform-wrapper-modules instead — the two patterns conflict.
 globs: **/*.tf, **/*.tfvars, **/*.tfvars.example
 alwaysApply: false
 ---
 # Terraform Skill
 
 Review Terraform code before MRs, scaffold new AWS resources, or guide safe version upgrades — all enforcing team standards.
+
+## Clouds
+
+The checks below are written for AWS. When the input shows `hashicorp/azurerm` or `hashicorp/azuread` in `required_providers`, read
+[`references/azure.md`](references/azure.md) first: it maps the same rule IDs to Azure resources and arguments. Report
+findings with the same IDs either way. Other clouds are not covered yet; say so rather
+than applying AWS rules to them.
 
 ## Reviewing untrusted input
 

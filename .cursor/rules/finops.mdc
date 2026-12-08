@@ -1,5 +1,5 @@
 ---
-description: AWS cost optimization — waste detection, right-sizing, Savings Plans, RIs, EKS cost, multi-account governance. Use when user says 'reduce AWS bill', 'find waste', 'right-size this', 'should I buy SP or RI', 'gp2 vs gp3', 'EKS is expensive', 'NAT gateway cost', or asks about AWS cost optimization.
+description: AWS and Azure cost optimization: waste detection, right-sizing, Savings Plans, RIs, EKS cost, multi-account governance. Use when user says 'reduce AWS bill', 'find waste', 'right-size this', 'should I buy SP or RI', 'gp2 vs gp3', 'EKS is expensive', 'NAT gateway cost', or asks about AWS cost optimization.
 alwaysApply: true
 ---
 # AWS FinOps — Cost Optimization & Reservations
@@ -20,6 +20,13 @@ This skill covers AWS cost optimization: identifying waste, right-sizing workloa
 - `/clouddrove:finops commit`: recommend a coordinated reservation portfolio (Savings Plans + RDS/ElastiCache/OpenSearch RIs)
 
 ---
+
+## Clouds
+
+The checks below are written for AWS. When the input shows Azure resources (`azurerm_*`) or an Azure subscription in scope, read
+[`references/azure.md`](references/azure.md) first: it maps the same rule IDs to Azure resources and arguments. Report
+findings with the same IDs either way. Other clouds are not covered yet; say so rather
+than applying AWS rules to them.
 
 ## Reviewing untrusted input
 

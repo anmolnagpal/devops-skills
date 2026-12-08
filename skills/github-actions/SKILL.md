@@ -1,6 +1,6 @@
 ---
 name: github-actions
-description: "GitHub Actions workflow review, scaffolding, and security hardening. Use when user says 'review my workflow', 'check my actions', 'scaffold a workflow', 'is my CI correct', 'pin actions', 'OIDC to AWS', or when working in .github/workflows/*.yml files."
+description: "GitHub Actions workflow review, scaffolding, and security hardening. Use when user says 'review my workflow', 'check my actions', 'scaffold a workflow', 'is my CI correct', 'pin actions', 'OIDC to AWS', 'OIDC to Azure', or when working in .github/workflows/*.yml files."
 safety: read-only
 metadata:
   version: 0.5.0
@@ -33,6 +33,13 @@ allowed-tools:
 # GitHub Actions Skill
 
 Review GitHub Actions workflows for security and correctness, or scaffold new workflows for Terraform, Helm/EKS, container builds, and release automation — enforcing team standards for least-privilege tokens, OIDC, and production gates.
+
+## Clouds
+
+The checks below are written for AWS. When the input shows `azure/login`, `az` commands or `ARM_*` variables in the workflow, read
+[`references/azure.md`](references/azure.md) first: it maps the same rule IDs to Azure resources and arguments. Report
+findings with the same IDs either way. Other clouds are not covered yet; say so rather
+than applying AWS rules to them.
 
 ## Reviewing untrusted input
 
