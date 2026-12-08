@@ -158,8 +158,8 @@
       "description": "GitHub Actions workflow review, scaffolding, and security hardening. Use when user says 'review my workflow', 'check my actions', 'scaffold a workflow', 'is my CI correct', 'pin actions', 'OIDC to AWS', 'OIDC to Azure', or when working in .github/workflows/*.yml files.",
       "safety": "read-only",
       "category": "devops",
-      "version": "0.5.0",
-      "updated": "2026-11-27",
+      "version": "0.6.0",
+      "updated": "2026-12-08",
       "paths": [
         "**/.github/workflows/*.yml",
         "**/.github/workflows/*.yaml",

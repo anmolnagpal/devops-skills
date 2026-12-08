@@ -1,0 +1,23 @@
+# Fixture: two reusable workflow calls that can never start (CICD-OPS-006).
+name: ci
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # lint.yml does not exist in this repo: every run ends in startup_failure.
+  lint:
+    uses: ./.github/workflows/lint.yml
+
+  # checks.yml requests id-token: write; this caller grants contents: read only.
+  checks:
+    uses: ./.github/workflows/checks.yml
+    permissions:
+      contents: read

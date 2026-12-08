@@ -3,10 +3,10 @@ name: github-actions
 description: "GitHub Actions workflow review, scaffolding, and security hardening. Use when user says 'review my workflow', 'check my actions', 'scaffold a workflow', 'is my CI correct', 'pin actions', 'OIDC to AWS', 'OIDC to Azure', or when working in .github/workflows/*.yml files."
 safety: read-only
 metadata:
-  version: 0.5.0
+  version: 0.6.0
   author: Anmol Nagpal
   category: devops
-  updated: 2026-11-27
+  updated: 2026-12-08
 frameworks:
   mitre_attack:
     - T1195.002
@@ -95,6 +95,7 @@ for each is in REVIEW below.
 | **CICD-FLOW-002** | BLOCKING | Production deploy without `environment:` protection |
 | **CICD-SEC-003** | BLOCKING | Script injection: `${{ github.event.* }}` in `run:` |
 | **CICD-SEC-004** | BLOCKING | Self-hosted runner on public repo without fork restriction |
+| **CICD-OPS-006** | BLOCKING | A reusable workflow call that cannot start: the called file or ref does not exist, or the caller grants fewer `permissions` than the called jobs request. The run ends in `startup_failure` with 0 jobs and never shows as a pull request check, so a green PR hides it |
 | **CICD-OPS-001** | ADVISORY | No `concurrency` group (overlapping runs) |
 | **CICD-OPS-002** | ADVISORY | Job missing `timeout-minutes` |
 | **CICD-OPS-003** | ADVISORY | No caching for known tool installs |
@@ -108,7 +109,7 @@ for each is in REVIEW below.
 | **META-SUP-001** | ADVISORY | `gha-skill:ignore` suppression missing a `-- reason` |
 
 **Reused from auditkit:** `CICD-PIN-001`, `CICD-PERM-001`, `CICD-SEC-001`, `CICD-FLOW-002`, `CICD-SCAN-001`, `SEC-IAM-002`.
-**Registered in `rules/rule-ids.yaml`:** `CICD-SEC-002`/`003`/`004`, `CICD-OPS-001`–`005`, `CICD-PERM-002`, `CICD-SCAN-002`/`003`, `CICD-FLOW-001`, `META-SUP-001`.
+**Registered in `rules/rule-ids.yaml`:** `CICD-SEC-002`/`003`/`004`, `CICD-OPS-001`–`006`, `CICD-PERM-002`, `CICD-SCAN-002`/`003`, `CICD-FLOW-001`, `META-SUP-001`.
 
 **Output:** every finding carries its rule ID. **Suppression:** a repo may accept a
 known risk with `# gha-skill:ignore <RULE-ID> -- <reason>` on the line above; honor
@@ -122,6 +123,7 @@ it. Evals: [`evals/`](./evals/).
 1. `pull_request_target` used only to add labels/comments via `actions/github-script`, with **no checkout** of PR head at all — `CICD-SEC-002` targets the checkout-of-untrusted-code RCE pattern specifically; verify there's no `actions/checkout` step with `ref: ${{ github.event.pull_request.head.sha }}` before excluding.
 2. `${{ github.event.* }}` fields that are GitHub-controlled and not attacker-influenced (e.g. `github.event.repository.name`, `github.run_id`) interpolated into `run:` — `CICD-SEC-003` targets attacker-controlled fields (PR title/body, branch name, commit message, issue title).
 3. Self-hosted runners on a **private** repo with no external contributors — `CICD-SEC-004` targets public-repo exposure to arbitrary fork PRs.
+4. A reusable workflow (`uses: <owner>/<repo>/.github/workflows/<file>.yml@<tag>`) from an owner the caller names as trusted (its own shared-workflows repo), on a maintained release tag such as `@v2`, is not a `CICD-PIN-001` finding. Pinning your own reusable workflows to a SHA means a pull request in every consumer repo for each fix, which teams skip. Third-party actions inside those workflows still need SHA pins, and a branch ref (`@master`, `@main`) is still a finding. Without a named trusted owner, report as usual.
 
 Exception: if the "label-only" workflow's `actions/github-script` step actually
 executes untrusted PR content (e.g. `eval`s the PR title), or the private repo grants
@@ -167,6 +169,11 @@ Summary: X blocking issue(s), Y advisory issue(s).
 6. **CICD-FLOW-002 Production deploy without environment protection** — `environment: production` missing or no required reviewers → add environment with required reviewers.
 7. **CICD-SEC-003 `run:` script injection** — interpolating `${{ github.event.* }}` directly into shell → use an `env:` mapping then reference `$VAR`.
 8. **CICD-SEC-004 Self-hosted runner on public repo without restriction** — fork PRs can run arbitrary code on your infra. Use `pull_request_target` controls or ephemeral runners only.
+9. **CICD-OPS-006 Reusable workflow call that cannot start.** For every job with `uses:` pointing at a workflow file:
+   - Local call (`./.github/workflows/x.yml`): the file must exist in the repo.
+   - Remote call: when you can read the called repo (or the caller gives its file list or recent runs), the file must exist at that ref. Files are renamed and deleted in shared-workflow repos (for example `auto_merge.yml@master` replaced by `pr-auto-merge.yml@v2`); a caller still on the old name fails on every run.
+   - Permissions: a caller job's `permissions:` must include everything the called jobs declare (`id-token: write` for OIDC is the usual miss). GitHub refuses to start the run otherwise.
+   Evidence the caller can give: a run for the workflow with conclusion `startup_failure` and 0 jobs. Fix: point at the current file and a release tag, and grant the permissions the called workflow needs.
 
 ### Advisory issues
 
