@@ -214,6 +214,20 @@ REPO:
   REPO-DEP-001: 'automated dependency security updates disabled (Dependabot, Renovate, dependency scanning)'
   REPO-DEP-002: 'no version-update config (dependabot.yml, Renovate)'
 
+# ── Terraform module authoring (reusable modules, not roots) ───────────────────
+TFMOD:
+  TFMOD-STRUCT-001: 'module missing a standard file or examples/'
+  TFMOD-STRUCT-002: 'provider configuration or backend inside a reusable module'
+  TFMOD-VER-001: 'module has no required_version or no provider minimum'
+  TFMOD-VER-002: 'module pins a provider to an exact or patch-level version'
+  TFMOD-VER-003: 'open upper bound across an untested provider major'
+  TFMOD-TOG-001: 'output breaks when the module is disabled (unguarded [0] index)'
+  TFMOD-TOG-002: 'no enabled toggle, or a resource ignores it'
+  TFMOD-SAFE-001: 'variable default exposes or weakens a resource'
+  TFMOD-EX-001: 'example cannot init standalone or does not use the local module'
+  TFMOD-TEST-001: 'no terraform tests, tests need real credentials, or no assertions'
+  TFMOD-DOC-001: 'README missing or stale, or module metadata names the wrong repo'
+
 # ── Vulnerability management ──────────────────────────────────────────────────
 VULN:
   VULN-TRI-001: 'known exploited CVE (CISA KEV) open with a fix available'

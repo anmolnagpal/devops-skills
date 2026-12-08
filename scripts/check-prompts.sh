@@ -49,6 +49,7 @@ OVERLAPPING = {
     "gitlab-repo": "gitlab-ci",
     "github-repo": "github-actions",
     "vulnerability-management": "app-security-scan",
+    "terraform-module-authoring": "terraform",
 }
 
 fail = 0

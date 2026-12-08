@@ -6,6 +6,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **`terraform-module-authoring` skill**: build and review reusable Terraform modules
+  (structure, version floors instead of pins, the `enabled` toggle, outputs that survive a
+  disabled module, secure variable defaults, standalone examples, `terraform test` with
+  `mock_provider`, conventional-commit releases). `references/azure.md` covers the
+  terraform-az-modules layout. New `TFMOD-*` rule IDs and fixtures; the clean fixture's
+  tests pass under `terraform test` with no cloud credentials.
+
+### Changed
+
+- `terraform`: `TF-PROV-001` applies to root configurations only; module repos route to
+  `terraform-module-authoring`.
+
 ## [2.0.0] - 2026-12-08
 
 Upgrade notes: update any `/clouddrove:<old-name>` you call (table below). Plugin

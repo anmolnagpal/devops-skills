@@ -2,7 +2,7 @@
 
 Generated from `skills/<name>/SKILL.md` frontmatter by `scripts/generate-index.py`. Do not hand-edit.
 
-17 of 19 skills carry framework mappings. Skills without a security-relevant mapping (finops, adr) are intentionally omitted.
+18 of 20 skills carry framework mappings. Skills without a security-relevant mapping (finops, adr) are intentionally omitted.
 
 ## MITRE ATT&CK (Enterprise)
 
@@ -17,7 +17,7 @@ Reference: https://attack.mitre.org/techniques/
 | T1110 | `owasp` |
 | T1190 | `app-security-scan`, `owasp`, `vulnerability-management` |
 | T1195 | `app-security-scan`, `github-repo`, `gitlab-ci`, `gitlab-repo`, `gitops` |
-| T1195.001 | `app-security-scan`, `vulnerability-management` |
+| T1195.001 | `app-security-scan`, `terraform-module-authoring`, `vulnerability-management` |
 | T1195.002 | `github-actions` |
 | T1199 | `github-repo`, `gitlab-repo` |
 | T1203 | `vulnerability-management` |
@@ -47,7 +47,7 @@ Reference: https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-2
 | DE.AE-06 | `observability` |
 | DE.CM-01 | `security-logging` |
 | DE.CM-09 | `gitops`, `observability`, `terraform`, `terraform-plan-review`, `terraform-wrapper-modules` |
-| GV.SC-07 | `app-security-scan`, `github-actions`, `github-repo`, `gitlab-ci`, `gitlab-repo`, `gitops` |
+| GV.SC-07 | `app-security-scan`, `github-actions`, `github-repo`, `gitlab-ci`, `gitlab-repo`, `gitops`, `terraform-module-authoring` |
 | ID.AM-08 | `security-logging` |
 | ID.IM-03 | `incident-response` |
 | ID.IM-04 | `deploy-readiness` |
@@ -62,7 +62,7 @@ Reference: https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-2
 | PR.DS-11 | `terraform-plan-review` |
 | PR.IR-01 | `kubernetes` |
 | PR.IR-04 | `kubernetes` |
-| PR.PS-01 | `deploy-readiness`, `docker`, `kubernetes`, `security-logging` |
+| PR.PS-01 | `deploy-readiness`, `docker`, `kubernetes`, `security-logging`, `terraform-module-authoring` |
 | PR.PS-02 | `app-security-scan`, `docker`, `vulnerability-management` |
 | PR.PS-04 | `observability`, `security-logging` |
 | PR.PS-06 | `app-security-scan`, `deploy-readiness`, `github-repo`, `gitlab-repo`, `gitops`, `owasp`, `terraform`, `terraform-plan-review`, `terraform-wrapper-modules` |
@@ -89,7 +89,7 @@ Reference: https://d3fend.mitre.org/
 | Platform Hardening | `docker` |
 | Platform Monitoring | `observability`, `security-logging` |
 | Restore Software | `deploy-readiness` |
-| Software Component Inventory | `github-repo`, `gitlab-repo`, `vulnerability-management` |
+| Software Component Inventory | `github-repo`, `gitlab-repo`, `terraform-module-authoring`, `vulnerability-management` |
 | Software Update | `app-security-scan`, `vulnerability-management` |
 | System Configuration Permissions | `gitops`, `kubernetes`, `terraform`, `terraform-plan-review`, `terraform-wrapper-modules` |
 | User Account Permissions | `github-repo`, `gitlab-repo` |
