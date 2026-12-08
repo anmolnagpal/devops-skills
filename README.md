@@ -42,22 +42,24 @@ A markdown file that teaches your coding agent one job properly: what to check, 
 
 | | Skill | What it does | Auto-triggers on |
 |---|---|---|---|
-| **IaC** | [`terraform`](skills/terraform/SKILL.md) | Terraform review, AWS resource scaffolding, provider upgrades | `**/*.tf`, `**/*.tfvars` |
+| **IaC** | [`terraform`](skills/terraform/SKILL.md) | Terraform review, scaffolding and provider upgrades for AWS and Azure | `**/*.tf`, `**/*.tfvars` |
 |  | [`terraform-wrapper-modules`](skills/terraform-wrapper-modules/SKILL.md) | CloudDrove wrapper-module pattern, SOC2/GDPR control mapping. Supersedes `terraform` on these repos | `_modules/**/*.tf`, `environments/**/*.tf` |
 |  | [`terraform-plan-review`](skills/terraform-plan-review/SKILL.md) | Reviews the **plan**, not the source: what this apply destroys, replaces, or leaks | `**/tfplan*.json` |
-| **Containers** | [`kubernetes`](skills/kubernetes/SKILL.md) | Helm values review and scaffolding, workload and RBAC security | `**/values*.yaml`, `**/Chart.yaml` |
+| **Containers** | [`kubernetes`](skills/kubernetes/SKILL.md) | Helm values review and scaffolding, workload and RBAC security (EKS, AKS) | `**/values*.yaml`, `**/Chart.yaml` |
 |  | [`docker`](skills/docker/SKILL.md) | Dockerfile review, image size, Compose, registry workflows | `**/Dockerfile`, `**/docker-compose*.yml` |
-| **CI/CD** | [`github-actions`](skills/github-actions/SKILL.md) | Workflow review and hardening (OIDC, SHA pinning, injection) | `**/.github/workflows/*.yml` |
+| **CI/CD** | [`github-actions`](skills/github-actions/SKILL.md) | Workflow review and hardening (OIDC to AWS and Azure, SHA pinning, injection) | `**/.github/workflows/*.yml` |
 |  | [`gitlab-ci`](skills/gitlab-ci/SKILL.md) | GitLab CI pipeline review and Terraform/Helm scaffolds | `**/.gitlab-ci.yml` |
 |  | [`gitops`](skills/gitops/SKILL.md) | Argo CD and Flux: mutable refs, wildcard AppProjects, unguarded auto-prune, sync waves | `**/argocd/**`, `**/flux-system/**` |
+| **Source control** | [`github-repo`](skills/github-repo/SKILL.md) | GitHub repo settings: rulesets, CODEOWNERS, Dependabot, secret scanning, releases | `**/CODEOWNERS`, `**/.github/dependabot.yml` |
+|  | [`gitlab-repo`](skills/gitlab-repo/SKILL.md) | GitLab project settings: protected branches, MR approvals, job token scope, secret push protection, Renovate | `**/.gitlab/CODEOWNERS`, `**/renovate.json` |
 | **Security** | [`owasp`](skills/owasp/SKILL.md) | OWASP Top 10:2025, ASVS 5.0, Agentic AI risks. Severity judged by exploitability | manual |
 |  | [`app-security-scan`](skills/app-security-scan/SKILL.md) | Dependency audit via the real ecosystem tool, security headers, CORS | manual |
+|  | [`vulnerability-management`](skills/vulnerability-management/SKILL.md) | CVE triage by KEV, EPSS and reachability; "are we affected by CVE-X"; scanner ignores, EOL images, SBOM and VEX | `**/.trivyignore*`, `**/.grype.yaml` |
 | **Observability** | [`observability`](skills/observability/SKILL.md) | Logging, retention, metrics, alerts that actually page a human, tracing, SLOs | `**/prometheus*.y*ml`, `**/alertmanager*.y*ml` |
 |  | [`security-logging`](skills/security-logging/SKILL.md) | Audit/access-log posture across k8s (incl. k3s/RKE2), GKE, AKS, and CloudWatch: is it on, complete, off-host, and tamper-proof | `**/audit-policy*.yaml`, `**/kube-apiserver*.yaml` |
-| **Cost** | [`finops`](skills/finops/SKILL.md) | AWS waste detection, right-sizing, Savings Plans/RIs, EKS cost | manual |
+| **Cost** | [`finops`](skills/finops/SKILL.md) | AWS and Azure waste detection, right-sizing, Savings Plans/RIs, EKS cost | manual |
 | **Delivery** | [`deploy-readiness`](skills/deploy-readiness/SKILL.md) | Rollout strategy, production-readiness gate, rollback playbook | manual |
 |  | [`incident-response`](skills/incident-response/SKILL.md) | Runbooks that work at 03:00, on-call readiness, blameless postmortems | `**/docs/runbooks/*.md` |
-|  | [`github-repo`](skills/github-repo/SKILL.md) | Repo hygiene: branch protection, CODEOWNERS, releases, required docs | `**/CODEOWNERS`, `**/.github/dependabot.yml` |
 |  | [`adr`](skills/adr/SKILL.md) | Capture architectural decisions as structured ADRs | `**/docs/adr/*.md` |
 
 ## Using them

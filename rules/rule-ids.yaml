@@ -85,6 +85,8 @@ CICD:
   CICD-PIN-001: 'action not SHA-pinned'
   CICD-PERM-001: 'GITHUB_TOKEN over-privileged'
   CICD-PERM-002: 'no contents:read baseline'
+  CICD-PERM-003: 'pipeline variables overridable by developers'
+  CICD-PERM-004: 'CI job token accepted from any project (no inbound allowlist)'
   CICD-SEC-001: 'secret hardcoded in workflow'
   CICD-SEC-002: 'pull_request_target checks out PR head'
   CICD-SEC-003: 'script injection via ${{ github.event.* }}'
@@ -202,13 +204,25 @@ REPO:
   REPO-PR-002: 'no required status checks'
   REPO-PR-003: 'fork PRs run workflows without approval'
   REPO-PR-004: 'squash-merge not enforced'
+  REPO-PR-005: 'authors or committers can approve their own change'
+  REPO-PR-006: 'approvals not reset when new commits are pushed'
   REPO-DOC-001: 'no README'
   REPO-DOC-002: 'no CONTRIBUTING/runbook'
   REPO-DOC-003: 'no PR/issue templates'
   REPO-TEST-001: 'no test coverage'
   REPO-CODE-001: 'no CODEOWNERS'
-  REPO-DEP-001: 'Dependabot security updates disabled'
-  REPO-DEP-002: 'no Dependabot version-update config'
+  REPO-DEP-001: 'automated dependency security updates disabled (Dependabot, Renovate, dependency scanning)'
+  REPO-DEP-002: 'no version-update config (dependabot.yml, Renovate)'
+
+# ── Vulnerability management ──────────────────────────────────────────────────
+VULN:
+  VULN-TRI-001: 'known exploited CVE (CISA KEV) open with a fix available'
+  VULN-TRI-002: 'critical CVE with a fix available on an internet-facing production path'
+  VULN-TRI-003: 'vulnerability suppression without a reason or expiry'
+  VULN-SCAN-001: 'CI vulnerability scan can never fail'
+  VULN-SCAN-002: 'scanner pinned to a floating tag in a job with deploy credentials'
+  VULN-EOL-001: 'end-of-life base image or runtime'
+  VULN-SBOM-001: 'release artifacts built without an SBOM'
 
 # ── Skill-local: CloudDrove wrapper Terraform (wrapper-tf only) ────────────────
 # These are specific to the /clouddrove:terraform-wrapper-modules skill and not part of the

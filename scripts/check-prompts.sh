@@ -46,6 +46,9 @@ OVERLAPPING = {
     "github-actions": "gitlab-ci",
     "gitops": "kubernetes",
     "deploy-readiness": "kubernetes",
+    "gitlab-repo": "gitlab-ci",
+    "github-repo": "github-actions",
+    "vulnerability-management": "app-security-scan",
 }
 
 fail = 0
