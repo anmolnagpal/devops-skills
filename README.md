@@ -10,12 +10,12 @@
 ![Codex](https://img.shields.io/badge/Codex-AGENTS.md-green)
 
 ![skills](https://img.shields.io/badge/skills-20-brightgreen)
-![rule IDs](https://img.shields.io/badge/rule_IDs-196-blue)
-![eval fixtures](https://img.shields.io/badge/eval_fixtures-119-green)
+![rule IDs](https://img.shields.io/badge/rule_IDs-198-blue)
+![eval fixtures](https://img.shields.io/badge/eval_fixtures-122-green)
 [![frameworks](https://img.shields.io/badge/mapped-MITRE_ATT%26CK_·_NIST_CSF_2.0_·_D3FEND-8A2BE2)](FRAMEWORKS.md)
 [![agentskills.io](https://img.shields.io/badge/agentskills.io-conformant-0aa)](https://agentskills.io)
 
-**20 skills · 196 stable rule IDs · 119 eval fixtures · AWS and Azure · mapped to MITRE ATT&CK, NIST CSF 2.0 & D3FEND.** Findings are tested against fixtures, not asserted, and one rule was [live-validated against a real k3s cluster](skills/security-logging/SKILL.md).
+**20 skills · 198 stable rule IDs · 122 eval fixtures · AWS and Azure · mapped to MITRE ATT&CK, NIST CSF 2.0 & D3FEND.** Findings are tested against fixtures, not asserted, and one rule was [live-validated against a real k3s cluster](skills/security-logging/SKILL.md).
 
 ## Install
 
@@ -129,7 +129,7 @@ ADVISORY: should fix
 Summary: 2 blocking issue(s), 1 advisory issue(s).
 ```
 
-Those rule IDs are the point. All 196 live in [`rules/rule-ids.yaml`](rules/rule-ids.yaml), CI rejects any a skill invents, and the [auditkit](https://github.com/clouddrove-ci/auditkit) audit engine reads the same registry, so an inline finding and a deep-audit finding are the same finding.
+Those rule IDs are the point. All 198 live in [`rules/rule-ids.yaml`](rules/rule-ids.yaml), CI rejects any a skill invents, and the [auditkit](https://github.com/clouddrove-ci/auditkit) audit engine reads the same registry, so an inline finding and a deep-audit finding are the same finding.
 
 ## Mapped to the frameworks
 
@@ -151,7 +151,7 @@ Ask to save a review and you get a [diffable markdown report](_docs/REVIEW-REPOR
 
 **Every skill declares what it can touch.** `read-only`, `runs-commands`, or `writes-files` in frontmatter, and CI fails if the label disagrees with the skill's tool list. Eleven of the twenty cannot modify your repo at all. The bundled bash-guard hook blocks destructive commands too, though it stops accidents rather than attacks: it matches command text, so it is a speed bump, not a boundary.
 
-**Findings are tested, not asserted.** 119 fixtures across 17 skills exercise the catalog, and the last live run scored [60/63 with every failure being a bad expectation rather than a bad skill](_docs/EVAL-RESULTS.md). Each skill also ships trigger-phrase evals, because a skill with a weak description never loads at all and no rule test would notice.
+**Findings are tested, not asserted.** 122 fixtures across 18 skills exercise the catalog, and the last live run scored [60/63 with every failure being a bad expectation rather than a bad skill](_docs/EVAL-RESULTS.md). Each skill also ships trigger-phrase evals, because a skill with a weak description never loads at all and no rule test would notice.
 
 ## Clouds and roadmap
 
