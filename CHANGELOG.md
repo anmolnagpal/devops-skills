@@ -6,6 +6,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-12-08
+
+### Added
+
+- Google Cloud and DigitalOcean references for `terraform` (`references/gcp.md`,
+  `references/digitalocean.md`), `kubernetes` (`references/gke.md`, `references/doks.md`) and
+  `finops` (`references/gcp.md`, `references/digitalocean.md`), mapping the same rule IDs to
+  each cloud's resources and arguments. Where a rule has no equivalent (Arm Droplets, spot on
+  DOKS, CMEK when Google already encrypts), the reference says so instead of reporting it.
+- `terraform` fixtures: a bad and a clean root for Google Cloud and for DigitalOcean.
+
+### Fixed
+
+- `terraform` clean Azure fixture had no diagnostic setting, so a live review correctly reported
+  SEC-LOG-001 on a case meant to be clean. Found by the first live run of the cloud fixtures
+  (`claude -p` against this tree): all six Azure, Google Cloud and DigitalOcean cases now pass
+  (every expected ID found on bad cases, zero findings on clean cases).
+
+### Changed
+
+- The Clouds section of `terraform`, `kubernetes` and `finops` is a table of clouds, the
+  signals that identify each, and its reference. Descriptions name the new clouds.
+- README roadmap: Google Cloud and DigitalOcean supported in `terraform`, `kubernetes` and
+  `finops`; `terraform-plan-review` and `github-actions` remain planned.
+
 ## [2.2.0] - 2026-12-08
 
 ### Added
@@ -279,7 +304,8 @@ First public release.
 - Bootstrap one-liner falls back to default install dir when no TTY is available, so `curl … | bash` and SSH (without `-t`) both work.
 - Generated adapters (`.cursor/rules/*.mdc`, `AGENTS.md`) are committed and CI enforces they stay in sync with the canonical `skills/*.md` sources.
 
-[Unreleased]: https://github.com/anmolnagpal/devops-skills/compare/v2.2.0...HEAD
+[Unreleased]: https://github.com/anmolnagpal/devops-skills/compare/v2.3.0...HEAD
+[2.3.0]: https://github.com/anmolnagpal/devops-skills/compare/v2.2.0...v2.3.0
 [2.2.0]: https://github.com/anmolnagpal/devops-skills/compare/v2.1.0...v2.2.0
 [2.1.0]: https://github.com/anmolnagpal/devops-skills/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/anmolnagpal/devops-skills/compare/v1.5.0...v2.0.0

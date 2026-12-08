@@ -39,6 +39,11 @@ variable "private_endpoint_subnet_id" {
   type        = string
 }
 
+variable "log_analytics_workspace_id" {
+  description = "Log Analytics workspace that receives diagnostic logs"
+  type        = string
+}
+
 locals {
   common_tags = {
     Name        = "acme-data"
@@ -76,6 +81,20 @@ resource "azurerm_private_endpoint" "data_blob" {
     private_connection_resource_id = azurerm_storage_account.data.id
     subresource_names              = ["blob"]
     is_manual_connection           = false
+  }
+}
+
+resource "azurerm_monitor_diagnostic_setting" "data_blob" {
+  name                       = "diag-acmedata-${var.environment}-blob"
+  target_resource_id         = "${azurerm_storage_account.data.id}/blobServices/default"
+  log_analytics_workspace_id = var.log_analytics_workspace_id
+
+  enabled_log {
+    category_group = "audit"
+  }
+
+  enabled_metric {
+    category = "Transaction"
   }
 }
 

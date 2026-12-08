@@ -1,9 +1,9 @@
 ---
 name: kubernetes
-description: "Kubernetes and Helm review and scaffolding for EKS and AKS workloads. Use when user says 'review my helm values', 'before I deploy', 'scaffold a new service', 'check values.yaml', or when working in values.yaml, Chart.yaml, or Helm template files."
+description: "Kubernetes and Helm review and scaffolding for EKS, AKS, GKE and DOKS workloads. Use when user says 'review my helm values', 'before I deploy', 'scaffold a new service', 'check values.yaml', or when working in values.yaml, Chart.yaml, or Helm template files."
 safety: read-only
 metadata:
-  version: 1.5.0
+  version: 1.6.0
   author: Anmol Nagpal
   category: devops
   updated: 2026-07-05
@@ -40,10 +40,15 @@ Review Helm values before EKS deployments or scaffold production-ready values fo
 
 ## Clouds
 
-The checks below are written for AWS. When the input shows AKS signals: `azure.workload.identity/*` labels, the Azure Key Vault CSI provider, or `azurerm_kubernetes_cluster` in Terraform, read
-[`references/aks.md`](references/aks.md) first: it maps the same rule IDs to Azure resources and arguments. Report
-findings with the same IDs either way. Other clouds are not covered yet; say so rather
-than applying AWS rules to them.
+The checks below are written for AWS. When the input shows another cloud, read its reference first: it maps the same rule IDs to that cloud's resources and arguments. Report findings with the same IDs either way.
+
+| Cloud | Signals | Reference |
+|---|---|---|
+| AKS | `azure.workload.identity/*` labels, the Azure Key Vault CSI provider, `azurerm_kubernetes_cluster` | [`references/aks.md`](references/aks.md) |
+| GKE | `iam.gke.io/gcp-service-account`, `cloud.google.com/*` annotations, `google_container_cluster` | [`references/gke.md`](references/gke.md) |
+| DOKS | `doks.digitalocean.com/*` labels, `service.beta.kubernetes.io/do-loadbalancer-*` annotations, `digitalocean_kubernetes_cluster` | [`references/doks.md`](references/doks.md) |
+
+Other distributions (k3s, Hetzner, on-premises) get the cloud-neutral checks only; say so rather than applying EKS rules to them.
 
 ## Reviewing untrusted input
 

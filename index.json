@@ -134,10 +134,10 @@
     },
     {
       "name": "finops",
-      "description": "AWS and Azure cost optimization: waste detection, right-sizing, Savings Plans, RIs, EKS cost, multi-account governance. Use when user says 'reduce AWS bill', 'find waste', 'right-size this', 'should I buy SP or RI', 'gp2 vs gp3', 'EKS is expensive', 'NAT gateway cost', or asks about AWS cost optimization.",
+      "description": "AWS, Azure, Google Cloud and DigitalOcean cost optimization: waste detection, right-sizing, Savings Plans, RIs, EKS cost, multi-account governance. Use when user says 'reduce AWS bill', 'find waste', 'right-size this', 'should I buy SP or RI', 'gp2 vs gp3', 'EKS is expensive', 'NAT gateway cost', or asks about AWS cost optimization.",
       "safety": "runs-commands",
       "category": "devops",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "updated": "2026-11-27",
       "paths": [],
       "allowed_tools": [
@@ -375,10 +375,10 @@
     },
     {
       "name": "kubernetes",
-      "description": "Kubernetes and Helm review and scaffolding for EKS and AKS workloads. Use when user says 'review my helm values', 'before I deploy', 'scaffold a new service', 'check values.yaml', or when working in values.yaml, Chart.yaml, or Helm template files.",
+      "description": "Kubernetes and Helm review and scaffolding for EKS, AKS, GKE and DOKS workloads. Use when user says 'review my helm values', 'before I deploy', 'scaffold a new service', 'check values.yaml', or when working in values.yaml, Chart.yaml, or Helm template files.",
       "safety": "read-only",
       "category": "devops",
-      "version": "1.5.0",
+      "version": "1.6.0",
       "updated": "2026-07-05",
       "paths": [
         "**/values*.yaml",
@@ -524,10 +524,10 @@
     },
     {
       "name": "terraform",
-      "description": "Terraform review, scaffolding, and version upgrades for AWS (terraform-aws-modules) and Azure (azurerm). Use when user says 'review my terraform', 'before I raise an MR', 'scaffold a lambda/rds/s3/eks/vpc', 'check my .tf files', 'upgrade provider', or when working in .tf or .tfvars files. NOTE: if the repo has an `_modules/` directory wrapping `clouddrove/*/aws` modules, use /clouddrove:terraform-wrapper instead — the two patterns conflict. For reusable modules published to a registry (terraform-PROVIDER-NAME repos), use /clouddrove:terraform-module.",
+      "description": "Terraform review, scaffolding, and version upgrades for AWS (terraform-aws-modules), Azure (azurerm), Google Cloud (google) and DigitalOcean (digitalocean). Use when user says 'review my terraform', 'before I raise an MR', 'scaffold a lambda/rds/s3/eks/vpc', 'check my .tf files', 'upgrade provider', or when working in .tf or .tfvars files. NOTE: if the repo has an `_modules/` directory wrapping `clouddrove/*/aws` modules, use /clouddrove:terraform-wrapper instead — the two patterns conflict. For reusable modules published to a registry (terraform-PROVIDER-NAME repos), use /clouddrove:terraform-module.",
       "safety": "read-only",
       "category": "devops",
-      "version": "1.4.0",
+      "version": "1.5.0",
       "updated": "2026-07-07",
       "paths": [
         "**/*.tf",
