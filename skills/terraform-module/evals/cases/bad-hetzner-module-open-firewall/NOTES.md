@@ -1,0 +1,1 @@
+Fixture (hetzner): module configures its own provider with a token, pins it exactly, gives every inbound rule a default source of the whole internet, breaks outputs when create_firewall = false, has an example that cannot init on its own (registry source, no provider), and has no tests.
