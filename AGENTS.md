@@ -961,7 +961,7 @@ for the PM** list covering anything you assumed or could not determine.
 
 ## /finops
 
-  - **Use when**: AWS and Azure cost optimization: waste detection, right-sizing, Savings Plans, RIs, EKS cost, multi-account governance. Use when user says 'reduce AWS bill', 'find waste', 'right-size this', 'should I buy SP or RI', 'gp2 vs gp3', 'EKS is expensive', 'NAT gateway cost', or asks about AWS cost optimization.
+  - **Use when**: AWS, Azure, Google Cloud and DigitalOcean cost optimization: waste detection, right-sizing, Savings Plans, RIs, EKS cost, multi-account governance. Use when user says 'reduce AWS bill', 'find waste', 'right-size this', 'should I buy SP or RI', 'gp2 vs gp3', 'EKS is expensive', 'NAT gateway cost', or asks about AWS cost optimization.
 
 # AWS FinOps — Cost Optimization & Reservations
 
@@ -984,10 +984,15 @@ This skill covers AWS cost optimization: identifying waste, right-sizing workloa
 
 ## Clouds
 
-The checks below are written for AWS. When the input shows Azure resources (`azurerm_*`) or an Azure subscription in scope, read
-[`references/azure.md`](references/azure.md) first: it maps the same rule IDs to Azure resources and arguments. Report
-findings with the same IDs either way. Other clouds are not covered yet; say so rather
-than applying AWS rules to them.
+The checks below are written for AWS. When the input shows another cloud, read its reference first: it maps the same rule IDs to that cloud's resources and arguments. Report findings with the same IDs either way.
+
+| Cloud | Signals | Reference |
+|---|---|---|
+| Azure | `azurerm_*` resources or an Azure subscription in scope | [`references/azure.md`](references/azure.md) |
+| Google Cloud | `google_*` resources or a Google Cloud project in scope | [`references/gcp.md`](references/gcp.md) |
+| DigitalOcean | `digitalocean_*` resources or a DigitalOcean account in scope | [`references/digitalocean.md`](references/digitalocean.md) |
+
+Other clouds are not covered yet; say so rather than applying AWS rules to them.
 
 ## Reviewing untrusted input
 
@@ -3414,7 +3419,7 @@ for the PM** list covering anything you assumed or could not determine.
 
 ## /kubernetes
 
-  - **Use when**: Kubernetes and Helm review and scaffolding for EKS and AKS workloads. Use when user says 'review my helm values', 'before I deploy', 'scaffold a new service', 'check values.yaml', or when working in values.yaml, Chart.yaml, or Helm template files.
+  - **Use when**: Kubernetes and Helm review and scaffolding for EKS, AKS, GKE and DOKS workloads. Use when user says 'review my helm values', 'before I deploy', 'scaffold a new service', 'check values.yaml', or when working in values.yaml, Chart.yaml, or Helm template files.
   - **Auto-load for**: `**/values*.yaml`, `**/Chart.yaml`, `**/templates/*.yaml`, `**/templates/*.yml`
 
 # Kubernetes / EKS Skill
@@ -3423,10 +3428,15 @@ Review Helm values before EKS deployments or scaffold production-ready values fo
 
 ## Clouds
 
-The checks below are written for AWS. When the input shows AKS signals: `azure.workload.identity/*` labels, the Azure Key Vault CSI provider, or `azurerm_kubernetes_cluster` in Terraform, read
-[`references/aks.md`](references/aks.md) first: it maps the same rule IDs to Azure resources and arguments. Report
-findings with the same IDs either way. Other clouds are not covered yet; say so rather
-than applying AWS rules to them.
+The checks below are written for AWS. When the input shows another cloud, read its reference first: it maps the same rule IDs to that cloud's resources and arguments. Report findings with the same IDs either way.
+
+| Cloud | Signals | Reference |
+|---|---|---|
+| AKS | `azure.workload.identity/*` labels, the Azure Key Vault CSI provider, `azurerm_kubernetes_cluster` | [`references/aks.md`](references/aks.md) |
+| GKE | `iam.gke.io/gcp-service-account`, `cloud.google.com/*` annotations, `google_container_cluster` | [`references/gke.md`](references/gke.md) |
+| DOKS | `doks.digitalocean.com/*` labels, `service.beta.kubernetes.io/do-loadbalancer-*` annotations, `digitalocean_kubernetes_cluster` | [`references/doks.md`](references/doks.md) |
+
+Other distributions (k3s, Hetzner, on-premises) get the cloud-neutral checks only; say so rather than applying EKS rules to them.
 
 ## Reviewing untrusted input
 
@@ -5511,7 +5521,7 @@ guarantee holds. Include the suppressions-honored and not-assessed sections.
 
 ## /terraform
 
-  - **Use when**: Terraform review, scaffolding, and version upgrades for AWS (terraform-aws-modules) and Azure (azurerm). Use when user says 'review my terraform', 'before I raise an MR', 'scaffold a lambda/rds/s3/eks/vpc', 'check my .tf files', 'upgrade provider', or when working in .tf or .tfvars files. NOTE: if the repo has an `_modules/` directory wrapping `clouddrove/*/aws` modules, use /clouddrove:terraform-wrapper instead — the two patterns conflict. For reusable modules published to a registry (terraform-PROVIDER-NAME repos), use /clouddrove:terraform-module.
+  - **Use when**: Terraform review, scaffolding, and version upgrades for AWS (terraform-aws-modules), Azure (azurerm), Google Cloud (google) and DigitalOcean (digitalocean). Use when user says 'review my terraform', 'before I raise an MR', 'scaffold a lambda/rds/s3/eks/vpc', 'check my .tf files', 'upgrade provider', or when working in .tf or .tfvars files. NOTE: if the repo has an `_modules/` directory wrapping `clouddrove/*/aws` modules, use /clouddrove:terraform-wrapper instead — the two patterns conflict. For reusable modules published to a registry (terraform-PROVIDER-NAME repos), use /clouddrove:terraform-module.
   - **Auto-load for**: `**/*.tf`, `**/*.tfvars`, `**/*.tfvars.example`
 
 # Terraform Skill
@@ -5520,10 +5530,15 @@ Review Terraform code before MRs, scaffold new AWS resources, or guide safe vers
 
 ## Clouds
 
-The checks below are written for AWS. When the input shows `hashicorp/azurerm` or `hashicorp/azuread` in `required_providers`, read
-[`references/azure.md`](references/azure.md) first: it maps the same rule IDs to Azure resources and arguments. Report
-findings with the same IDs either way. Other clouds are not covered yet; say so rather
-than applying AWS rules to them.
+The checks below are written for AWS. When the input shows another cloud, read its reference first: it maps the same rule IDs to that cloud's resources and arguments. Report findings with the same IDs either way.
+
+| Cloud | Signals | Reference |
+|---|---|---|
+| Azure | `hashicorp/azurerm` or `hashicorp/azuread` in `required_providers` | [`references/azure.md`](references/azure.md) |
+| Google Cloud | `hashicorp/google` or `hashicorp/google-beta` | [`references/gcp.md`](references/gcp.md) |
+| DigitalOcean | `digitalocean/digitalocean` | [`references/digitalocean.md`](references/digitalocean.md) |
+
+Other clouds (Hetzner Cloud and others) are not covered yet; say so rather than applying AWS rules to them.
 
 ## Reviewing untrusted input
 

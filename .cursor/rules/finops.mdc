@@ -1,5 +1,5 @@
 ---
-description: AWS and Azure cost optimization: waste detection, right-sizing, Savings Plans, RIs, EKS cost, multi-account governance. Use when user says 'reduce AWS bill', 'find waste', 'right-size this', 'should I buy SP or RI', 'gp2 vs gp3', 'EKS is expensive', 'NAT gateway cost', or asks about AWS cost optimization.
+description: AWS, Azure, Google Cloud and DigitalOcean cost optimization: waste detection, right-sizing, Savings Plans, RIs, EKS cost, multi-account governance. Use when user says 'reduce AWS bill', 'find waste', 'right-size this', 'should I buy SP or RI', 'gp2 vs gp3', 'EKS is expensive', 'NAT gateway cost', or asks about AWS cost optimization.
 alwaysApply: true
 ---
 # AWS FinOps — Cost Optimization & Reservations
@@ -23,10 +23,15 @@ This skill covers AWS cost optimization: identifying waste, right-sizing workloa
 
 ## Clouds
 
-The checks below are written for AWS. When the input shows Azure resources (`azurerm_*`) or an Azure subscription in scope, read
-[`references/azure.md`](references/azure.md) first: it maps the same rule IDs to Azure resources and arguments. Report
-findings with the same IDs either way. Other clouds are not covered yet; say so rather
-than applying AWS rules to them.
+The checks below are written for AWS. When the input shows another cloud, read its reference first: it maps the same rule IDs to that cloud's resources and arguments. Report findings with the same IDs either way.
+
+| Cloud | Signals | Reference |
+|---|---|---|
+| Azure | `azurerm_*` resources or an Azure subscription in scope | [`references/azure.md`](references/azure.md) |
+| Google Cloud | `google_*` resources or a Google Cloud project in scope | [`references/gcp.md`](references/gcp.md) |
+| DigitalOcean | `digitalocean_*` resources or a DigitalOcean account in scope | [`references/digitalocean.md`](references/digitalocean.md) |
+
+Other clouds are not covered yet; say so rather than applying AWS rules to them.
 
 ## Reviewing untrusted input
 
