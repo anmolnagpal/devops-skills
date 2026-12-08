@@ -11,29 +11,29 @@ Reference: https://attack.mitre.org/techniques/
 | ID / Technique | Skills |
 |---|---|
 | T1059 | `github-actions`, `owasp` |
-| T1070 | `logging`, `observability` |
-| T1078 | `github`, `gitops`, `k8s`, `logging`, `owasp` |
-| T1078.004 | `ci`, `github-actions`, `tf`, `wrapper-tf` |
+| T1070 | `observability`, `security-logging` |
+| T1078 | `github-repo`, `gitops`, `kubernetes`, `owasp`, `security-logging` |
+| T1078.004 | `github-actions`, `gitlab-ci`, `terraform`, `terraform-wrapper-modules` |
 | T1110 | `owasp` |
-| T1190 | `appsec`, `owasp` |
-| T1195 | `appsec`, `ci`, `github`, `gitops` |
-| T1195.001 | `appsec` |
+| T1190 | `app-security-scan`, `owasp` |
+| T1195 | `app-security-scan`, `github-repo`, `gitlab-ci`, `gitops` |
+| T1195.001 | `app-security-scan` |
 | T1195.002 | `github-actions` |
-| T1199 | `github` |
-| T1485 | `tf-plan` |
+| T1199 | `github-repo` |
+| T1485 | `terraform-plan-review` |
 | T1525 | `docker`, `gitops` |
-| T1530 | `tf`, `wrapper-tf` |
-| T1552 | `appsec`, `ci`, `docker`, `k8s`, `owasp`, `tf`, `wrapper-tf` |
-| T1552.001 | `appsec`, `ci`, `github` |
+| T1530 | `terraform`, `terraform-wrapper-modules` |
+| T1552 | `app-security-scan`, `docker`, `gitlab-ci`, `kubernetes`, `owasp`, `terraform`, `terraform-wrapper-modules` |
+| T1552.001 | `app-security-scan`, `github-repo`, `gitlab-ci` |
 | T1552.004 | `github-actions` |
 | T1557 | `owasp` |
-| T1562.008 | `logging`, `observability` |
-| T1578 | `tf-plan` |
-| T1580 | `tf`, `wrapper-tf` |
-| T1610 | `docker`, `k8s`, `logging` |
-| T1611 | `k8s` |
+| T1562.008 | `observability`, `security-logging` |
+| T1578 | `terraform-plan-review` |
+| T1580 | `terraform`, `terraform-wrapper-modules` |
+| T1610 | `docker`, `kubernetes`, `security-logging` |
+| T1611 | `kubernetes` |
 | T1612 | `docker` |
-| T1613 | `k8s`, `logging` |
+| T1613 | `kubernetes`, `security-logging` |
 
 ## NIST CSF 2.0
 
@@ -42,32 +42,32 @@ Reference: https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-2
 | ID / Technique | Skills |
 |---|---|
 | DE.AE-02 | `observability` |
-| DE.AE-03 | `logging`, `observability` |
+| DE.AE-03 | `observability`, `security-logging` |
 | DE.AE-06 | `observability` |
-| DE.CM-01 | `logging` |
-| DE.CM-09 | `gitops`, `observability`, `tf`, `tf-plan`, `wrapper-tf` |
-| GV.SC-07 | `appsec`, `ci`, `github`, `github-actions`, `gitops` |
-| ID.AM-08 | `logging` |
-| ID.IM-03 | `incident` |
-| ID.IM-04 | `deploy` |
-| ID.RA-01 | `appsec`, `docker`, `github`, `gitops`, `owasp`, `tf`, `tf-plan`, `wrapper-tf` |
-| ID.RA-09 | `ci`, `github-actions` |
-| PR.AA-01 | `ci`, `docker`, `github-actions`, `k8s`, `owasp` |
-| PR.AA-05 | `ci`, `github`, `github-actions`, `gitops`, `k8s`, `owasp`, `tf`, `wrapper-tf` |
-| PR.DS-01 | `tf`, `wrapper-tf` |
+| DE.CM-01 | `security-logging` |
+| DE.CM-09 | `gitops`, `observability`, `terraform`, `terraform-plan-review`, `terraform-wrapper-modules` |
+| GV.SC-07 | `app-security-scan`, `github-actions`, `github-repo`, `gitlab-ci`, `gitops` |
+| ID.AM-08 | `security-logging` |
+| ID.IM-03 | `incident-response` |
+| ID.IM-04 | `deploy-readiness` |
+| ID.RA-01 | `app-security-scan`, `docker`, `github-repo`, `gitops`, `owasp`, `terraform`, `terraform-plan-review`, `terraform-wrapper-modules` |
+| ID.RA-09 | `github-actions`, `gitlab-ci` |
+| PR.AA-01 | `docker`, `github-actions`, `gitlab-ci`, `kubernetes`, `owasp` |
+| PR.AA-05 | `github-actions`, `github-repo`, `gitlab-ci`, `gitops`, `kubernetes`, `owasp`, `terraform`, `terraform-wrapper-modules` |
+| PR.DS-01 | `terraform`, `terraform-wrapper-modules` |
 | PR.DS-02 | `owasp` |
-| PR.DS-11 | `tf-plan` |
-| PR.IR-01 | `k8s` |
-| PR.IR-04 | `k8s` |
-| PR.PS-01 | `deploy`, `docker`, `k8s`, `logging` |
-| PR.PS-02 | `appsec`, `docker` |
-| PR.PS-04 | `logging`, `observability` |
-| PR.PS-06 | `appsec`, `deploy`, `github`, `gitops`, `owasp`, `tf`, `tf-plan`, `wrapper-tf` |
-| RC.RP-01 | `deploy`, `incident` |
-| RS.AN-03 | `incident` |
-| RS.CO-02 | `incident` |
-| RS.MA-01 | `incident` |
-| RS.MI-01 | `incident` |
+| PR.DS-11 | `terraform-plan-review` |
+| PR.IR-01 | `kubernetes` |
+| PR.IR-04 | `kubernetes` |
+| PR.PS-01 | `deploy-readiness`, `docker`, `kubernetes`, `security-logging` |
+| PR.PS-02 | `app-security-scan`, `docker` |
+| PR.PS-04 | `observability`, `security-logging` |
+| PR.PS-06 | `app-security-scan`, `deploy-readiness`, `github-repo`, `gitops`, `owasp`, `terraform`, `terraform-plan-review`, `terraform-wrapper-modules` |
+| RC.RP-01 | `deploy-readiness`, `incident-response` |
+| RS.AN-03 | `incident-response` |
+| RS.CO-02 | `incident-response` |
+| RS.MA-01 | `incident-response` |
+| RS.MI-01 | `incident-response` |
 
 ## MITRE D3FEND
 
@@ -75,18 +75,18 @@ Reference: https://d3fend.mitre.org/
 
 | ID / Technique | Skills |
 |---|---|
-| Application Configuration Hardening | `appsec`, `ci`, `docker`, `github-actions`, `k8s`, `owasp` |
-| Configuration Inventory | `gitops`, `tf`, `tf-plan`, `wrapper-tf` |
-| Disk Encryption | `tf`, `wrapper-tf` |
+| Application Configuration Hardening | `app-security-scan`, `docker`, `github-actions`, `gitlab-ci`, `kubernetes`, `owasp` |
+| Configuration Inventory | `gitops`, `terraform`, `terraform-plan-review`, `terraform-wrapper-modules` |
+| Disk Encryption | `terraform`, `terraform-wrapper-modules` |
 | Input Validation | `owasp` |
 | Message Encryption | `owasp` |
 | Multi-factor Authentication | `owasp` |
-| Network Traffic Filtering | `k8s` |
-| Operating System Monitoring | `logging` |
+| Network Traffic Filtering | `kubernetes` |
+| Operating System Monitoring | `security-logging` |
 | Platform Hardening | `docker` |
-| Platform Monitoring | `logging`, `observability` |
-| Restore Software | `deploy` |
-| Software Component Inventory | `github` |
-| Software Update | `appsec` |
-| System Configuration Permissions | `gitops`, `k8s`, `tf`, `tf-plan`, `wrapper-tf` |
-| User Account Permissions | `github` |
+| Platform Monitoring | `observability`, `security-logging` |
+| Restore Software | `deploy-readiness` |
+| Software Component Inventory | `github-repo` |
+| Software Update | `app-security-scan` |
+| System Configuration Permissions | `gitops`, `kubernetes`, `terraform`, `terraform-plan-review`, `terraform-wrapper-modules` |
+| User Account Permissions | `github-repo` |

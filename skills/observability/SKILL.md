@@ -36,7 +36,7 @@ allowed-tools:
 
 Reviews whether a service can be debugged and paged on **after** it ships, and
 scaffolds the missing pieces. Fixed rule catalog with fixture evals, like
-`k8s`/`docker`/`tf`.
+`kubernetes`/`docker`/`terraform`.
 
 The question this skill answers is not "is there a monitoring tool installed" but
 "when this breaks at 03:00, does someone find out, and can they tell why".
@@ -178,7 +178,7 @@ advisory finding: `META-SUP-001`. A suppression missing its reason doesn't suppr
 
 For findings with no line to attach to (`OBS-SLO-001`, `OBS-DASH-001`), use the
 tracked `.clouddrove-waivers.yml` at repo root, same format as
-`/clouddrove:github` and `/clouddrove:finops`:
+`/clouddrove:github-repo` and `/clouddrove:finops`:
 
 ```yaml
 waivers:
@@ -331,9 +331,9 @@ API: never renumber a shipped rule; deprecate and add. Severities are the
 
 **Why every rule here is ADVISORY.** Severity belongs to the rule ID, not to the
 skill that raised it, and `OBS-MON-001` is already ADVISORY in
-`/clouddrove:wrapper-tf`. An observability gap is real but it is not a reason to
+`/clouddrove:terraform-wrapper-modules`. An observability gap is real but it is not a reason to
 block a merge, so nothing in this catalog is BLOCKING. The one documented
-escalation is `/clouddrove:deploy`, where `OBS-MON-001` and `OBS-MON-002` are
+escalation is `/clouddrove:deploy-readiness`, where `OBS-MON-001` and `OBS-MON-002` are
 BLOCKING inside the production-readiness gate: shipping a first prod release with
 no way to detect failure is a release decision, not a code-review nit.
 
@@ -354,7 +354,7 @@ missing, so a wrong conclusion is visible rather than authoritative.
   low-traffic service where ratios are meaningless.
 
 **Persisting the review.** Ask to save it and produce the report format in
-[`_docs/REVIEW-REPORT.md`](../../_docs/REVIEW-REPORT.md), naming the path
+[`references/review-report.md`](references/review-report.md), naming the path
 `docs/reviews/<skill>-<YYYY-MM-DD>.md`. This skill does not write files; it
 produces the content and the session performs the write, so the read-only
 guarantee holds. Include the suppressions-honored and not-assessed sections.

@@ -22,7 +22,7 @@ the session, which already has that permission because you asked for it. Nothing
 the skill's blast radius changes, and you keep the ability to read the report before
 it lands.
 
-Only `adr` and `incident` write files directly, because producing a document *is*
+Only `adr` and `incident-response` write files directly, because producing a document *is*
 their output rather than a side effect of reviewing.
 
 ## Path convention
@@ -84,7 +84,7 @@ suppressed: 1
 ## Not assessed
 
 - `TF-MOD-001` — no raw AWS resources in scope, nothing to compare against a module.
-- Live-state rules — this is a source review; run `/clouddrove:tf-plan` against the
+- Live-state rules — this is a source review; run `/clouddrove:terraform-plan-review` against the
   plan for anything that depends on current state.
 ```
 
@@ -116,5 +116,5 @@ grep -h '^| `' docs/reviews/tf-2026-07-29.md | grep -oE '`[A-Z-]+[0-9]+`' | sort
 ```
 
 Rule IDs are stable across skills and across auditkit, so a finding that appears in a
-`tf` report and later in an audit is the same finding, and one that disappears was
+`terraform` report and later in an audit is the same finding, and one that disappears was
 either fixed or suppressed. The suppressions section tells you which.

@@ -17,4 +17,4 @@ actually runs it: `EVALS=1 bash scripts/run-behavioral-evals.sh --triggers finop
 ## Should not load
 
 - "reduce my Docker image size" → `docker`, size is not spend
-- "set resource limits on this pod" → `k8s`
+- "set resource limits on this pod" → `kubernetes`

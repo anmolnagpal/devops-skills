@@ -43,4 +43,4 @@ repos:
       - id: detect-private-key
         # The appsec fixture ships an inert placeholder key on purpose: SEC-SEC-004
         # detects a committed private key, so proving it needs one present.
-        exclude: '^skills/appsec/evals/cases/'
+        exclude: '^skills/app-security-scan/evals/cases/'

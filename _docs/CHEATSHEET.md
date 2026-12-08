@@ -6,20 +6,20 @@ Real example prompts for every skill, plugin, and MCP server in this repo.
 
 ## Tips
 
-> **Command namespacing** — these skills ship as the `clouddrove` plugin, so in Claude Code the slash commands are namespaced: `/clouddrove:tf`, `/clouddrove:k8s`, etc. Examples below use the short `/tf` form for brevity — prefix with `clouddrove:` when typing them.
+> **Command namespacing** — these skills ship as the `clouddrove` plugin, so in Claude Code the slash commands are namespaced: `/clouddrove:terraform`, `/clouddrove:kubernetes`, etc. Examples below use the short `/terraform` form for brevity — prefix with `clouddrove:` when typing them.
 
 **Auto-trigger** — skills activate automatically when you open relevant files. You don't need to type the skill name:
-- `*.tf` / `*.tfvars` → `/tf` (or `/clouddrove:wrapper-tf` if the repo has an `_modules/` directory)
-- `values.yaml`, `Chart.yaml`, Helm templates → `/k8s`
-- `.gitlab-ci.yml` → `/ci`
+- `*.tf` / `*.tfvars` → `/terraform` (or `/clouddrove:terraform-wrapper-modules` if the repo has an `_modules/` directory)
+- `values.yaml`, `Chart.yaml`, Helm templates → `/kubernetes`
+- `.gitlab-ci.yml` → `/gitlab-ci`
 - `.github/workflows/*.yml` → `/github-actions`
-- `CODEOWNERS`, `.github/dependabot.yml`, PR/issue templates → `/github`
+- `CODEOWNERS`, `.github/dependabot.yml`, PR/issue templates → `/github-repo`
 - `Dockerfile`, `docker-compose*.yml` → `/docker`
-- `_modules/**/*.tf`, `environments/**/*.tf`, `.github/workflows/terraform.yml` → `/clouddrove:wrapper-tf`
+- `_modules/**/*.tf`, `environments/**/*.tf`, `.github/workflows/terraform.yml` → `/clouddrove:terraform-wrapper-modules`
 
 **Which Terraform skill?** Two skills cover Terraform — pick one per repo:
-- `/tf` — generic Terraform / `terraform-aws-modules` ecosystem
-- `/clouddrove:wrapper-tf` — repo wraps `clouddrove/*/aws` modules under `_modules/` (team standard)
+- `/terraform` — generic Terraform / `terraform-aws-modules` ecosystem
+- `/clouddrove:terraform-wrapper-modules` — repo wraps `clouddrove/*/aws` modules under `_modules/` (team standard)
 
 Don't mix them in the same repo — they give conflicting recommendations.
 
@@ -29,18 +29,18 @@ Don't mix them in the same repo — they give conflicting recommendations.
 
 ## Skills
 
-### `/tf` — Terraform
+### `/terraform` — Terraform
 
 ```
-/tf review
-/tf review                          # Claude reads your .tf files and checks everything
-/tf new lambda                      # Scaffold a new Lambda module
-/tf new rds                         # Scaffold a new RDS module
-/tf new eks                         # Scaffold a new EKS cluster module
-/tf new vpc                         # Scaffold a new VPC
-/tf new s3                          # Scaffold an S3 bucket module
-/tf new iam-role                    # Scaffold an IAM role
-/tf upgrade                         # Guide upgrading Terraform or AWS provider version
+/terraform review
+/terraform review                          # Claude reads your .tf files and checks everything
+/terraform new lambda                      # Scaffold a new Lambda module
+/terraform new rds                         # Scaffold a new RDS module
+/terraform new eks                         # Scaffold a new EKS cluster module
+/terraform new vpc                         # Scaffold a new VPC
+/terraform new s3                          # Scaffold an S3 bucket module
+/terraform new iam-role                    # Scaffold an IAM role
+/terraform upgrade                         # Guide upgrading Terraform or AWS provider version
 ```
 
 **Example conversations:**
@@ -53,12 +53,12 @@ Don't mix them in the same repo — they give conflicting recommendations.
 
 ---
 
-### `/k8s` — Kubernetes / EKS
+### `/kubernetes` — Kubernetes / EKS
 
 ```
-/k8s review                         # Review values.yaml before deploying
-/k8s review prod                    # Review with production-level strictness
-/k8s new payments-api               # Scaffold values.yaml for a new service
+/kubernetes review                         # Review values.yaml before deploying
+/kubernetes review prod                    # Review with production-level strictness
+/kubernetes new payments-api               # Scaffold values.yaml for a new service
 ```
 
 **Example conversations:**
@@ -71,16 +71,16 @@ Don't mix them in the same repo — they give conflicting recommendations.
 
 ---
 
-### `/clouddrove:wrapper-tf` — Team Standard for CloudDrove Wrapper Repos
+### `/clouddrove:terraform-wrapper-modules` — Team Standard for CloudDrove Wrapper Repos
 
-Use on any repo where `_modules/<name>/` wraps `clouddrove/<name>/aws`. Supersedes `/tf` on these repos.
+Use on any repo where `_modules/<name>/` wraps `clouddrove/<name>/aws`. Supersedes `/terraform` on these repos.
 
 ```
-/clouddrove:wrapper-tf new monitoring       # Scaffold _modules/monitoring/ with module "labels" + standard vars
-/clouddrove:wrapper-tf new vpc              # Scaffold _modules/vpc/
-/clouddrove:wrapper-tf ci                   # Generate .github/workflows/terraform.yml + drift.yml
-/clouddrove:wrapper-tf review               # Pre-PR check: wrapper pattern, naming, CloudDrove gotchas, security baseline
-/clouddrove:wrapper-tf controls             # SOC2 CC6/CC7/C1/A1 + GDPR Art.5/25/32/33 coverage table
+/clouddrove:terraform-wrapper-modules new monitoring       # Scaffold _modules/monitoring/ with module "labels" + standard vars
+/clouddrove:terraform-wrapper-modules new vpc              # Scaffold _modules/vpc/
+/clouddrove:terraform-wrapper-modules ci                   # Generate .github/workflows/terraform.yml + drift.yml
+/clouddrove:terraform-wrapper-modules review               # Pre-PR check: wrapper pattern, naming, CloudDrove gotchas, security baseline
+/clouddrove:terraform-wrapper-modules controls             # SOC2 CC6/CC7/C1/A1 + GDPR Art.5/25/32/33 coverage table
 ```
 
 **Example conversations:**
@@ -94,12 +94,12 @@ Use on any repo where `_modules/<name>/` wraps `clouddrove/<name>/aws`. Supersed
 
 ---
 
-### `/ci` — GitLab CI/CD
+### `/gitlab-ci` — GitLab CI/CD
 
 ```
-/ci review                          # Review .gitlab-ci.yml for issues
-/ci new terraform                   # Scaffold a Terraform pipeline
-/ci new helm                        # Scaffold a Helm/EKS deploy pipeline
+/gitlab-ci review                          # Review .gitlab-ci.yml for issues
+/gitlab-ci new terraform                   # Scaffold a Terraform pipeline
+/gitlab-ci new helm                        # Scaffold a Helm/EKS deploy pipeline
 ```
 
 **Example conversations:**
@@ -130,12 +130,12 @@ Use on any repo where `_modules/<name>/` wraps `clouddrove/<name>/aws`. Supersed
 
 ---
 
-### `/github` — Repo Hygiene
+### `/github-repo` — Repo Hygiene
 
 ```
-/github audit                       # Audit repo settings: branch protection, CODEOWNERS, dependabot, releases
-/github new codeowners              # Scaffold a CODEOWNERS file
-/github new dependabot              # Scaffold .github/dependabot.yml
+/github-repo audit                       # Audit repo settings: branch protection, CODEOWNERS, dependabot, releases
+/github-repo new codeowners              # Scaffold a CODEOWNERS file
+/github-repo new dependabot              # Scaffold .github/dependabot.yml
 ```
 
 **Example conversations:**
@@ -211,7 +211,7 @@ Use on any repo where `_modules/<name>/` wraps `clouddrove/<name>/aws`. Supersed
 
 ---
 
-### `/clouddrove:tf-plan` — Terraform Plan Review
+### `/clouddrove:terraform-plan-review` — Terraform Plan Review
 
 Run `terraform plan -out=tfplan && terraform show -json tfplan > tfplan.json`
 first. The skill reads the artifact; it never runs Terraform itself.
@@ -259,7 +259,7 @@ first. The skill reads the artifact; it never runs Terraform itself.
 
 ---
 
-### `/clouddrove:incident` — Runbooks, On-call, Postmortems
+### `/clouddrove:incident-response` — Runbooks, On-call, Postmortems
 
 **Example conversations:**
 ```

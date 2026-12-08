@@ -18,8 +18,8 @@ To promote a spec into a skill:
    (`check-rule-ids.sh` will reject unregistered IDs).
 4. Add `skills/<name>/evals/` — at minimum one `bad-*` case and one `clean-*` case
    per major rule, plus `validate.sh` copied verbatim from an existing skill (e.g.
-   `skills/tf/evals/validate.sh`). Skip only if the skill reads live state (like
-   `github`/`finops`) — document why, as those skills do.
+   `skills/terraform/evals/validate.sh`). Skip only if the skill reads live state (like
+   `github-repo`/`finops`) — document why, as those skills do.
 5. Run `bash scripts/generate.sh` to refresh Cursor/Codex adapters and `bash
    scripts/check-skills.sh && bash scripts/check-rule-ids.sh && bash
    scripts/check-evals.sh` to confirm it passes the same gates as every other skill.

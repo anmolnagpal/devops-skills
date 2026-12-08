@@ -10,9 +10,9 @@
 #
 # Usage:
 #   EVALS=1 bash scripts/run-behavioral-evals.sh              # all skills with evals/
-#   EVALS=1 bash scripts/run-behavioral-evals.sh tf k8s        # just these skills
+#   EVALS=1 bash scripts/run-behavioral-evals.sh terraform kubernetes   # just these skills
 #   EVALS=1 bash scripts/run-behavioral-evals.sh --triggers    # trigger phrases instead
-#   EVALS=1 bash scripts/run-behavioral-evals.sh --triggers tf
+#   EVALS=1 bash scripts/run-behavioral-evals.sh --triggers terraform
 #
 # --triggers grades evals/prompts.md rather than the fixtures: does the
 # description get this skill selected for the prompts that should load it, and

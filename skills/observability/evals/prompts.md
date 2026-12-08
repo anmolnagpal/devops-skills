@@ -16,5 +16,5 @@ actually runs it: `EVALS=1 bash scripts/run-behavioral-evals.sh --triggers obser
 
 ## Should not load
 
-- "write a runbook for this alert" → `incident`, that is the response side
-- "are we ready for on-call?" → `incident`
+- "write a runbook for this alert" → `incident-response`, that is the response side
+- "are we ready for on-call?" → `incident-response`

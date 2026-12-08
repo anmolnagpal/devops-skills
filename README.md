@@ -15,7 +15,7 @@
 [![frameworks](https://img.shields.io/badge/mapped-MITRE_ATT%26CK_·_NIST_CSF_2.0_·_D3FEND-8A2BE2)](FRAMEWORKS.md)
 [![agentskills.io](https://img.shields.io/badge/agentskills.io-conformant-0aa)](https://agentskills.io)
 
-**17 skills · 179 stable rule IDs · 97 eval fixtures · mapped to MITRE ATT&CK, NIST CSF 2.0 & D3FEND.** Findings are tested against fixtures, not asserted, and one rule was [live-validated against a real k3s cluster](skills/logging/SKILL.md).
+**17 skills · 179 stable rule IDs · 97 eval fixtures · mapped to MITRE ATT&CK, NIST CSF 2.0 & D3FEND.** Findings are tested against fixtures, not asserted, and one rule was [live-validated against a real k3s cluster](skills/security-logging/SKILL.md).
 
 ## Install
 
@@ -42,22 +42,22 @@ A markdown file that teaches your coding agent one job properly: what to check, 
 
 | | Skill | What it does | Auto-triggers on |
 |---|---|---|---|
-| **IaC** | [`tf`](skills/tf/SKILL.md) | Terraform review, AWS resource scaffolding, provider upgrades | `**/*.tf`, `**/*.tfvars` |
-|  | [`wrapper-tf`](skills/wrapper-tf/SKILL.md) | CloudDrove wrapper-module pattern, SOC2/GDPR control mapping. Supersedes `tf` on these repos | `_modules/**/*.tf`, `environments/**/*.tf` |
-|  | [`tf-plan`](skills/tf-plan/SKILL.md) | Reviews the **plan**, not the source: what this apply destroys, replaces, or leaks | `**/tfplan*.json` |
-| **Containers** | [`k8s`](skills/k8s/SKILL.md) | Helm values review and scaffolding, workload and RBAC security | `**/values*.yaml`, `**/Chart.yaml` |
+| **IaC** | [`terraform`](skills/terraform/SKILL.md) | Terraform review, AWS resource scaffolding, provider upgrades | `**/*.tf`, `**/*.tfvars` |
+|  | [`terraform-wrapper-modules`](skills/terraform-wrapper-modules/SKILL.md) | CloudDrove wrapper-module pattern, SOC2/GDPR control mapping. Supersedes `terraform` on these repos | `_modules/**/*.tf`, `environments/**/*.tf` |
+|  | [`terraform-plan-review`](skills/terraform-plan-review/SKILL.md) | Reviews the **plan**, not the source: what this apply destroys, replaces, or leaks | `**/tfplan*.json` |
+| **Containers** | [`kubernetes`](skills/kubernetes/SKILL.md) | Helm values review and scaffolding, workload and RBAC security | `**/values*.yaml`, `**/Chart.yaml` |
 |  | [`docker`](skills/docker/SKILL.md) | Dockerfile review, image size, Compose, registry workflows | `**/Dockerfile`, `**/docker-compose*.yml` |
 | **CI/CD** | [`github-actions`](skills/github-actions/SKILL.md) | Workflow review and hardening (OIDC, SHA pinning, injection) | `**/.github/workflows/*.yml` |
-|  | [`ci`](skills/ci/SKILL.md) | GitLab CI pipeline review and Terraform/Helm scaffolds | `**/.gitlab-ci.yml` |
+|  | [`gitlab-ci`](skills/gitlab-ci/SKILL.md) | GitLab CI pipeline review and Terraform/Helm scaffolds | `**/.gitlab-ci.yml` |
 |  | [`gitops`](skills/gitops/SKILL.md) | Argo CD and Flux: mutable refs, wildcard AppProjects, unguarded auto-prune, sync waves | `**/argocd/**`, `**/flux-system/**` |
 | **Security** | [`owasp`](skills/owasp/SKILL.md) | OWASP Top 10:2025, ASVS 5.0, Agentic AI risks. Severity judged by exploitability | manual |
-|  | [`appsec`](skills/appsec/SKILL.md) | Dependency audit via the real ecosystem tool, security headers, CORS | manual |
+|  | [`app-security-scan`](skills/app-security-scan/SKILL.md) | Dependency audit via the real ecosystem tool, security headers, CORS | manual |
 | **Observability** | [`observability`](skills/observability/SKILL.md) | Logging, retention, metrics, alerts that actually page a human, tracing, SLOs | `**/prometheus*.y*ml`, `**/alertmanager*.y*ml` |
-|  | [`logging`](skills/logging/SKILL.md) | Audit/access-log posture across k8s (incl. k3s/RKE2), GKE, AKS, and CloudWatch: is it on, complete, off-host, and tamper-proof | `**/audit-policy*.yaml`, `**/kube-apiserver*.yaml` |
+|  | [`security-logging`](skills/security-logging/SKILL.md) | Audit/access-log posture across k8s (incl. k3s/RKE2), GKE, AKS, and CloudWatch: is it on, complete, off-host, and tamper-proof | `**/audit-policy*.yaml`, `**/kube-apiserver*.yaml` |
 | **Cost** | [`finops`](skills/finops/SKILL.md) | AWS waste detection, right-sizing, Savings Plans/RIs, EKS cost | manual |
-| **Delivery** | [`deploy`](skills/deploy/SKILL.md) | Rollout strategy, production-readiness gate, rollback playbook | manual |
-|  | [`incident`](skills/incident/SKILL.md) | Runbooks that work at 03:00, on-call readiness, blameless postmortems | `**/docs/runbooks/*.md` |
-|  | [`github`](skills/github/SKILL.md) | Repo hygiene: branch protection, CODEOWNERS, releases, required docs | `**/CODEOWNERS`, `**/.github/dependabot.yml` |
+| **Delivery** | [`deploy-readiness`](skills/deploy-readiness/SKILL.md) | Rollout strategy, production-readiness gate, rollback playbook | manual |
+|  | [`incident-response`](skills/incident-response/SKILL.md) | Runbooks that work at 03:00, on-call readiness, blameless postmortems | `**/docs/runbooks/*.md` |
+|  | [`github-repo`](skills/github-repo/SKILL.md) | Repo hygiene: branch protection, CODEOWNERS, releases, required docs | `**/CODEOWNERS`, `**/.github/dependabot.yml` |
 |  | [`adr`](skills/adr/SKILL.md) | Capture architectural decisions as structured ADRs | `**/docs/adr/*.md` |
 
 ## Using them
@@ -73,7 +73,7 @@ Ask in your own words. Nothing to memorize.
 "write a runbook for the checkout API"
 "where is my AWS bill going?"
 "review this before I put it on-call"
-"/clouddrove:appsec"                          → explicit, when you want a specific skill
+"/clouddrove:app-security-scan"                          → explicit, when you want a specific skill
 ```
 
 [More prompts per skill →](_docs/CHEATSHEET.md)

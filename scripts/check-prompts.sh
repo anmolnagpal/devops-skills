@@ -12,8 +12,8 @@
 #   ## Should load        prompts that MUST select this skill
 #   ## Should not load    prompts that must select something else, or nothing
 #
-# The second list is what stops overlapping skills fighting: tf against
-# wrapper-tf, appsec against owasp, observability against incident.
+# The second list is what stops overlapping skills fighting: terraform against
+# terraform-wrapper-modules, app-security-scan against owasp, observability against incident-response.
 #
 # This is the Tier-1 static half (free, always-on): the file exists, has enough
 # prompts, and the negative prompts name where they should go instead. Actually
@@ -35,17 +35,17 @@ MIN_NEGATIVE = 1
 # prompts, because "which of these two fires" is a real decision the model makes
 # and getting it wrong sends the user a confidently wrong review.
 OVERLAPPING = {
-    "tf": "wrapper-tf",
-    "wrapper-tf": "tf",
-    "tf-plan": "tf",
-    "appsec": "owasp",
-    "owasp": "appsec",
-    "observability": "incident",
-    "incident": "observability",
-    "ci": "github-actions",
-    "github-actions": "ci",
-    "gitops": "k8s",
-    "deploy": "k8s",
+    "terraform": "terraform-wrapper-modules",
+    "terraform-wrapper-modules": "terraform",
+    "terraform-plan-review": "terraform",
+    "app-security-scan": "owasp",
+    "owasp": "app-security-scan",
+    "observability": "incident-response",
+    "incident-response": "observability",
+    "gitlab-ci": "github-actions",
+    "github-actions": "gitlab-ci",
+    "gitops": "kubernetes",
+    "deploy-readiness": "kubernetes",
 }
 
 fail = 0

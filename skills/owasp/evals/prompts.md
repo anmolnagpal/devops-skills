@@ -16,5 +16,5 @@ actually runs it: `EVALS=1 bash scripts/run-behavioral-evals.sh --triggers owasp
 
 ## Should not load
 
-- "run a dependency audit" → `appsec`, that has a deterministic answer
-- "are my security headers set?" → `appsec`
+- "run a dependency audit" → `app-security-scan`, that has a deterministic answer
+- "are my security headers set?" → `app-security-scan`

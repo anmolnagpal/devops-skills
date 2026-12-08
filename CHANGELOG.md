@@ -6,8 +6,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed (BREAKING)
+
+- **Ten skills renamed** to full, topic-first names. Each name is the folder, the
+  `name:` field and the slash command, so update any `/clouddrove:<old>` you call:
+
+  | Old | New |
+  |---|---|
+  | `tf` | `terraform` |
+  | `tf-plan` | `terraform-plan-review` |
+  | `wrapper-tf` | `terraform-wrapper-modules` |
+  | `k8s` | `kubernetes` |
+  | `ci` | `gitlab-ci` |
+  | `github` | `github-repo` |
+  | `deploy` | `deploy-readiness` |
+  | `incident` | `incident-response` |
+  | `appsec` | `app-security-scan` |
+  | `logging` | `security-logging` |
+
+  Unchanged: `adr`, `docker`, `finops`, `github-actions`, `gitops`, `observability`, `owasp`.
+  Rule IDs are unchanged, so existing waivers and saved reports still match.
+
 ### Fixed
 
+- **Skills work when installed on their own** (#83). Fourteen skills linked to
+  `../../_docs/REVIEW-REPORT.md`, which does not exist once the Skills CLI copies a
+  single skill folder. Each now ships `references/review-report.md`, copied from the
+  one source by `scripts/generate.sh` (and checked by `--check`). `check-skills.sh`
+  now fails on any link that leaves a skill's folder.
+- `scripts/generate.sh` removes Cursor rules for skills that no longer exist, so a
+  rename does not leave a stale duplicate in `.cursor/rules/`.
 - Terraform plan review now checks actual JSON values for credential exposure
   regardless of sensitivity metadata. Added a marked-sensitive plaintext fixture
   and corrected the omitted-value control. Review findings name attribute paths

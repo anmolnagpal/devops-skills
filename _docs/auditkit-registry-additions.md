@@ -1,6 +1,6 @@
 # Rule IDs owed to auditkit's registry
 
-The `/docker`, `/github-actions`, and `/k8s` skills emit findings using
+The `/docker`, `/github-actions`, and `/kubernetes` skills emit findings using
 **auditkit's canonical rule-ID registry** (`.claude/rules/rule-ids.md` in
 `clouddrove-ci/auditkit`) so inline review and deep audit share one vocabulary.
 
@@ -57,9 +57,9 @@ Reused: `SEC-SEC-001`, `SEC-IAM-002`, `CICD-DOCK-001` (mutable image tag),
 
 - `META-SUP-001` — inline suppression (`<skill>:ignore <ID>`) missing a `-- reason`
 
-## Terraform (`TF-*`) — for `/tf`
+## Terraform (`TF-*`) — for `/terraform`
 
-The `/tf` skill reuses auditkit's existing `TF-*` series (`TF-VAR-001/002`,
+The `/terraform` skill reuses auditkit's existing `TF-*` series (`TF-VAR-001/002`,
 `TF-PROV-001/002`, `TF-STATE-001/002`, `TF-RES-001`, `TF-MOD-001/002`,
 `TF-QUAL-001`). Four checks had no existing entry, added in auditkit#9:
 
@@ -68,9 +68,9 @@ The `/tf` skill reuses auditkit's existing `TF-*` series (`TF-VAR-001/002`,
 - `TF-OUT-001` — `output` block missing `description`
 - `TF-OUT-002` — output exposing a secret not marked `sensitive = true`
 
-## Repo Hygiene (`REPO-*`, `REPO-DEP-*`) — for `/github`
+## Repo Hygiene (`REPO-*`, `REPO-DEP-*`) — for `/github-repo`
 
-The `/github` AUDIT mode reuses auditkit's `REPO-BP-001/002`, `REPO-PR-001/002`,
+The `/github-repo` AUDIT mode reuses auditkit's `REPO-BP-001/002`, `REPO-PR-001/002`,
 `REPO-CODE-001`, plus `SEC-SEC-005`, `CICD-PERM-001`, `CICD-FLOW-002`, `CICD-SCAN-001`,
 `META-SUP-001`. These checks have no existing entry — add in a follow-up auditkit PR:
 
@@ -82,9 +82,9 @@ The `/github` AUDIT mode reuses auditkit's `REPO-BP-001/002`, `REPO-PR-001/002`,
 - `REPO-DEP-001` — Dependabot security updates disabled
 - `REPO-DEP-002` — no `dependabot.yml` version-update config
 
-## CI/CD — GitLab pipelines (`CICD-*`) — for `/ci`
+## CI/CD — GitLab pipelines (`CICD-*`) — for `/gitlab-ci`
 
-`CICD-*` IDs are CI-platform generic (cover GitHub Actions and GitLab CI). The `/ci`
+`CICD-*` IDs are CI-platform generic (cover GitHub Actions and GitLab CI). The `/gitlab-ci`
 skill reuses `CICD-SEC-001`, `SEC-IAM-002`, `SEC-SEC-001`, `CICD-FLOW-002`,
 `TF-STATE-001`, `CICD-DOCK-001`, `META-SUP-001`. These have no existing entry — add in
 a follow-up auditkit PR:
@@ -127,7 +127,7 @@ Flag for human review when applying to auditkit — these placements are judgmen
 
 - **Batch 1** (CICD-DOCK/SEC/OPS/PERM, SEC-K8S, ARCH, COST-K8S, META) — merged in
   clouddrove-ci/auditkit#8.
-- **Batch 2** (`TF-VAR-003`, `TF-VAR-004`, `TF-OUT-001`, `TF-OUT-002`, for `/tf`) —
+- **Batch 2** (`TF-VAR-003`, `TF-VAR-004`, `TF-OUT-001`, `TF-OUT-002`, for `/terraform`) —
   merged in clouddrove-ci/auditkit#9.
 
 All IDs emitted by clouddrove skills now exist in the shared registry (`rules/rule-ids.yaml`).
@@ -136,7 +136,7 @@ for the auditkit sync PR.
 
 ## CloudDrove wrapper pattern (`CDTF-*`) — intentionally skill-local
 
-The `/clouddrove:wrapper-tf` skill reuses shared IDs for generic checks (`TF-*`, `SEC-ENC-*`,
+The `/clouddrove:terraform-wrapper-modules` skill reuses shared IDs for generic checks (`TF-*`, `SEC-ENC-*`,
 `SEC-NET-*`, `OBS-MON-001`, `META-SUP-001`) but keeps its **wrapper-pattern** rules in
 a skill-local `CDTF-*` namespace: `CDTF-WRAP-001..003`, `CDTF-NAME-001/002`,
 `CDTF-MOD-001..006`, `CDTF-STATE-001`.
