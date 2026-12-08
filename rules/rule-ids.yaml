@@ -226,6 +226,7 @@ TFMOD:
   TFMOD-SAFE-001: 'variable default exposes or weakens a resource'
   TFMOD-EX-001: 'example cannot init standalone or does not use the local module'
   TFMOD-TEST-001: 'no terraform tests, tests need real credentials, or no assertions'
+  TFMOD-REL-001: 'release label or commit type missing or lower than the change needs'
   TFMOD-DOC-001: 'README missing or stale, or module metadata names the wrong repo'
 
 # ── Vulnerability management ──────────────────────────────────────────────────

@@ -55,3 +55,6 @@ not (TFMOD-TOG-001).
 - `wrappers/` is a `for_each` wrapper over the module, not the `_modules/` pattern.
 - `README.yaml`, `.releaserc.json`, `.pre-commit-config.yaml`; workflows include
   `tf-checks`, `checkov`, `module-test-harness`, `tag-release`.
+- Releases are label driven: `tag-release.yml` calls `release-tag.yml@v2`, which picks the
+  version from the PR label (`major`, `minor`, `patch`) and does not read
+  `.releaserc.json`. No label, no release (TFMOD-REL-001).
