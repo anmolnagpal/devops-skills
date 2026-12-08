@@ -6,6 +6,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-08
+
+### Added
+
+- `terraform-module`: references for the clouddrove AWS (`references/aws.md`),
+  terraform-do-modules (`references/digitalocean.md`) and terraform-gcloud-modules
+  (`references/gcp.md`) families: labels module, standard variables, versions, outputs,
+  secure defaults per resource and repository files. A bad and a clean fixture per cloud;
+  the clean ones pass `terraform test` with mock providers and no credentials.
+
+### Changed
+
+- `terraform-module`: `TFMOD-TOG-001` accepts splat outputs (`x[*].id`, `join("", x[*].id)`);
+  `TFMOD-TOG-002` accepts a family's toggle name (`module_enabled`). The Clouds section is a
+  table of module families and the signals that identify them.
+- README roadmap: DigitalOcean and Google Cloud started with `terraform-module`.
+
 ## [2.1.0] - 2026-12-08
 
 ### Changed
@@ -262,7 +279,8 @@ First public release.
 - Bootstrap one-liner falls back to default install dir when no TTY is available, so `curl … | bash` and SSH (without `-t`) both work.
 - Generated adapters (`.cursor/rules/*.mdc`, `AGENTS.md`) are committed and CI enforces they stay in sync with the canonical `skills/*.md` sources.
 
-[Unreleased]: https://github.com/anmolnagpal/devops-skills/compare/v2.1.0...HEAD
+[Unreleased]: https://github.com/anmolnagpal/devops-skills/compare/v2.2.0...HEAD
+[2.2.0]: https://github.com/anmolnagpal/devops-skills/compare/v2.1.0...v2.2.0
 [2.1.0]: https://github.com/anmolnagpal/devops-skills/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/anmolnagpal/devops-skills/compare/v1.5.0...v2.0.0
 [0.0.1]: https://github.com/anmolnagpal/devops-skills/releases/tag/v0.0.1
