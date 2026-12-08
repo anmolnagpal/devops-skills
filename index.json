@@ -1,6 +1,6 @@
 {
   "schema": "clouddrove-skills-index/v1",
-  "count": 17,
+  "count": 19,
   "skills": [
     {
       "name": "adr",
@@ -190,7 +190,7 @@
     },
     {
       "name": "github-repo",
-      "description": "GitHub repository operations: PRs, issues, releases, branch protection, CODEOWNERS, Dependabot, and repo settings audits. Use when user says 'review my PR', 'create a release', 'cut a release', 'tag a release', 'set up branch protection', 'add CODEOWNERS', 'audit repo settings', 'is Dependabot configured', or asks about GitHub repo configuration. Repo settings and metadata, not workflow files; /clouddrove:github-actions owns .github/workflows.",
+      "description": "GitHub repository operations: PRs, issues, releases, branch protection, CODEOWNERS, Dependabot, and repo settings audits. Use when user says 'review my PR', 'create a release', 'cut a release', 'tag a release', 'set up branch protection', 'add CODEOWNERS', 'audit repo settings', 'is Dependabot configured', or asks about GitHub repo configuration. Repo settings and metadata, not workflow files; /clouddrove:github-actions owns .github/workflows. For GitLab projects use /clouddrove:gitlab-repo.",
       "safety": "runs-commands",
       "category": "devops",
       "version": "0.7.0",
@@ -262,6 +262,49 @@
         ],
         "d3fend": [
           "Application Configuration Hardening"
+        ]
+      }
+    },
+    {
+      "name": "gitlab-repo",
+      "description": "GitLab project settings audit and config: protected branches, merge request approvals, CODEOWNERS, protected environments, CI/CD token and variable settings, secret push protection, Renovate, MR and issue templates, releases. Use when user says 'audit my gitlab project', 'set up protected branches', 'merge request approval rules', 'add CODEOWNERS in gitlab', 'is secret push protection on', 'gitlab project settings', 'cut a gitlab release', or asks about GitLab project or group configuration. Project settings, not pipeline files; /clouddrove:gitlab-ci owns .gitlab-ci.yml.",
+      "safety": "runs-commands",
+      "category": "devops",
+      "version": "0.1.0",
+      "updated": "2026-12-08",
+      "paths": [
+        "**/.gitlab/CODEOWNERS",
+        "**/.gitlab/merge_request_templates/**",
+        "**/.gitlab/issue_templates/**",
+        "**/renovate.json",
+        "**/renovate.json5"
+      ],
+      "allowed_tools": [
+        "Glob",
+        "Read",
+        "Bash(glab api projects/:*)",
+        "Bash(glab release list:*)",
+        "Bash(glab release view:*)",
+        "Bash(glab ci list:*)",
+        "Bash(glab auth status:*)",
+        "Bash(jq:*)"
+      ],
+      "frameworks": {
+        "mitre_attack": [
+          "T1195",
+          "T1078",
+          "T1199",
+          "T1552.001"
+        ],
+        "nist_csf": [
+          "PR.AA-05",
+          "GV.SC-07",
+          "PR.PS-06",
+          "ID.RA-01"
+        ],
+        "d3fend": [
+          "User Account Permissions",
+          "Software Component Inventory"
         ]
       }
     },
@@ -590,6 +633,51 @@
           "Configuration Inventory",
           "System Configuration Permissions",
           "Disk Encryption"
+        ]
+      }
+    },
+    {
+      "name": "vulnerability-management",
+      "description": "CVE triage and vulnerability management: decide which findings to fix first (CISA KEV, EPSS, CVSS, reachability, exposure), answer 'are we affected by CVE-XXXX', review scanner setup and ignore files, end-of-life runtimes and base images, SBOM and VEX. Use when user says 'triage these CVEs', 'are we affected by CVE-', 'which vulnerabilities matter', 'prioritize the trivy/grype/dependabot results', 'review my .trivyignore', 'is this base image end of life', 'generate an SBOM', 'write a VEX statement', or shares scanner output. /clouddrove:app-security-scan runs the lockfile audit itself; this skill decides what the results mean and what to fix first.",
+      "safety": "runs-commands",
+      "category": "security",
+      "version": "0.1.0",
+      "updated": "2026-12-08",
+      "paths": [
+        "**/.trivyignore",
+        "**/.trivyignore.yaml",
+        "**/trivy.yaml",
+        "**/.grype.yaml",
+        "**/osv-scanner.toml",
+        "**/*.vex.json",
+        "**/*.cdx.json",
+        "**/*.spdx.json"
+      ],
+      "allowed_tools": [
+        "Glob",
+        "Read",
+        "Grep",
+        "Bash(trivy:*)",
+        "Bash(grype:*)",
+        "Bash(syft:*)",
+        "Bash(osv-scanner:*)",
+        "Bash(jq:*)"
+      ],
+      "frameworks": {
+        "mitre_attack": [
+          "T1190",
+          "T1195.001",
+          "T1203"
+        ],
+        "nist_csf": [
+          "ID.RA-01",
+          "ID.RA-02",
+          "ID.RA-08",
+          "PR.PS-02"
+        ],
+        "d3fend": [
+          "Software Update",
+          "Software Component Inventory"
         ]
       }
     }
