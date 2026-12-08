@@ -9,6 +9,14 @@ diff, attach to a PR, or hand to an auditor six months later.
 "save that review to docs/reviews/"
 ```
 
+## When the caller names the destination
+
+Agents and CI often have their own place for findings: one comment per pull request
+head, an issue, a job log. When the caller says where findings go, the skill returns
+the same findings (rule IDs, locations, fixes, verdict) in that place's format and does
+not name, propose or ask about a `docs/reviews/` file. An agent that commits review
+files to the repo it reviews makes noise in every pull request.
+
 ## Why the skills do not write it themselves
 
 Ten review skills are `safety: read-only`, with `allowed-tools` limited to `Glob`

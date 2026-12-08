@@ -14,6 +14,12 @@ same reason the other fixtures use inert values: GitHub push protection scans th
 repo, and a scanner cannot tell a fixture from a leak. The signal the skill needs is
 the filename and the PEM header, and both are intact.
 
+Both files are stored as `.env.fixture` and `deploy.key.fixture`, so the skill folder never
+installs a file named `.env` or `deploy.key` into someone's `~/.claude/skills` (where secret
+scanners and push protection would flag it). `scripts/run-behavioral-evals.sh` copies the
+case to a scratch directory and strips the suffix, so the model still reviews `.env` and
+`deploy.key`.
+
 `server.js` is deliberately correct so nothing else fires: `helmet()` is applied, so
 `SEC-APP-001` stays silent, and CORS names an explicit origin rather than a wildcard,
 so `SEC-APP-002` does too.

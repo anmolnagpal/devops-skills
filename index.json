@@ -158,8 +158,8 @@
       "description": "GitHub Actions workflow review, scaffolding, and security hardening. Use when user says 'review my workflow', 'check my actions', 'scaffold a workflow', 'is my CI correct', 'pin actions', 'OIDC to AWS', 'OIDC to Azure', or when working in .github/workflows/*.yml files.",
       "safety": "read-only",
       "category": "devops",
-      "version": "0.5.0",
-      "updated": "2026-11-27",
+      "version": "0.6.0",
+      "updated": "2026-12-08",
       "paths": [
         "**/.github/workflows/*.yml",
         "**/.github/workflows/*.yaml",
@@ -561,10 +561,10 @@
     },
     {
       "name": "terraform-module",
-      "description": "Build and review reusable Terraform modules that others consume from a registry: module structure, version constraints for modules (not roots), the enabled toggle, safe defaults, outputs that survive a disabled module, examples, terraform test with mock providers, generated docs and semantic releases. Covers the clouddrove terraform-aws-*, terraform-az-modules (Azure), terraform-do-modules (DigitalOcean) and terraform-gcloud-modules (GCP) layouts. Use when user says 'create a new terraform module', 'review this module PR', 'add a feature to the module', 'write module tests', 'bump the provider in this module', 'is this module ready to release', or when working in a repo named terraform-PROVIDER-NAME (for example terraform-aws-s3, terraform-azurerm-storage, terraform-digitalocean-droplet, terraform-gcp-vpc) with README.yaml and examples/. For root configurations that call modules, use /clouddrove:terraform.",
+      "description": "Build and review reusable Terraform modules that others consume from a registry: module structure, version constraints for modules (not roots), the enabled toggle, safe defaults, outputs that survive a disabled module, examples, terraform test with mock providers, generated docs and semantic releases. Covers the clouddrove terraform-aws-*, terraform-az-modules (Azure), terraform-do-modules (DigitalOcean), terraform-gcloud-modules (GCP) and terraform-hc-modules (Hetzner Cloud) layouts. Use when user says 'create a new terraform module', 'review this module PR', 'add a feature to the module', 'write module tests', 'bump the provider in this module', 'is this module ready to release', or when working in a repo named terraform-PROVIDER-NAME (for example terraform-aws-s3, terraform-azurerm-storage, terraform-digitalocean-droplet, terraform-gcp-vpc, terraform-hcloud-network) with examples/. For root configurations that call modules, use /clouddrove:terraform.",
       "safety": "read-only",
       "category": "devops",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "updated": "2026-12-08",
       "paths": [
         "**/README.yaml",

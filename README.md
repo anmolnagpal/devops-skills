@@ -163,7 +163,7 @@ One skill per topic. Cloud-specific detail lives in `skills/<skill>/references/<
 | **Azure** | Supported (2.0) | `terraform`, `terraform-module`, `terraform-plan-review`, `kubernetes` (AKS), `github-actions` (OIDC), `finops`, `security-logging` |
 | **Google Cloud** | Supported (2.3) | `terraform`, `terraform-module`, `kubernetes` (GKE), `finops`, `security-logging` (GKE). Planned: `terraform-plan-review`, `github-actions` (Workload Identity Federation) |
 | **DigitalOcean** | Supported (2.3) | `terraform`, `terraform-module`, `kubernetes` (DOKS), `finops`. Planned: `terraform-plan-review` |
-| **Hetzner Cloud** | Planned | `terraform` (hcloud provider), `kubernetes` (k3s on Hetzner), `finops` |
+| **Hetzner Cloud** | Started: `terraform-module` | Planned: `terraform` (hcloud provider), `kubernetes` (k3s on Hetzner), `finops` |
 
 Also planned: cloud security posture checks drawn from the [backlog specs](_docs/specs/), and live behavioral evals for the Azure fixtures. Want a cloud sooner? [Open an issue](https://github.com/anmolnagpal/devops-skills/issues) or send a `references/<cloud>.md` with one bad and one clean fixture.
 

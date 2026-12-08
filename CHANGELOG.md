@@ -6,6 +6,33 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `terraform-module`: terraform-hc-modules (Hetzner Cloud) reference (`references/hetzner.md`):
+  submodule layout, `create_<feature>` toggles, labels, versions, secure defaults and the
+  label-driven release. A bad and a clean fixture; the clean one passes `terraform test`.
+- `terraform-module`: `TFMOD-REL-001`, the pull request's release label or commit type is
+  missing or lower than the change needs.
+- `github-actions`: `CICD-OPS-006`, a reusable workflow call that cannot start (missing file
+  or ref, or the caller grants fewer permissions than the called jobs request). Such runs end
+  in `startup_failure` with 0 jobs and never show as a PR check. With an eval case.
+
+### Changed
+
+- `terraform-module`: the Azure reference gives the AVM-shaped interfaces
+  (`private_endpoints`, `diagnostic_settings`, `lock`, `role_assignments`,
+  `managed_identities`) as the target and the single-instance flags as the deprecation path.
+  Releases are read from the repo's own signal: PR label in the az, do and hc orgs, commit
+  type with semantic-release. `TFMOD-VER-003` is not reported when CI runs the module on the
+  newest provider release.
+- `github-actions`: reusable workflows from an owner the caller names as trusted, on a release
+  tag, are not `CICD-PIN-001` findings. Third-party actions and branch refs still are.
+- Review skills: when the caller names where findings go (a PR comment, an issue), the report
+  goes there and no `docs/reviews/` file is proposed.
+- `app-security-scan`: the committed-secrets fixtures are stored as `.env.fixture` and
+  `deploy.key.fixture`, so installs no longer place a `.env` or a private key file in the skill
+  folder. `run-behavioral-evals.sh` strips the suffix in a scratch copy before each case.
+
 ## [2.3.0] - 2026-12-08
 
 ### Added

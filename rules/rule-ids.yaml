@@ -121,6 +121,7 @@ CICD:
   CICD-OPS-003: 'no tool caching'
   CICD-OPS-004: 'matrix without fail-fast:false'
   CICD-OPS-005: 'workflow logic not reused (workflow_call)'
+  CICD-OPS-006: 'reusable workflow call cannot start (missing file or ref, or caller grants too few permissions)'
   CICD-SCAN-001: 'no SAST/DAST'
   CICD-SCAN-002: 'no dependency scanning'
   CICD-SCAN-003: 'no image scanning'
@@ -226,6 +227,7 @@ TFMOD:
   TFMOD-SAFE-001: 'variable default exposes or weakens a resource'
   TFMOD-EX-001: 'example cannot init standalone or does not use the local module'
   TFMOD-TEST-001: 'no terraform tests, tests need real credentials, or no assertions'
+  TFMOD-REL-001: 'release label or commit type missing or lower than the change needs'
   TFMOD-DOC-001: 'README missing or stale, or module metadata names the wrong repo'
 
 # ── Vulnerability management ──────────────────────────────────────────────────

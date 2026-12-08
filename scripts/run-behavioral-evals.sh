@@ -239,9 +239,17 @@ for skill in "${SKILLS[@]}"; do
     exp="$case_dir/expected.txt"
     [ -f "$exp" ] || continue
 
+    # Run on a scratch copy with any `.fixture` suffix stripped: files a scanner would
+    # flag or parse under their real name (.env, deploy.key, package-lock.json) are
+    # stored as `<name>.fixture` so they never install or sit in the repo under it.
+    work="$(mktemp -d)"
+    cp -R "$case_dir". "$work/"
+    while IFS= read -r -d '' f; do mv "$f" "${f%.fixture}"; done \
+      < <(find "$work" -maxdepth 1 -type f -name '*.fixture' -print0)
+
     fixtures=()
     while IFS= read -r -d '' f; do fixtures+=("$(basename "$f")"); done \
-      < <(find "$case_dir" -maxdepth 1 -type f ! -name 'expected.txt' -print0 | sort -z)
+      < <(find "$work" -maxdepth 1 -type f ! -name 'expected.txt' -print0 | sort -z)
     if [ "${#fixtures[@]}" -eq 0 ]; then
       echo "FAIL [$skill/$name]: no fixture file found"
       total=$((total + 1))
@@ -255,7 +263,7 @@ for skill in "${SKILLS[@]}"; do
     # a real REVIEW pass reads every relevant file in a directory — avoids
     # guessing which single file is "the" fixture when a case legitimately
     # ships more than one (e.g. Dockerfile + .dockerignore).
-    output="$(cd "$case_dir" && claude -p "Use the /clouddrove:$skill skill in review mode on every file in this directory except expected.txt. Print every finding's rule ID, one per line, and nothing else. If there are no findings, print nothing." 2>&1 || true)"
+    output="$(cd "$work" && claude -p "Use the /clouddrove:$skill skill in review mode on every file in this directory except expected.txt. Print every finding's rule ID, one per line, and nothing else. If there are no findings, print nothing." 2>&1 || true)"
 
     # Constrain to this skill's own known rule IDs, not any ID-shaped token —
     # a stray CVE-2024-12345 or similar in the model's commentary must not
@@ -278,6 +286,7 @@ for skill in "${SKILLS[@]}"; do
     done < "$exp"
 
     [ "$case_fail" -eq 0 ] && passed=$((passed + 1))
+    rm -rf "$work"
   done
 done
 
