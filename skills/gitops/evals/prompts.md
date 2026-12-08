@@ -16,5 +16,5 @@ actually runs it: `EVALS=1 bash scripts/run-behavioral-evals.sh --triggers gitop
 
 ## Should not load
 
-- "review my helm values" → `k8s`, the chart rather than the controller
-- "review my deploy workflow" → `github-actions` or `ci`
+- "review my helm values" → `kubernetes`, the chart rather than the controller
+- "review my deploy workflow" → `github-actions` or `gitlab-ci`

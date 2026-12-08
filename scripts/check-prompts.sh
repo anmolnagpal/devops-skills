@@ -35,17 +35,17 @@ MIN_NEGATIVE = 1
 # prompts, because "which of these two fires" is a real decision the model makes
 # and getting it wrong sends the user a confidently wrong review.
 OVERLAPPING = {
-    "tf": "wrapper-tf",
-    "wrapper-tf": "tf",
-    "tf-plan": "tf",
-    "appsec": "owasp",
-    "owasp": "appsec",
-    "observability": "incident",
-    "incident": "observability",
-    "ci": "github-actions",
-    "github-actions": "ci",
-    "gitops": "k8s",
-    "deploy": "k8s",
+    "terraform": "terraform-aws-wrapper",
+    "terraform-aws-wrapper": "terraform",
+    "terraform-plan-review": "terraform",
+    "app-security-scan": "owasp",
+    "owasp": "app-security-scan",
+    "observability": "incident-response",
+    "incident-response": "observability",
+    "gitlab-ci": "github-actions",
+    "github-actions": "gitlab-ci",
+    "gitops": "kubernetes",
+    "deploy-readiness": "kubernetes",
 }
 
 fail = 0

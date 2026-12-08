@@ -68,10 +68,10 @@ flowchart TD
 
 What that means in practice:
 
-- **`tf` and `wrapper-tf` are mutually exclusive.** If the repo has an `_modules/` directory wrapping `clouddrove/*/aws` modules, use `wrapper-tf`; the two patterns conflict.
-- **`deploy` aggregates, it does not re-derive.** Its readiness gate runs the artifact skills that apply to the repo and reuses their findings and rule IDs. If an artifact type exists but its skill was not run, the gate returns `INCOMPLETE` rather than claiming `READY`.
-- **`appsec` and `owasp` split by determinism.** `appsec` checks things with a yes/no answer (a vulnerable lockfile entry, a missing header, a `*` CORS origin). `owasp` judges exploitability in context. Run `appsec` first, escalate the judgment calls.
-- **`github` and `finops` share one waiver file**, same format and location, so a suppression written for one is readable by the other.
+- **`terraform` and `terraform-aws-wrapper` are mutually exclusive.** If the repo has an `_modules/` directory wrapping `clouddrove/*/aws` modules, use `terraform-aws-wrapper`; the two patterns conflict.
+- **`deploy-readiness` aggregates, it does not re-derive.** Its readiness gate runs the artifact skills that apply to the repo and reuses their findings and rule IDs. If an artifact type exists but its skill was not run, the gate returns `INCOMPLETE` rather than claiming `READY`.
+- **`app-security-scan` and `owasp` split by determinism.** `app-security-scan` checks things with a yes/no answer (a vulnerable lockfile entry, a missing header, a `*` CORS origin). `owasp` judges exploitability in context. Run `app-security-scan` first, escalate the judgment calls.
+- **`github-repo` and `finops` share one waiver file**, same format and location, so a suppression written for one is readable by the other.
 
 ### Shared rule-ID vocabulary
 
@@ -83,7 +83,7 @@ A finding's severity means something different depending on which skill raised i
 
 | Model | Used by | Meaning |
 |---|---|---|
-| **BLOCKING / ADVISORY**, fixed per rule ID | `tf`, `k8s`, `docker`, `ci`, `github-actions`, `github`, `appsec`, `wrapper-tf`, `deploy` | Severity is baked into the rule catalog; the skill never invents it. BLOCKING = fix before merge/deploy. |
+| **BLOCKING / ADVISORY**, fixed per rule ID | `terraform`, `kubernetes`, `docker`, `gitlab-ci`, `github-actions`, `github-repo`, `app-security-scan`, `terraform-aws-wrapper`, `deploy-readiness` | Severity is baked into the rule catalog; the skill never invents it. BLOCKING = fix before merge/deploy. |
 | **BLOCKING / ADVISORY**, judged per finding | `owasp` | Same two labels, but severity depends on exploitability *in this codebase* (reachable? already mitigated?), assessed each time, not looked up. |
 | **HIGH / MED / LOW $-impact** | `finops` | Cost findings are opportunities ranked by savings magnitude, never merge-blockers. There is no "block the MR" concept for a cost lever. |
 
@@ -95,9 +95,9 @@ Every skill declares its blast radius in frontmatter, and `scripts/check-skills.
 
 | Label | Skills | Means |
 |---|---|---|
-| `read-only` | `tf`, `tf-plan`, `k8s`, `ci`, `github-actions`, `gitops`, `owasp`, `deploy`, `observability` | Cannot mutate anything. Reads files, reports findings. |
-| `runs-commands` | `docker`, `finops`, `github`, `appsec`, `wrapper-tf` | Shells out to real tooling (`npm audit`, `gh api`, `aws`, `docker`), writes no files. |
-| `writes-files` | `adr`, `incident` | Creates or edits files in your repo. |
+| `read-only` | `terraform`, `terraform-plan-review`, `kubernetes`, `gitlab-ci`, `github-actions`, `gitops`, `owasp`, `deploy-readiness`, `observability` | Cannot mutate anything. Reads files, reports findings. |
+| `runs-commands` | `docker`, `finops`, `github-repo`, `app-security-scan`, `terraform-aws-wrapper` | Shells out to real tooling (`npm audit`, `gh api`, `aws`, `docker`), writes no files. |
+| `writes-files` | `adr`, `incident-response` | Creates or edits files in your repo. |
 
 Check any skill's label with `grep '^safety:' skills/<name>/SKILL.md`. The repo also ships a `PreToolUse` bash-guard hook that blocks destructive commands regardless of which skill asked.
 
@@ -117,7 +117,7 @@ cp -r ~/devops-skills/templates/.claude /path/to/your/repo/.claude
 # Fill in the CLAUDE.md placeholders, then commit both
 ```
 
-Do this once per project repo. Every skill above reads it before reviewing, which is what keeps a `tf` review from suggesting a backend you already standardized on.
+Do this once per project repo. Every skill above reads it before reviewing, which is what keeps a `terraform` review from suggesting a backend you already standardized on.
 
 ---
 

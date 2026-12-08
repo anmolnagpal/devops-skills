@@ -23,4 +23,4 @@ cannot express "ask the user instead". See `_docs/EVAL-RESULTS.md`.
 ## Should not load
 
 - "should we use EKS or ECS?" → this records decisions, it does not make them
-- "write a postmortem" → `incident`
+- "write a postmortem" → `incident-response`

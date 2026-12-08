@@ -141,7 +141,7 @@ Verified after fixing: `owasp` 5/7 to 7/7, `k8s` 2/7 to 7/7, `tf` 7/9 to 8/8,
 ### Two lessons that cost a regression each
 
 **Naming a neighbour's territory inside your own description hands them the
-traffic.** The first `ci` fix ended with "/clouddrove:deploy owns rollout strategy
+traffic.** The first `ci` fix ended with "/clouddrove:deploy-readiness owns rollout strategy
 and readiness gating", and `ci` promptly lost "is my pipeline gated before prod?",
 which it had been winning. Removing the clause recovered it. `owasp` names `appsec`
 and did not regress, because the words it attributes ("lockfile CVEs, missing

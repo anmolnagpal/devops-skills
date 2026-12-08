@@ -84,6 +84,24 @@ print(f"  codex:  {AGENTS}")
 print(f"  total:  {count} skill(s)")
 PY
 
+# Drop Cursor rules whose skill no longer exists (renamed or removed), so an
+# install does not load a stale copy next to the new one.
+for rule in "$CURSOR_DIR"/*.mdc; do
+  [ -e "$rule" ] || continue
+  name="$(basename "$rule" .mdc)"
+  [ -f "$SRC_DIR/$name/SKILL.md" ] || rm -f "$rule"
+done
+
+# Shared references. A skill must work when installed on its own (the Skills CLI
+# copies only the skill folder), so a doc several skills point at is copied into
+# each one's references/ instead of linked with ../../. One source, many copies.
+for skill in "$SRC_DIR"/*/; do
+  if grep -q 'references/review-report.md' "$skill/SKILL.md" 2>/dev/null; then
+    mkdir -p "$skill/references"
+    cp "$REPO/_docs/REVIEW-REPORT.md" "$skill/references/review-report.md"
+  fi
+done
+
 # Machine-readable catalog (index.json) + framework coverage doc (FRAMEWORKS.md).
 if [ "$CHECK" -eq 1 ]; then
   python3 "$REPO/scripts/generate-index.py" --check
@@ -93,9 +111,13 @@ fi
 
 if [ "$CHECK" -eq 1 ]; then
   # Fail if committed adapters are stale relative to skills/*.md sources.
-  if ! git -C "$REPO" diff --quiet -- .cursor/rules AGENTS.md index.json FRAMEWORKS.md; then
+  if ! git -C "$REPO" diff --quiet -- .cursor/rules AGENTS.md index.json FRAMEWORKS.md skills/*/references/review-report.md; then
     echo "ERROR: generated artifacts are out of date. Run scripts/generate.sh and commit:" >&2
-    git -C "$REPO" --no-pager diff --stat -- .cursor/rules AGENTS.md index.json FRAMEWORKS.md >&2
+    git -C "$REPO" --no-pager diff --stat -- .cursor/rules AGENTS.md index.json FRAMEWORKS.md skills/*/references/review-report.md >&2
+    exit 1
+  fi
+  if [ -n "$(git -C "$REPO" ls-files --others --exclude-standard -- 'skills/*/references/review-report.md')" ]; then
+    echo "ERROR: new shared reference copies are not committed. Run scripts/generate.sh and commit." >&2
     exit 1
   fi
   echo "check: adapters + index up to date."

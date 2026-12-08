@@ -16,5 +16,5 @@ actually runs it: `EVALS=1 bash scripts/run-behavioral-evals.sh --triggers docke
 
 ## Should not load
 
-- "review my helm values" → `k8s`
+- "review my helm values" → `kubernetes`
 - "review my build workflow" → `github-actions`

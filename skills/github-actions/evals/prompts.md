@@ -16,5 +16,5 @@ actually runs it: `EVALS=1 bash scripts/run-behavioral-evals.sh --triggers githu
 
 ## Should not load
 
-- "review my .gitlab-ci.yml" → `ci`, different platform
-- "set up branch protection" → `github`, that is repo settings not workflows
+- "review my .gitlab-ci.yml" → `gitlab-ci`, different platform
+- "set up branch protection" → `github-repo`, that is repo settings not workflows

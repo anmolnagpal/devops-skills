@@ -1,5 +1,5 @@
 # Fixture: should produce ZERO findings.
-name: ci
+name: gitlab-ci
 on:
   pull_request:
     branches: [main]

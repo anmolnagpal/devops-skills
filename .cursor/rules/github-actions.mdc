@@ -383,7 +383,7 @@ Output as a unified diff or per-file edit list, never silently rewrite.
 - Composite actions in `.github/actions/<name>/action.yml` need their own review pass.
 
 **Persisting the review.** Do not ask; produce the report format in
-[`_docs/REVIEW-REPORT.md`](../../_docs/REVIEW-REPORT.md), naming the path
+[`references/review-report.md`](references/review-report.md), naming the path
 `docs/reviews/<skill>-<YYYY-MM-DD>.md`. This skill does not write files; it
 produces the content and the session performs the write, so the read-only
 guarantee holds. Include the suppressions-honored and not-assessed sections.

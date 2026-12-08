@@ -1,4 +1,4 @@
-name: deploy
+name: deploy-readiness
 on:
   push:
     branches: [main]

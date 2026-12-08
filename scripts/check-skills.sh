@@ -94,6 +94,19 @@ for path in skills:
             )
             fail = 1
 
+# --- self-contained ------------------------------------------------------
+# Installed on its own, a skill is just its folder. A markdown link that
+# climbs out of it (../) points at nothing there.
+import glob as _g
+for d in skills:
+    for md in _g.glob(os.path.join(os.path.dirname(d), "**", "*.md"), recursive=True):
+        if "/evals/" in md:
+            continue
+        for i, line in enumerate(open(md, encoding="utf-8"), 1):
+            if re.search(r"\]\(\.\./", line):
+                print(f"FAIL [{os.path.relpath(md)}:{i}]: link leaves the skill folder; copy the doc into references/ instead")
+                fail = 1
+
 if fail:
     print("check-skills: FAILED")
     sys.exit(1)

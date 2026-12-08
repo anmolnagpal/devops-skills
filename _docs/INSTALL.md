@@ -12,7 +12,7 @@ Works with **Claude Code**, **Cursor**, and **Codex** (same skills, different in
 /plugin install clouddrove@devops-skills
 ```
 
-Skills appear as `/clouddrove:tf`, `/clouddrove:deploy`, … Does not install Cursor rules, Codex `AGENTS.md`, team plugins, or MCP servers.
+Skills appear as `/clouddrove:terraform`, `/clouddrove:deploy-readiness`, … Does not install Cursor rules, Codex `AGENTS.md`, team plugins, or MCP servers.
 
 ### 2. Installer one-liner (recommended, all tools)
 

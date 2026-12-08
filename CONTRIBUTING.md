@@ -213,7 +213,7 @@ evals/
     <case-name>/
       <fixture file>    ← input (e.g. .tf, Dockerfile)
       expected.txt      ← one rule ID per line the skill MUST report; empty = clean pass
-  validate.sh           ← copy verbatim from any existing skill (e.g. skills/tf/evals/validate.sh)
+  validate.sh           ← copy verbatim from any existing skill (e.g. skills/terraform/evals/validate.sh)
 ```
 
 `validate.sh` asserts every ID in `expected.txt` exists in the skill's Rule Catalog, and that `clean-*` cases have an empty `expected.txt`. Run it with `bash skills/<name>/evals/validate.sh`.
@@ -233,7 +233,7 @@ So every skill also ships `evals/prompts.md`:
 - "check my .tf files"
 
 ## Should not load
-- "is this plan safe to apply?" → `tf-plan`, the plan is a different artifact
+- "is this plan safe to apply?" → `terraform-plan-review`, the plan is a different artifact
 - "review my infra" → ask which artifact, load nothing
 ```
 
@@ -262,7 +262,7 @@ STRIPE_SECRET_KEY: sk_live_REDACTED_FIXTURE_VALUE_NOT_A_REAL_KEY
 
 The key name carries the signal the skill needs; the value carries none a scanner will
 match. Do not resolve a blocked push by clicking the bypass URL. The block is the same
-control this repo's own `appsec` and `k8s` skills exist to enforce, and a repo that
+control this repo's own `app-security-scan` and `kubernetes` skills exist to enforce, and a repo that
 bypasses it teaches everyone reading the history that bypassing is normal.
 
 ## Testing

@@ -1,5 +1,5 @@
 # Fixture: insecure deploy workflow. Not a real pipeline.
-name: deploy
+name: deploy-readiness
 on:
   pull_request_target:
     branches: [main]

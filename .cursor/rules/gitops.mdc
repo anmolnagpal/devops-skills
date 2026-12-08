@@ -6,7 +6,7 @@ alwaysApply: false
 # GitOps Skill
 
 Reviews continuous reconciliation from Git (Argo CD, Flux) and scaffolds it.
-Fixed rule catalog with fixture evals, like `k8s`/`docker`/`tf`.
+Fixed rule catalog with fixture evals, like `kubernetes`/`docker`/`terraform`.
 
 GitOps moves the deploy decision out of the pipeline and into a controller that
 never stops acting. That is the benefit and the whole risk surface: a controller
@@ -193,7 +193,7 @@ Reason is mandatory. A suppression without one is itself an advisory finding:
 
 For tree-level findings with no single line (`CICD-GITOPS-004`,
 `CICD-GITOPS-006`), use the tracked `.clouddrove-waivers.yml` at repo root, same
-format as `/clouddrove:github` and `/clouddrove:finops`:
+format as `/clouddrove:github-repo` and `/clouddrove:finops`:
 
 ```yaml
 waivers:
@@ -348,7 +348,7 @@ rules turn on context the manifest alone may not carry.
   as a decision table, wiring for each, and what not to accept as a control.
 
 **Persisting the review.** Ask to save it and produce the report format in
-[`_docs/REVIEW-REPORT.md`](../../_docs/REVIEW-REPORT.md), naming the path
+[`references/review-report.md`](references/review-report.md), naming the path
 `docs/reviews/<skill>-<YYYY-MM-DD>.md`. This skill does not write files; it
 produces the content and the session performs the write, so the read-only
 guarantee holds. Include the suppressions-honored and not-assessed sections.

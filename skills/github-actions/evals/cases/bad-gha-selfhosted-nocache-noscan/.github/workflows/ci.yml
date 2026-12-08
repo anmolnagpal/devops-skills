@@ -1,4 +1,4 @@
-name: ci
+name: gitlab-ci
 on:
   pull_request:
   push:

@@ -132,23 +132,23 @@ allowed-tools:            # Optional: restrict available tools
 
 | Skill (Claude slash) | Source | Auto-triggers on |
 |-------|------|-----------------|
-| `/clouddrove:tf` | `skills/tf/SKILL.md` | `**/*.tf`, `**/*.tfvars` |
-| `/clouddrove:k8s` | `skills/k8s/SKILL.md` | `**/values*.yaml`, `**/Chart.yaml`, Helm templates |
-| `/clouddrove:ci` | `skills/ci/SKILL.md` | `**/.gitlab-ci.yml` |
+| `/clouddrove:terraform` | `skills/terraform/SKILL.md` | `**/*.tf`, `**/*.tfvars` |
+| `/clouddrove:kubernetes` | `skills/kubernetes/SKILL.md` | `**/values*.yaml`, `**/Chart.yaml`, Helm templates |
+| `/clouddrove:gitlab-ci` | `skills/gitlab-ci/SKILL.md` | `**/.gitlab-ci.yml` |
 | `/clouddrove:github-actions` | `skills/github-actions/SKILL.md` | `**/.github/workflows/*.yml` |
-| `/clouddrove:github` | `skills/github/SKILL.md` | `**/CODEOWNERS`, `**/.github/dependabot.yml` |
+| `/clouddrove:github-repo` | `skills/github-repo/SKILL.md` | `**/CODEOWNERS`, `**/.github/dependabot.yml` |
 | `/clouddrove:owasp` | `skills/owasp/SKILL.md` | Manual only |
-| `/clouddrove:appsec` | `skills/appsec/SKILL.md` | Manual only |
+| `/clouddrove:app-security-scan` | `skills/app-security-scan/SKILL.md` | Manual only |
 | `/clouddrove:docker` | `skills/docker/SKILL.md` | `**/Dockerfile`, `**/docker-compose*.yml` |
 | `/clouddrove:finops` | `skills/finops/SKILL.md` | Manual only |
-| `/clouddrove:deploy` | `skills/deploy/SKILL.md` | Manual only |
+| `/clouddrove:deploy-readiness` | `skills/deploy-readiness/SKILL.md` | Manual only |
 | `/clouddrove:adr` | `skills/adr/SKILL.md` | `**/docs/adr/*.md` |
-| `/clouddrove:wrapper-tf` | `skills/wrapper-tf/SKILL.md` | `_modules/**/*.tf`, `environments/**/*.tf` |
-| `/clouddrove:tf-plan` | `skills/tf-plan/SKILL.md` | `**/tfplan*.json`, `**/*.tfplan.json` |
+| `/clouddrove:terraform-aws-wrapper` | `skills/terraform-aws-wrapper/SKILL.md` | `_modules/**/*.tf`, `environments/**/*.tf` |
+| `/clouddrove:terraform-plan-review` | `skills/terraform-plan-review/SKILL.md` | `**/tfplan*.json`, `**/*.tfplan.json` |
 | `/clouddrove:gitops` | `skills/gitops/SKILL.md` | `**/argocd/**/*.yaml`, `**/flux-system/**/*.yaml`, `**/*helmrelease*.yaml` |
 | `/clouddrove:observability` | `skills/observability/SKILL.md` | `**/prometheus*.yaml`, `**/alertmanager*.yaml`, `**/servicemonitor*.yaml` |
-| `/clouddrove:incident` | `skills/incident/SKILL.md` | `**/docs/runbooks/*.md`, `**/docs/incidents/*.md`, `**/RUNBOOK.md` |
-| `/clouddrove:logging` | `skills/logging/SKILL.md` | `**/audit-policy*.yaml`, `**/kube-apiserver*.yaml` |
+| `/clouddrove:incident-response` | `skills/incident-response/SKILL.md` | `**/docs/runbooks/*.md`, `**/docs/incidents/*.md`, `**/RUNBOOK.md` |
+| `/clouddrove:security-logging` | `skills/security-logging/SKILL.md` | `**/audit-policy*.yaml`, `**/kube-apiserver*.yaml` |
 
 Backlog spec drafts (not active): `skills/specs/` — aws-cost, aws-security, azure-cost, azure-security, gcp-cost, gcp-security, kubernetes-cost, kubernetes-security.
 
@@ -201,7 +201,7 @@ Summary: X blocking issue(s), Y advisory issue(s).
 1. Create `skills/<name>/SKILL.md` following the frontmatter format above (one directory per skill; co-locate `evals/`, references, scripts)
 2. Register any new rule IDs in `rules/rule-ids.yaml` under the appropriate domain before using them in the skill
 3. Write evals in `skills/<name>/evals/` and run `bash scripts/check-evals.sh`
-4. Add eval cases under `skills/<name>/evals/cases/` — copy `validate.sh` verbatim from an existing skill (e.g. `skills/tf/evals/validate.sh`)
+4. Add eval cases under `skills/<name>/evals/cases/` — copy `validate.sh` verbatim from an existing skill (e.g. `skills/terraform/evals/validate.sh`)
 5. Run `bash scripts/generate.sh` to refresh `.cursor/rules/<name>.mdc`, `AGENTS.md`, `index.json`, `FRAMEWORKS.md`
 6. Add an entry to the skill table in `README.md` (the plugin auto-discovers any `skills/<name>/SKILL.md`)
 7. Commit `skills/`, `rules/rule-ids.yaml`, `.cursor/rules/`, `AGENTS.md` — teammates pull and re-run `./scripts/install.sh --all`

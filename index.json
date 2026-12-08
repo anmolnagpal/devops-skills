@@ -21,7 +21,7 @@
       "frameworks": {}
     },
     {
-      "name": "appsec",
+      "name": "app-security-scan",
       "description": "Application-level security review: dependency manifests for known-vulnerable packages, missing HTTP security headers, permissive CORS configuration. Use when user says 'review my dependencies', 'check for vulnerable packages', 'run a dependency audit', 'audit security headers', 'review CORS config', or when working in package.json/package-lock.json, go.mod/go.sum, requirements.txt/poetry.lock, Gemfile.lock, Cargo.toml/Cargo.lock, pom.xml, or server/app config with CORS or header middleware.",
       "safety": "runs-commands",
       "category": "devops",
@@ -62,42 +62,8 @@
       }
     },
     {
-      "name": "ci",
-      "description": "GitLab CI/CD pipeline review and scaffolding for Terraform and Helm/EKS deployments, including individual stages, jobs, manual gates on prod stages, and pipeline credentials. Use when user says 'review my pipeline', 'check my gitlab-ci', 'scaffold a pipeline', 'is my CI correct', 'is my pipeline gated before prod', 'add a stage', 'add a deploy job', 'add a helm deploy stage', 'my pipeline leaks credentials', 'why does staging deploy with prod credentials', 'staging and prod share a job', or when working in .gitlab-ci.yml files. Anything expressed as a pipeline, stage, or job belongs here.",
-      "safety": "read-only",
-      "category": "devops",
-      "version": "1.4.0",
-      "updated": "2026-11-27",
-      "paths": [
-        "**/.gitlab-ci.yml",
-        "**/.gitlab-ci.yaml",
-        "**/gitlab-ci*.yml"
-      ],
-      "allowed_tools": [
-        "Glob",
-        "Read"
-      ],
-      "frameworks": {
-        "mitre_attack": [
-          "T1195",
-          "T1552",
-          "T1552.001",
-          "T1078.004"
-        ],
-        "nist_csf": [
-          "PR.AA-01",
-          "PR.AA-05",
-          "GV.SC-07",
-          "ID.RA-09"
-        ],
-        "d3fend": [
-          "Application Configuration Hardening"
-        ]
-      }
-    },
-    {
-      "name": "deploy",
-      "description": "Deployment strategy, production-readiness gating, and rollback planning for AWS/EKS services. Use when user says 'how should I deploy this', 'blue-green or canary', 'are we ready to ship', 'production readiness', 'plan a rollback', 'pre-deploy check', or before a first production release. Pairs with /k8s, /ci, /github-actions, /tf which own the per-artifact checks.",
+      "name": "deploy-readiness",
+      "description": "Deployment strategy, production-readiness gating, and rollback planning for AWS/EKS services. Use when user says 'how should I deploy this', 'blue-green or canary', 'are we ready to ship', 'production readiness', 'plan a rollback', 'pre-deploy check', or before a first production release. Pairs with /kubernetes, /gitlab-ci, /github-actions, /terraform which own the per-artifact checks.",
       "safety": "read-only",
       "category": "devops",
       "version": "0.4.0",
@@ -188,7 +154,42 @@
       "frameworks": {}
     },
     {
-      "name": "github",
+      "name": "github-actions",
+      "description": "GitHub Actions workflow review, scaffolding, and security hardening. Use when user says 'review my workflow', 'check my actions', 'scaffold a workflow', 'is my CI correct', 'pin actions', 'OIDC to AWS', or when working in .github/workflows/*.yml files.",
+      "safety": "read-only",
+      "category": "devops",
+      "version": "0.5.0",
+      "updated": "2026-11-27",
+      "paths": [
+        "**/.github/workflows/*.yml",
+        "**/.github/workflows/*.yaml",
+        "**/.github/actions/**/*.yml",
+        "**/.github/actions/**/*.yaml"
+      ],
+      "allowed_tools": [
+        "Glob",
+        "Read"
+      ],
+      "frameworks": {
+        "mitre_attack": [
+          "T1195.002",
+          "T1078.004",
+          "T1552.004",
+          "T1059"
+        ],
+        "nist_csf": [
+          "GV.SC-07",
+          "ID.RA-09",
+          "PR.AA-01",
+          "PR.AA-05"
+        ],
+        "d3fend": [
+          "Application Configuration Hardening"
+        ]
+      }
+    },
+    {
+      "name": "github-repo",
       "description": "GitHub repository operations: PRs, issues, releases, branch protection, CODEOWNERS, Dependabot, and repo settings audits. Use when user says 'review my PR', 'create a release', 'cut a release', 'tag a release', 'set up branch protection', 'add CODEOWNERS', 'audit repo settings', 'is Dependabot configured', or asks about GitHub repo configuration. Repo settings and metadata, not workflow files; /clouddrove:github-actions owns .github/workflows.",
       "safety": "runs-commands",
       "category": "devops",
@@ -231,17 +232,16 @@
       }
     },
     {
-      "name": "github-actions",
-      "description": "GitHub Actions workflow review, scaffolding, and security hardening. Use when user says 'review my workflow', 'check my actions', 'scaffold a workflow', 'is my CI correct', 'pin actions', 'OIDC to AWS', or when working in .github/workflows/*.yml files.",
+      "name": "gitlab-ci",
+      "description": "GitLab CI/CD pipeline review and scaffolding for Terraform and Helm/EKS deployments, including individual stages, jobs, manual gates on prod stages, and pipeline credentials. Use when user says 'review my pipeline', 'check my gitlab-ci', 'scaffold a pipeline', 'is my CI correct', 'is my pipeline gated before prod', 'add a stage', 'add a deploy job', 'add a helm deploy stage', 'my pipeline leaks credentials', 'why does staging deploy with prod credentials', 'staging and prod share a job', or when working in .gitlab-ci.yml files. Anything expressed as a pipeline, stage, or job belongs here.",
       "safety": "read-only",
       "category": "devops",
-      "version": "0.5.0",
+      "version": "1.4.0",
       "updated": "2026-11-27",
       "paths": [
-        "**/.github/workflows/*.yml",
-        "**/.github/workflows/*.yaml",
-        "**/.github/actions/**/*.yml",
-        "**/.github/actions/**/*.yaml"
+        "**/.gitlab-ci.yml",
+        "**/.gitlab-ci.yaml",
+        "**/gitlab-ci*.yml"
       ],
       "allowed_tools": [
         "Glob",
@@ -249,16 +249,16 @@
       ],
       "frameworks": {
         "mitre_attack": [
-          "T1195.002",
-          "T1078.004",
-          "T1552.004",
-          "T1059"
+          "T1195",
+          "T1552",
+          "T1552.001",
+          "T1078.004"
         ],
         "nist_csf": [
-          "GV.SC-07",
-          "ID.RA-09",
           "PR.AA-01",
-          "PR.AA-05"
+          "PR.AA-05",
+          "GV.SC-07",
+          "ID.RA-09"
         ],
         "d3fend": [
           "Application Configuration Hardening"
@@ -303,7 +303,7 @@
       }
     },
     {
-      "name": "incident",
+      "name": "incident-response",
       "description": "Runbooks, on-call readiness, incident response, and blameless postmortems: write a runbook for a service, audit whether a service can be operated at 03:00 before a rotation starts, find alerts that have no runbook, run a severity and escalation model, and turn an incident timeline into a postmortem. Use when user says 'write a runbook', 'review my runbooks', 'are we ready for on-call', 'are we ready to put this service on-call', 'which alerts are missing runbooks', 'set up incident response', 'define severity levels', 'write a postmortem', 'incident retro', or when working in docs/runbooks/ or docs/incidents/. Owns the response side; /clouddrove:observability owns whether a signal exists and reaches anyone, this owns whether the human it wakes knows what to do.",
       "safety": "writes-files",
       "category": "devops",
@@ -331,7 +331,7 @@
       }
     },
     {
-      "name": "k8s",
+      "name": "kubernetes",
       "description": "Kubernetes and Helm review and scaffolding for EKS workloads. Use when user says 'review my helm values', 'before I deploy', 'scaffold a new service', 'check values.yaml', or when working in values.yaml, Chart.yaml, or Helm template files.",
       "safety": "read-only",
       "category": "devops",
@@ -366,43 +366,6 @@
           "Application Configuration Hardening",
           "Network Traffic Filtering",
           "System Configuration Permissions"
-        ]
-      }
-    },
-    {
-      "name": "logging",
-      "description": "Review whether security-relevant logging is enabled, complete, shipped off-host, and tamper-resistant across Kubernetes and the cloud control plane. Use when user says 'review my audit logging', 'is audit logging on', 'check my k8s audit policy', 'are we logging API-server access', 'review GKE/AKS logging', 'do we capture admin activity', or when working in audit-policy.yaml, kube-apiserver manifests, or GKE/AKS Terraform. Covers generic Kubernetes audit policy, GKE Cloud Logging + audit config, AKS diagnostic settings, and cross-cloud audit-log immutability. For AWS CloudTrail/flow-log/EKS-audit/S3-access IaC use /clouddrove:tf (SEC-LOG-*); for log retention/centralization, metrics, and SLOs use /clouddrove:observability (OBS-LOG-*).",
-      "safety": "read-only",
-      "category": "devops",
-      "version": "0.1.0",
-      "updated": "2026-08-29",
-      "paths": [
-        "**/audit-policy*.yaml",
-        "**/audit-policy*.yml",
-        "**/kube-apiserver*.yaml"
-      ],
-      "allowed_tools": [
-        "Glob",
-        "Read"
-      ],
-      "frameworks": {
-        "mitre_attack": [
-          "T1562.008",
-          "T1070",
-          "T1610",
-          "T1613",
-          "T1078"
-        ],
-        "nist_csf": [
-          "PR.PS-04",
-          "DE.CM-01",
-          "DE.AE-03",
-          "ID.AM-08",
-          "PR.PS-01"
-        ],
-        "d3fend": [
-          "Platform Monitoring",
-          "Operating System Monitoring"
         ]
       }
     },
@@ -445,7 +408,7 @@
     },
     {
       "name": "owasp",
-      "description": "Security review requiring judgment about exploitability: injection and input handling, authentication and session management, authorization, secret storage and cryptography, and Agentic AI risks, against OWASP Top 10:2025 and ASVS 5.0. Use when user says 'review for security', 'is this secure', 'review this endpoint for injection', 'check for SQL injection or XSS', 'review auth/authorization', 'how are we storing secrets', 'check how we store secrets in this service', 'is this crypto correct', or when writing cryptography, session management, or AI agent code. Judges reachability and impact in this codebase; /clouddrove:appsec owns the deterministic checks a tool can answer (lockfile CVEs, missing headers, wildcard CORS).",
+      "description": "Security review requiring judgment about exploitability: injection and input handling, authentication and session management, authorization, secret storage and cryptography, and Agentic AI risks, against OWASP Top 10:2025 and ASVS 5.0. Use when user says 'review for security', 'is this secure', 'review this endpoint for injection', 'check for SQL injection or XSS', 'review auth/authorization', 'how are we storing secrets', 'check how we store secrets in this service', 'is this crypto correct', or when writing cryptography, session management, or AI agent code. Judges reachability and impact in this codebase; /clouddrove:app-security-scan owns the deterministic checks a tool can answer (lockfile CVEs, missing headers, wildcard CORS).",
       "safety": "read-only",
       "category": "devops",
       "version": "1.4.0",
@@ -480,8 +443,45 @@
       }
     },
     {
-      "name": "tf",
-      "description": "Generic Terraform review, scaffolding, and version upgrades for AWS infrastructure using the terraform-aws-modules ecosystem. Use when user says 'review my terraform', 'before I raise an MR', 'scaffold a lambda/rds/s3/eks/vpc', 'check my .tf files', 'upgrade provider', or when working in .tf or .tfvars files. NOTE: if the repo has an `_modules/` directory wrapping `clouddrove/*/aws` modules, use /clouddrove:wrapper-tf instead — the two patterns conflict.",
+      "name": "security-logging",
+      "description": "Review whether security-relevant logging is enabled, complete, shipped off-host, and tamper-resistant across Kubernetes and the cloud control plane. Use when user says 'review my audit logging', 'is audit logging on', 'check my k8s audit policy', 'are we logging API-server access', 'review GKE/AKS logging', 'do we capture admin activity', or when working in audit-policy.yaml, kube-apiserver manifests, or GKE/AKS Terraform. Covers generic Kubernetes audit policy, GKE Cloud Logging + audit config, AKS diagnostic settings, and cross-cloud audit-log immutability. For AWS CloudTrail/flow-log/EKS-audit/S3-access IaC use /clouddrove:terraform (SEC-LOG-*); for log retention/centralization, metrics, and SLOs use /clouddrove:observability (OBS-LOG-*).",
+      "safety": "read-only",
+      "category": "devops",
+      "version": "0.1.0",
+      "updated": "2026-08-29",
+      "paths": [
+        "**/audit-policy*.yaml",
+        "**/audit-policy*.yml",
+        "**/kube-apiserver*.yaml"
+      ],
+      "allowed_tools": [
+        "Glob",
+        "Read"
+      ],
+      "frameworks": {
+        "mitre_attack": [
+          "T1562.008",
+          "T1070",
+          "T1610",
+          "T1613",
+          "T1078"
+        ],
+        "nist_csf": [
+          "PR.PS-04",
+          "DE.CM-01",
+          "DE.AE-03",
+          "ID.AM-08",
+          "PR.PS-01"
+        ],
+        "d3fend": [
+          "Platform Monitoring",
+          "Operating System Monitoring"
+        ]
+      }
+    },
+    {
+      "name": "terraform",
+      "description": "Generic Terraform review, scaffolding, and version upgrades for AWS infrastructure using the terraform-aws-modules ecosystem. Use when user says 'review my terraform', 'before I raise an MR', 'scaffold a lambda/rds/s3/eks/vpc', 'check my .tf files', 'upgrade provider', or when working in .tf or .tfvars files. NOTE: if the repo has an `_modules/` directory wrapping `clouddrove/*/aws` modules, use /clouddrove:terraform-aws-wrapper instead — the two patterns conflict.",
       "safety": "read-only",
       "category": "devops",
       "version": "1.4.0",
@@ -517,40 +517,8 @@
       }
     },
     {
-      "name": "tf-plan",
-      "description": "Review a Terraform plan before applying it: destroys and replacements of data-bearing resources, secrets readable in plan output, out-of-band drift, blast radius, and whether the apply is bound to the plan you actually reviewed. Use when user says 'review my plan', 'is this plan safe to apply', 'check tfplan', 'what will this destroy', 'why is it replacing', 'review before apply', or shares terraform plan output. Complements /clouddrove:tf and /clouddrove:wrapper-tf, which review .tf source; this reviews the diff Terraform intends to make.",
-      "safety": "read-only",
-      "category": "devops",
-      "version": "0.1.0",
-      "updated": "2026-07-29",
-      "paths": [
-        "**/tfplan*.json",
-        "**/*.tfplan.json"
-      ],
-      "allowed_tools": [
-        "Glob",
-        "Read"
-      ],
-      "frameworks": {
-        "mitre_attack": [
-          "T1485",
-          "T1578"
-        ],
-        "nist_csf": [
-          "PR.PS-06",
-          "PR.DS-11",
-          "ID.RA-01",
-          "DE.CM-09"
-        ],
-        "d3fend": [
-          "Configuration Inventory",
-          "System Configuration Permissions"
-        ]
-      }
-    },
-    {
-      "name": "wrapper-tf",
-      "description": "Team standard for AWS Terraform repos built on the CloudDrove wrapper-module pattern. Use when working in a repo with an `_modules/` directory that wraps `clouddrove/*/aws` modules, scaffolding a new wrapper module, generating Terraform GitHub Actions CI, reviewing wrapper-pattern PRs, or mapping the pattern to SOC2/GDPR controls. Supersedes /tf on CloudDrove repos.",
+      "name": "terraform-aws-wrapper",
+      "description": "Team standard for AWS Terraform repos built on the CloudDrove wrapper-module pattern. Use when working in a repo with an `_modules/` directory that wraps `clouddrove/*/aws` modules, scaffolding a new wrapper module, generating Terraform GitHub Actions CI, reviewing wrapper-pattern PRs, or mapping the pattern to SOC2/GDPR controls. Supersedes /terraform on CloudDrove repos.",
       "safety": "runs-commands",
       "category": "devops",
       "version": "1.4.0",
@@ -590,6 +558,38 @@
           "Configuration Inventory",
           "System Configuration Permissions",
           "Disk Encryption"
+        ]
+      }
+    },
+    {
+      "name": "terraform-plan-review",
+      "description": "Review a Terraform plan before applying it: destroys and replacements of data-bearing resources, secrets readable in plan output, out-of-band drift, blast radius, and whether the apply is bound to the plan you actually reviewed. Use when user says 'review my plan', 'is this plan safe to apply', 'check tfplan', 'what will this destroy', 'why is it replacing', 'review before apply', or shares terraform plan output. Complements /clouddrove:terraform and /clouddrove:terraform-aws-wrapper, which review .tf source; this reviews the diff Terraform intends to make.",
+      "safety": "read-only",
+      "category": "devops",
+      "version": "0.1.0",
+      "updated": "2026-07-29",
+      "paths": [
+        "**/tfplan*.json",
+        "**/*.tfplan.json"
+      ],
+      "allowed_tools": [
+        "Glob",
+        "Read"
+      ],
+      "frameworks": {
+        "mitre_attack": [
+          "T1485",
+          "T1578"
+        ],
+        "nist_csf": [
+          "PR.PS-06",
+          "PR.DS-11",
+          "ID.RA-01",
+          "DE.CM-09"
+        ],
+        "d3fend": [
+          "Configuration Inventory",
+          "System Configuration Permissions"
         ]
       }
     }
