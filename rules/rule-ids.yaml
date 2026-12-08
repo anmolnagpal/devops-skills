@@ -239,11 +239,11 @@ VULN:
   VULN-SBOM-001: 'release artifacts built without an SBOM'
 
 # ── Skill-local: CloudDrove wrapper Terraform (wrapper-tf only) ────────────────
-# These are specific to the /clouddrove:terraform-wrapper-modules skill and not part of the
+# These are specific to the /clouddrove:terraform-wrapper skill and not part of the
 # generic shared audit vocabulary. Skill-local means the skill's own Rule
 # Catalog table is the source of truth for meaning — this registry mirrors it
 # so check-rule-ids.sh has something to validate IDs against, but if the two
-# ever disagree again, skills/terraform-wrapper-modules/SKILL.md wins and this file gets
+# ever disagree again, skills/terraform-wrapper/SKILL.md wins and this file gets
 # corrected to match (not the other way around).
 CDTF:
   CDTF-WRAP-001: 'module not wrapping a clouddrove/*/aws source'

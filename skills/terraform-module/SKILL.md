@@ -1,8 +1,31 @@
 ---
-description: Build and review reusable Terraform modules that others consume from a registry: module structure, version constraints for modules (not roots), the enabled toggle, safe defaults, outputs that survive a disabled module, examples, terraform test with mock providers, generated docs and semantic releases. Covers the terraform-az-modules (Azure) layout. Use when user says 'create a new terraform module', 'review this module PR', 'add a feature to the module', 'write module tests', 'bump the provider in this module', 'is this module ready to release', or when working in a repo named terraform-PROVIDER-NAME (for example terraform-azurerm-storage) with README.yaml and examples/. For root configurations that call modules, use /clouddrove:terraform.
-globs: **/README.yaml, **/tests/*.tftest.hcl, **/tests/**/*.tftest.hcl, **/examples/*/*.tf
-alwaysApply: false
+name: terraform-module
+description: "Build and review reusable Terraform modules that others consume from a registry: module structure, version constraints for modules (not roots), the enabled toggle, safe defaults, outputs that survive a disabled module, examples, terraform test with mock providers, generated docs and semantic releases. Covers the terraform-az-modules (Azure) layout. Use when user says 'create a new terraform module', 'review this module PR', 'add a feature to the module', 'write module tests', 'bump the provider in this module', 'is this module ready to release', or when working in a repo named terraform-PROVIDER-NAME (for example terraform-azurerm-storage) with README.yaml and examples/. For root configurations that call modules, use /clouddrove:terraform."
+safety: read-only
+metadata:
+  version: 0.1.0
+  author: Anmol Nagpal
+  category: devops
+  updated: 2026-12-08
+frameworks:
+  mitre_attack:
+    - T1195.001
+  nist_csf:
+    - PR.PS-01
+    - GV.SC-07
+  d3fend:
+    - Software Component Inventory
+paths:
+  - "**/README.yaml"
+  - "**/tests/*.tftest.hcl"
+  - "**/tests/**/*.tftest.hcl"
+  - "**/examples/*/*.tf"
+allowed-tools:
+  - Glob
+  - Read
+  - Grep
 ---
+
 # Terraform Module Authoring Skill
 
 Reusable modules have different rules from root configurations. A root pins exact
@@ -36,10 +59,10 @@ terraform module, reusable module, module authoring, registry module, terraform-
 
 | Request | Output |
 |---------|--------|
-| `/terraform-module-authoring review` | Findings with rule IDs, file:line, BLOCKING then ADVISORY |
-| `/terraform-module-authoring new <name>` | File set for a new module (structure below) as text |
-| `/terraform-module-authoring test` | `tests/*.tftest.hcl` with a mock provider and assertions on the defaults |
-| `/terraform-module-authoring bump <provider> <version>` | Upgrade plan: changelog of the provider, arguments renamed or removed, examples and tests to update, release type |
+| `/terraform-module review` | Findings with rule IDs, file:line, BLOCKING then ADVISORY |
+| `/terraform-module new <name>` | File set for a new module (structure below) as text |
+| `/terraform-module test` | `tests/*.tftest.hcl` with a mock provider and assertions on the defaults |
+| `/terraform-module bump <provider> <version>` | Upgrade plan: changelog of the provider, arguments renamed or removed, examples and tests to update, release type |
 
 This skill does not write files or run commands. It produces content; the session
 performs writes and runs `terraform fmt`, `validate` and `test`.

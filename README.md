@@ -41,7 +41,7 @@ npx skills add anmolnagpal/devops-skills            # pick skills and agents int
 npx skills add anmolnagpal/devops-skills --skill terraform kubernetes -g
 ```
 
-### Upgrading from 1.x (breaking)
+### Upgrading from 1.x or 2.0 (breaking names)
 
 2.0.0 renamed ten skills to full names. Rule IDs did not change, so waivers and saved reports still match. Update any slash command you call by name:
 
@@ -49,7 +49,7 @@ npx skills add anmolnagpal/devops-skills --skill terraform kubernetes -g
 |---|---|
 | `tf` | `terraform` |
 | `tf-plan` | `terraform-plan-review` |
-| `wrapper-tf` | `terraform-wrapper-modules` |
+| `wrapper-tf` | `terraform-wrapper` |
 | `k8s` | `kubernetes` |
 | `ci` | `gitlab-ci` |
 | `github` | `github-repo` |
@@ -57,6 +57,8 @@ npx skills add anmolnagpal/devops-skills --skill terraform kubernetes -g
 | `incident` | `incident-response` |
 | `appsec` | `app-security-scan` |
 | `logging` | `security-logging` |
+
+On 2.0.0 already? 2.1.0 renamed `terraform-wrapper-modules` to `terraform-wrapper`.
 
 Plugin users: `/plugin marketplace update devops-skills`, then restart. `npx skills` users: remove the old names (`npx skills remove -g tf tf-plan wrapper-tf k8s ci github deploy incident appsec logging`) and add the new ones. Cursor users: re-run the installer; it removes rules for renamed skills. [Full changelog →](CHANGELOG.md)
 
@@ -69,8 +71,8 @@ A markdown file that teaches your coding agent one job properly: what to check, 
 | | Skill | What it does | Auto-triggers on |
 |---|---|---|---|
 | **IaC** | [`terraform`](skills/terraform/SKILL.md) | Terraform review, scaffolding and provider upgrades for AWS and Azure | `**/*.tf`, `**/*.tfvars` |
-|  | [`terraform-wrapper-modules`](skills/terraform-wrapper-modules/SKILL.md) | CloudDrove wrapper-module pattern, SOC2/GDPR control mapping. Supersedes `terraform` on these repos | `_modules/**/*.tf`, `environments/**/*.tf` |
-|  | [`terraform-module-authoring`](skills/terraform-module-authoring/SKILL.md) | Build and review reusable registry modules: version floors, enabled toggle, secure defaults, mocked `terraform test`, releases. Covers the terraform-az-modules layout | `**/README.yaml`, `**/tests/*.tftest.hcl` |
+|  | [`terraform-wrapper`](skills/terraform-wrapper/SKILL.md) | CloudDrove wrapper-module pattern, SOC2/GDPR control mapping. Supersedes `terraform` on these repos | `_modules/**/*.tf`, `environments/**/*.tf` |
+|  | [`terraform-module`](skills/terraform-module/SKILL.md) | Build and review reusable registry modules: version floors, enabled toggle, secure defaults, mocked `terraform test`, releases. Covers the terraform-az-modules layout | `**/README.yaml`, `**/tests/*.tftest.hcl` |
 |  | [`terraform-plan-review`](skills/terraform-plan-review/SKILL.md) | Reviews the **plan**, not the source: what this apply destroys, replaces, or leaks | `**/tfplan*.json` |
 | **Containers** | [`kubernetes`](skills/kubernetes/SKILL.md) | Helm values review and scaffolding, workload and RBAC security (EKS, AKS) | `**/values*.yaml`, `**/Chart.yaml` |
 |  | [`docker`](skills/docker/SKILL.md) | Dockerfile review, image size, Compose, registry workflows | `**/Dockerfile`, `**/docker-compose*.yml` |

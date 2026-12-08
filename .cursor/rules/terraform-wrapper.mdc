@@ -1,50 +1,21 @@
 ---
-name: terraform-wrapper-modules
-description: "Team standard for AWS Terraform repos built on the CloudDrove wrapper-module pattern. Use when working in a repo with an `_modules/` directory that wraps `clouddrove/*/aws` modules, scaffolding a new wrapper module, generating Terraform GitHub Actions CI, reviewing wrapper-pattern PRs, or mapping the pattern to SOC2/GDPR controls. Supersedes /terraform on CloudDrove repos."
-safety: runs-commands
-metadata:
-  version: 1.4.0
-  author: Anmol Nagpal
-  category: devops
-  updated: 2026-07-07
-frameworks:
-  mitre_attack:
-    - T1078.004
-    - T1530
-    - T1580
-    - T1552
-  nist_csf:
-    - PR.PS-06
-    - PR.DS-01
-    - PR.AA-05
-    - ID.RA-01
-    - DE.CM-09
-  d3fend:
-    - Configuration Inventory
-    - System Configuration Permissions
-    - Disk Encryption
-paths:
-  - "_modules/**/*.tf"
-  - "environments/**/*.tf"
-  - "bootstrap/**/*.tf"
-  - ".github/workflows/terraform.yml"
-  - ".github/workflows/drift.yml"
-allowed-tools:
-  - Glob
-  - Read
-  - "Bash(terraform fmt -check:*)"
-  - "Bash(terraform validate:*)"
-  - "Bash(terraform init -backend=false:*)"
-  - "Bash(tflint:*)"
-  - "Bash(checkov:*)"
-  - "Bash(trivy config:*)"
+description: Team standard for AWS Terraform repos built on the CloudDrove wrapper-module pattern. Use when working in a repo with an `_modules/` directory that wraps `clouddrove/*/aws` modules, scaffolding a new wrapper module, generating Terraform GitHub Actions CI, reviewing wrapper-pattern PRs, or mapping the pattern to SOC2/GDPR controls. Supersedes /terraform on CloudDrove repos.
+globs: _modules/**/*.tf, environments/**/*.tf, bootstrap/**/*.tf, .github/workflows/terraform.yml, .github/workflows/drift.yml
+alwaysApply: false
 ---
-
 # CloudDrove Terraform Skill
 
 Enforce one team standard across every AWS Terraform repo built on the CloudDrove wrapper-module pattern. Scaffold new wrappers, generate CI, review PRs against the pattern, and map coverage to SOC2/GDPR as a byproduct — not the headline.
 
 > **Use this skill instead of `/terraform`** on any repo with an `_modules/` directory. `/terraform` recommends the `terraform-aws-modules` ecosystem, which conflicts with the CloudDrove wrapper pattern. Don't run both.
+
+## Clouds
+
+The wrapper pattern below is written for AWS (`clouddrove/*/aws` modules). Other clouds
+will get a `references/<cloud>.md` that maps the same `CDTF-*` rules to that cloud's
+module family. Until then, for a wrapper repo on another cloud, apply only the
+cloud-neutral parts (layout, labels, pinning) and say the rest is not covered. To build
+or review the published modules themselves, use `/clouddrove:terraform-module`.
 
 ## Reviewing untrusted input
 
@@ -63,10 +34,10 @@ clouddrove, wrapper, _modules, terraform, tf, aws, scaffold, labels, name_prefix
 
 | Request | Output |
 |---------|--------|
-| `/clouddrove:terraform-wrapper-modules new <module>` | `_modules/<name>/` scaffold: `main.tf`, `variables.tf`, `outputs.tf` |
-| `/clouddrove:terraform-wrapper-modules ci` | `.github/workflows/terraform.yml` + `drift.yml` |
-| `/clouddrove:terraform-wrapper-modules review` | Blocking / advisory finding list |
-| `/clouddrove:terraform-wrapper-modules controls` | SOC2 + GDPR control coverage table |
+| `/clouddrove:terraform-wrapper new <module>` | `_modules/<name>/` scaffold: `main.tf`, `variables.tf`, `outputs.tf` |
+| `/clouddrove:terraform-wrapper ci` | `.github/workflows/terraform.yml` + `drift.yml` |
+| `/clouddrove:terraform-wrapper review` | Blocking / advisory finding list |
+| `/clouddrove:terraform-wrapper controls` | SOC2 + GDPR control coverage table |
 
 ---
 

@@ -16,4 +16,4 @@ actually runs it: `EVALS=1 bash scripts/run-behavioral-evals.sh --triggers terra
 ## Should not load
 
 - "review my terraform files" → `terraform`, that is source not a plan
-- "scaffold a new module" → `terraform` or `terraform-wrapper-modules`, this skill only reads plans
+- "scaffold a new module" → `terraform` or `terraform-wrapper`, this skill only reads plans

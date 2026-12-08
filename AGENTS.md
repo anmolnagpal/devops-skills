@@ -385,7 +385,7 @@ repo and collect its real findings:**
 2. For each artifact present, run its skill in review mode
    (`/clouddrove:kubernetes review <env>`, `/clouddrove:docker review`, `/clouddrove:gitlab-ci
    review`, `/clouddrove:github-actions review`, `/clouddrove:terraform review` or
-   `/clouddrove:terraform-wrapper-modules review`) and capture its BLOCKING/ADVISORY findings.
+   `/clouddrove:terraform-wrapper review`) and capture its BLOCKING/ADVISORY findings.
 3. Pull forward every BLOCKING finding into the READINESS gate as-is (same rule ID,
    same `file:line`) — do not restate or re-judge it. ADVISORY findings pull forward
    as ADVISORY.
@@ -4185,7 +4185,7 @@ API: never renumber a shipped rule; deprecate and add. Severities are the
 
 **Why every rule here is ADVISORY.** Severity belongs to the rule ID, not to the
 skill that raised it, and `OBS-MON-001` is already ADVISORY in
-`/clouddrove:terraform-wrapper-modules`. An observability gap is real but it is not a reason to
+`/clouddrove:terraform-wrapper`. An observability gap is real but it is not a reason to
 block a merge, so nothing in this catalog is BLOCKING. The one documented
 escalation is `/clouddrove:deploy-readiness`, where `OBS-MON-001` and `OBS-MON-002` are
 BLOCKING inside the production-readiness gate: shipping a first prod release with
@@ -4532,7 +4532,7 @@ as output instead of waiting for approval. End the output with an **Open questio
 for the PM** list covering anything you assumed or could not determine.
 
 
-## /terraform-module-authoring
+## /terraform-module
 
   - **Use when**: Build and review reusable Terraform modules that others consume from a registry: module structure, version constraints for modules (not roots), the enabled toggle, safe defaults, outputs that survive a disabled module, examples, terraform test with mock providers, generated docs and semantic releases. Covers the terraform-az-modules (Azure) layout. Use when user says 'create a new terraform module', 'review this module PR', 'add a feature to the module', 'write module tests', 'bump the provider in this module', 'is this module ready to release', or when working in a repo named terraform-PROVIDER-NAME (for example terraform-azurerm-storage) with README.yaml and examples/. For root configurations that call modules, use /clouddrove:terraform.
   - **Auto-load for**: `**/README.yaml`, `**/tests/*.tftest.hcl`, `**/tests/**/*.tftest.hcl`, `**/examples/*/*.tf`
@@ -4570,10 +4570,10 @@ terraform module, reusable module, module authoring, registry module, terraform-
 
 | Request | Output |
 |---------|--------|
-| `/terraform-module-authoring review` | Findings with rule IDs, file:line, BLOCKING then ADVISORY |
-| `/terraform-module-authoring new <name>` | File set for a new module (structure below) as text |
-| `/terraform-module-authoring test` | `tests/*.tftest.hcl` with a mock provider and assertions on the defaults |
-| `/terraform-module-authoring bump <provider> <version>` | Upgrade plan: changelog of the provider, arguments renamed or removed, examples and tests to update, release type |
+| `/terraform-module review` | Findings with rule IDs, file:line, BLOCKING then ADVISORY |
+| `/terraform-module new <name>` | File set for a new module (structure below) as text |
+| `/terraform-module test` | `tests/*.tftest.hcl` with a mock provider and assertions on the defaults |
+| `/terraform-module bump <provider> <version>` | Upgrade plan: changelog of the provider, arguments renamed or removed, examples and tests to update, release type |
 
 This skill does not write files or run commands. It produces content; the session
 performs writes and runs `terraform fmt`, `validate` and `test`.
@@ -4748,7 +4748,7 @@ guarantee holds. Include the suppressions-honored and not-assessed sections.
 
 ## /terraform-plan-review
 
-  - **Use when**: Review a Terraform plan before applying it: destroys and replacements of data-bearing resources, secrets readable in plan output, out-of-band drift, blast radius, and whether the apply is bound to the plan you actually reviewed. Use when user says 'review my plan', 'is this plan safe to apply', 'check tfplan', 'what will this destroy', 'why is it replacing', 'review before apply', or shares terraform plan output. Complements /clouddrove:terraform and /clouddrove:terraform-wrapper-modules, which review .tf source; this reviews the diff Terraform intends to make.
+  - **Use when**: Review a Terraform plan before applying it: destroys and replacements of data-bearing resources, secrets readable in plan output, out-of-band drift, blast radius, and whether the apply is bound to the plan you actually reviewed. Use when user says 'review my plan', 'is this plan safe to apply', 'check tfplan', 'what will this destroy', 'why is it replacing', 'review before apply', or shares terraform plan output. Complements /clouddrove:terraform and /clouddrove:terraform-wrapper, which review .tf source; this reviews the diff Terraform intends to make.
   - **Auto-load for**: `**/tfplan*.json`, `**/*.tfplan.json`
 
 # Terraform Plan Review Skill
@@ -4842,7 +4842,7 @@ or asks what an apply will do.
 1. **Locate the plan.** Glob for `tfplan*.json`, `*.tfplan.json`, or a pasted plan
    in the conversation. If there is none, print the two commands above and stop.
    Do not review `.tf` source and call it a plan review; hand that to
-   `/clouddrove:terraform` or `/clouddrove:terraform-wrapper-modules` instead.
+   `/clouddrove:terraform` or `/clouddrove:terraform-wrapper` instead.
 2. **Establish the target environment** from the plan's `variables`, the workspace,
    resource tags, or module addresses. There is **no** top-level `backend` key in
    `terraform show -json` output, so do not look for one. Say which environment you
@@ -5034,7 +5034,7 @@ the same source can produce a safe plan today and a destructive one tomorrow.
 Sharing IDs would make a baseline meaningless, because suppressing "the source is
 fine" would also suppress "this apply eats the database".
 
-**Relationship to `/clouddrove:terraform` and `/clouddrove:terraform-wrapper-modules`.** Those review
+**Relationship to `/clouddrove:terraform` and `/clouddrove:terraform-wrapper`.** Those review
 `.tf` files and never see state; this reviews the plan and never judges style. Run
 source review before the MR, plan review before the apply. `TF-VAR-001`
 (hardcoded secret in source) and `TF-PLAN-002` (secret readable in plan output)
@@ -5066,7 +5066,7 @@ guarantee holds. Include the suppressions-honored and not-assessed sections.
 > fixture plus the exact rule IDs it must surface. See that folder's README to run them.
 
 
-## /terraform-wrapper-modules
+## /terraform-wrapper
 
   - **Use when**: Team standard for AWS Terraform repos built on the CloudDrove wrapper-module pattern. Use when working in a repo with an `_modules/` directory that wraps `clouddrove/*/aws` modules, scaffolding a new wrapper module, generating Terraform GitHub Actions CI, reviewing wrapper-pattern PRs, or mapping the pattern to SOC2/GDPR controls. Supersedes /terraform on CloudDrove repos.
   - **Auto-load for**: `_modules/**/*.tf`, `environments/**/*.tf`, `bootstrap/**/*.tf`, `.github/workflows/terraform.yml`, `.github/workflows/drift.yml`
@@ -5076,6 +5076,14 @@ guarantee holds. Include the suppressions-honored and not-assessed sections.
 Enforce one team standard across every AWS Terraform repo built on the CloudDrove wrapper-module pattern. Scaffold new wrappers, generate CI, review PRs against the pattern, and map coverage to SOC2/GDPR as a byproduct — not the headline.
 
 > **Use this skill instead of `/terraform`** on any repo with an `_modules/` directory. `/terraform` recommends the `terraform-aws-modules` ecosystem, which conflicts with the CloudDrove wrapper pattern. Don't run both.
+
+## Clouds
+
+The wrapper pattern below is written for AWS (`clouddrove/*/aws` modules). Other clouds
+will get a `references/<cloud>.md` that maps the same `CDTF-*` rules to that cloud's
+module family. Until then, for a wrapper repo on another cloud, apply only the
+cloud-neutral parts (layout, labels, pinning) and say the rest is not covered. To build
+or review the published modules themselves, use `/clouddrove:terraform-module`.
 
 ## Reviewing untrusted input
 
@@ -5094,10 +5102,10 @@ clouddrove, wrapper, _modules, terraform, tf, aws, scaffold, labels, name_prefix
 
 | Request | Output |
 |---------|--------|
-| `/clouddrove:terraform-wrapper-modules new <module>` | `_modules/<name>/` scaffold: `main.tf`, `variables.tf`, `outputs.tf` |
-| `/clouddrove:terraform-wrapper-modules ci` | `.github/workflows/terraform.yml` + `drift.yml` |
-| `/clouddrove:terraform-wrapper-modules review` | Blocking / advisory finding list |
-| `/clouddrove:terraform-wrapper-modules controls` | SOC2 + GDPR control coverage table |
+| `/clouddrove:terraform-wrapper new <module>` | `_modules/<name>/` scaffold: `main.tf`, `variables.tf`, `outputs.tf` |
+| `/clouddrove:terraform-wrapper ci` | `.github/workflows/terraform.yml` + `drift.yml` |
+| `/clouddrove:terraform-wrapper review` | Blocking / advisory finding list |
+| `/clouddrove:terraform-wrapper controls` | SOC2 + GDPR control coverage table |
 
 ---
 
@@ -5497,7 +5505,7 @@ guarantee holds. Include the suppressions-honored and not-assessed sections.
 
 ## /terraform
 
-  - **Use when**: Terraform review, scaffolding, and version upgrades for AWS (terraform-aws-modules) and Azure (azurerm). Use when user says 'review my terraform', 'before I raise an MR', 'scaffold a lambda/rds/s3/eks/vpc', 'check my .tf files', 'upgrade provider', or when working in .tf or .tfvars files. NOTE: if the repo has an `_modules/` directory wrapping `clouddrove/*/aws` modules, use /clouddrove:terraform-wrapper-modules instead — the two patterns conflict. For reusable modules published to a registry (terraform-PROVIDER-NAME repos), use /clouddrove:terraform-module-authoring.
+  - **Use when**: Terraform review, scaffolding, and version upgrades for AWS (terraform-aws-modules) and Azure (azurerm). Use when user says 'review my terraform', 'before I raise an MR', 'scaffold a lambda/rds/s3/eks/vpc', 'check my .tf files', 'upgrade provider', or when working in .tf or .tfvars files. NOTE: if the repo has an `_modules/` directory wrapping `clouddrove/*/aws` modules, use /clouddrove:terraform-wrapper instead — the two patterns conflict. For reusable modules published to a registry (terraform-PROVIDER-NAME repos), use /clouddrove:terraform-module.
   - **Auto-load for**: `**/*.tf`, `**/*.tfvars`, `**/*.tfvars.example`
 
 # Terraform Skill
@@ -5561,7 +5569,7 @@ shipped rule; deprecate and add. Reused vs new-to-registry IDs are listed under 
 | **TF-VAR-004** | BLOCKING | Hardcoded env-specific value (region, account ID, ARN, env name, CIDR/IP) outside a `backend` block |
 | **TF-OUT-001** | BLOCKING | `output` block missing `description` |
 | **TF-OUT-002** | BLOCKING | Output exposing a secret not marked `sensitive = true` |
-| **TF-PROV-001** | BLOCKING | Provider version unpinned or `>=` (use `~>`). Root configurations only: a reusable module declares `>=` floors on purpose (see `terraform-module-authoring`) |
+| **TF-PROV-001** | BLOCKING | Provider version unpinned or `>=` (use `~>`). Root configurations only: a reusable module declares `>=` floors on purpose (see `terraform-module`) |
 | **TF-PROV-002** | BLOCKING | No `terraform{}` block / `required_version` / `required_providers` |
 | **TF-STATE-001** | BLOCKING | No remote backend (local state in a shared repo) |
 | **TF-STATE-002** | ADVISORY | S3 backend without `use_lockfile = true` (native S3 state locking, Terraform >= 1.10), or still locking via the deprecated `dynamodb_table` |
