@@ -49,7 +49,7 @@ Narrower runs:
 The [open Agent Skills CLI](https://github.com/vercel-labs/skills) reads this repo directly, so tools outside Claude/Cursor/Codex can consume the same skills:
 
 ```bash
-npx skills add anmolnagpal/devops-skills --list          # show the 17 skills
+npx skills add anmolnagpal/devops-skills --list          # show the 19 skills
 npx skills add anmolnagpal/devops-skills -s tf,k8s       # install two
 npx skills add anmolnagpal/devops-skills --all           # all skills, all detected agents
 npx skills add anmolnagpal/devops-skills -g              # user-level instead of project-level

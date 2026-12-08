@@ -150,7 +150,7 @@ allowed-tools:            # Optional: restrict available tools
 | `/clouddrove:incident-response` | `skills/incident-response/SKILL.md` | `**/docs/runbooks/*.md`, `**/docs/incidents/*.md`, `**/RUNBOOK.md` |
 | `/clouddrove:security-logging` | `skills/security-logging/SKILL.md` | `**/audit-policy*.yaml`, `**/kube-apiserver*.yaml` |
 
-Backlog spec drafts (not active): `skills/specs/` — aws-cost, aws-security, azure-cost, azure-security, gcp-cost, gcp-security, kubernetes-cost, kubernetes-security.
+Backlog spec drafts (not active): `_docs/specs/` — aws-cost, aws-security, azure-cost, azure-security, gcp-cost, gcp-security, kubernetes-cost, kubernetes-security.
 
 ### Rule ID registry
 

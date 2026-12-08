@@ -111,9 +111,9 @@ fi
 
 if [ "$CHECK" -eq 1 ]; then
   # Fail if committed adapters are stale relative to skills/*.md sources.
-  if ! git -C "$REPO" diff --quiet -- .cursor/rules AGENTS.md index.json FRAMEWORKS.md skills/*/references/review-report.md; then
+  if ! git -C "$REPO" diff --quiet -- .cursor/rules AGENTS.md index.json FRAMEWORKS.md llms.txt skills/*/references/review-report.md; then
     echo "ERROR: generated artifacts are out of date. Run scripts/generate.sh and commit:" >&2
-    git -C "$REPO" --no-pager diff --stat -- .cursor/rules AGENTS.md index.json FRAMEWORKS.md skills/*/references/review-report.md >&2
+    git -C "$REPO" --no-pager diff --stat -- .cursor/rules AGENTS.md index.json FRAMEWORKS.md llms.txt skills/*/references/review-report.md >&2
     exit 1
   fi
   if [ -n "$(git -C "$REPO" ls-files --others --exclude-standard -- 'skills/*/references/review-report.md')" ]; then

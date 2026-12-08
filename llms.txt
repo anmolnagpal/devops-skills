@@ -1,0 +1,42 @@
+# devops-skills
+
+> Open-source DevOps and security skills for AI coding agents. Each skill is a SKILL.md file (Agent Skills format) that tells an agent what to check, in what order, and how to report it, with stable rule IDs registered in rules/rule-ids.yaml and tested against eval fixtures. Covers Terraform, Kubernetes, Docker, GitHub, GitLab, GitOps, CVE triage, OWASP, cloud cost, observability and incident response, for AWS and Azure. MIT licensed.
+
+To use a skill in a chat assistant, fetch its SKILL.md and follow it. Cloud-specific detail is in the skill's references/ folder (for example references/azure.md) and uses the same rule IDs.
+
+## Skills
+
+- [adr](https://raw.githubusercontent.com/anmolnagpal/devops-skills/main/skills/adr/SKILL.md): Capture architectural decisions that have already been made, as structured ADRs (Architecture Decision Records).
+- [app-security-scan](https://raw.githubusercontent.com/anmolnagpal/devops-skills/main/skills/app-security-scan/SKILL.md): Application-level security review: dependency manifests for known-vulnerable packages, missing HTTP security headers, permissive CORS configuration.
+- [deploy-readiness](https://raw.githubusercontent.com/anmolnagpal/devops-skills/main/skills/deploy-readiness/SKILL.md): Deployment strategy, production-readiness gating, and rollback planning for AWS/EKS services.
+- [docker](https://raw.githubusercontent.com/anmolnagpal/devops-skills/main/skills/docker/SKILL.md): Docker operations, Dockerfile best practices, Compose, image optimization, and registry workflows.
+- [finops](https://raw.githubusercontent.com/anmolnagpal/devops-skills/main/skills/finops/SKILL.md): AWS and Azure cost optimization: waste detection, right-sizing, Savings Plans, RIs, EKS cost, multi-account governance.
+- [github-actions](https://raw.githubusercontent.com/anmolnagpal/devops-skills/main/skills/github-actions/SKILL.md): GitHub Actions workflow review, scaffolding, and security hardening.
+- [github-repo](https://raw.githubusercontent.com/anmolnagpal/devops-skills/main/skills/github-repo/SKILL.md): GitHub repository operations: PRs, issues, releases, branch protection, CODEOWNERS, Dependabot, and repo settings audits.
+- [gitlab-ci](https://raw.githubusercontent.com/anmolnagpal/devops-skills/main/skills/gitlab-ci/SKILL.md): GitLab CI/CD pipeline review and scaffolding for Terraform and Helm/EKS deployments, including individual stages, jobs, manual gates on prod stages, and pipeline credentials.
+- [gitlab-repo](https://raw.githubusercontent.com/anmolnagpal/devops-skills/main/skills/gitlab-repo/SKILL.md): GitLab project settings audit and config: protected branches, merge request approvals, CODEOWNERS, protected environments, CI/CD token and variable settings, secret push protection, Renovate, MR and issue templates, releases.
+- [gitops](https://raw.githubusercontent.com/anmolnagpal/devops-skills/main/skills/gitops/SKILL.md): Argo CD and Flux review and scaffolding: mutable source refs, AppProject wildcard grants, unguarded auto-prune, sync waves and dependency ordering, selfHeal drift enforcement, and per-environment separation.
+- [incident-response](https://raw.githubusercontent.com/anmolnagpal/devops-skills/main/skills/incident-response/SKILL.md): Runbooks, on-call readiness, incident response, and blameless postmortems: write a runbook for a service, audit whether a service can be operated at 03:00 before a rotation starts, find alerts that have no runbook, run a severity and escalation model, and turn an incident timeline into a postmortem.
+- [kubernetes](https://raw.githubusercontent.com/anmolnagpal/devops-skills/main/skills/kubernetes/SKILL.md): Kubernetes and Helm review and scaffolding for EKS and AKS workloads.
+- [observability](https://raw.githubusercontent.com/anmolnagpal/devops-skills/main/skills/observability/SKILL.md): Observability review and scaffolding: centralized logging, log retention, metrics scraping, alert rules that page a human, distributed tracing, dashboards, and SLO/SLI definition.
+- [owasp](https://raw.githubusercontent.com/anmolnagpal/devops-skills/main/skills/owasp/SKILL.md): Security review requiring judgment about exploitability: injection and input handling, authentication and session management, authorization, secret storage and cryptography, and Agentic AI risks, against OWASP Top 10:2025 and ASVS 5.0.
+- [security-logging](https://raw.githubusercontent.com/anmolnagpal/devops-skills/main/skills/security-logging/SKILL.md): Review whether security-relevant logging is enabled, complete, shipped off-host, and tamper-resistant across Kubernetes and the cloud control plane.
+- [terraform](https://raw.githubusercontent.com/anmolnagpal/devops-skills/main/skills/terraform/SKILL.md): Terraform review, scaffolding, and version upgrades for AWS (terraform-aws-modules) and Azure (azurerm).
+- [terraform-plan-review](https://raw.githubusercontent.com/anmolnagpal/devops-skills/main/skills/terraform-plan-review/SKILL.md): Review a Terraform plan before applying it: destroys and replacements of data-bearing resources, secrets readable in plan output, out-of-band drift, blast radius, and whether the apply is bound to the plan you actually reviewed.
+- [terraform-wrapper-modules](https://raw.githubusercontent.com/anmolnagpal/devops-skills/main/skills/terraform-wrapper-modules/SKILL.md): Team standard for AWS Terraform repos built on the CloudDrove wrapper-module pattern.
+- [vulnerability-management](https://raw.githubusercontent.com/anmolnagpal/devops-skills/main/skills/vulnerability-management/SKILL.md): CVE triage and vulnerability management: decide which findings to fix first (CISA KEV, EPSS, CVSS, reachability, exposure), answer 'are we affected by CVE-XXXX', review scanner setup and ignore files, end-of-life runtimes and base images, SBOM and VEX.
+
+## Reference
+
+- [AGENTS.md](https://raw.githubusercontent.com/anmolnagpal/devops-skills/main/AGENTS.md): all skills in one file, for agents that read AGENTS.md
+- [index.json](https://raw.githubusercontent.com/anmolnagpal/devops-skills/main/index.json): machine-readable catalog with triggers, safety labels and framework mappings
+- [Rule ID registry](https://raw.githubusercontent.com/anmolnagpal/devops-skills/main/rules/rule-ids.yaml): every rule ID and its meaning
+- [Review report format](https://raw.githubusercontent.com/anmolnagpal/devops-skills/main/_docs/REVIEW-REPORT.md): how saved reviews are structured
+- [Architecture](https://raw.githubusercontent.com/anmolnagpal/devops-skills/main/_docs/ARCHITECTURE.md): severity models, safety labels, how skills relate
+- [Framework coverage](https://raw.githubusercontent.com/anmolnagpal/devops-skills/main/FRAMEWORKS.md): MITRE ATT&CK, NIST CSF 2.0 and D3FEND mappings
+
+## Optional
+
+- [Cheatsheet](https://raw.githubusercontent.com/anmolnagpal/devops-skills/main/_docs/CHEATSHEET.md): example prompts per skill
+- [Install guide](https://raw.githubusercontent.com/anmolnagpal/devops-skills/main/_docs/INSTALL.md): Claude Code plugin, npx skills, Cursor, Codex
+- [Changelog](https://raw.githubusercontent.com/anmolnagpal/devops-skills/main/CHANGELOG.md): releases and breaking changes

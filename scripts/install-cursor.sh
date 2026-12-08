@@ -38,6 +38,15 @@ esac
 mkdir -p "$DEST"
 echo "[cursor] $SRC → $DEST"
 
+# Remove links to rules that no longer exist in this repo (a skill was renamed
+# or removed), so Cursor does not keep a dangling or duplicate rule.
+for l in "$DEST"/*.mdc; do
+  [ -L "$l" ] || continue
+  case "$(readlink "$l")" in
+    "$SRC"/*) [ -e "$l" ] || { rm -f "$l"; echo "  removed stale rule: $(basename "$l")"; } ;;
+  esac
+done
+
 count=0
 for f in "$SRC"/*.mdc; do
   [ -f "$f" ] || continue

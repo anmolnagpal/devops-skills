@@ -31,6 +31,8 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKILLS_DIR = os.path.join(REPO, "skills")
 INDEX_PATH = os.path.join(REPO, "index.json")
 COVERAGE_PATH = os.path.join(REPO, "FRAMEWORKS.md")
+LLMS_PATH = os.path.join(REPO, "llms.txt")
+RAW = "https://raw.githubusercontent.com/anmolnagpal/devops-skills/main"
 
 # Frontmatter is the block between the opening '---' and the next '---' alone
 # on its line. Tolerates CRLF and a leading UTF-8 BOM.
@@ -137,11 +139,55 @@ def render_coverage(index: dict) -> str:
     return "\n".join(lines)
 
 
+def render_llms(index: dict) -> str:
+    """llms.txt (llmstxt.org): a short index chat assistants can fetch."""
+    lines = [
+        "# devops-skills",
+        "",
+        "> Open-source DevOps and security skills for AI coding agents. Each skill is a"
+        " SKILL.md file (Agent Skills format) that tells an agent what to check, in what"
+        " order, and how to report it, with stable rule IDs registered in"
+        " rules/rule-ids.yaml and tested against eval fixtures. Covers Terraform,"
+        " Kubernetes, Docker, GitHub, GitLab, GitOps, CVE triage, OWASP, cloud cost,"
+        " observability and incident response, for AWS and Azure. MIT licensed.",
+        "",
+        "To use a skill in a chat assistant, fetch its SKILL.md and follow it."
+        " Cloud-specific detail is in the skill's references/ folder (for example"
+        " references/azure.md) and uses the same rule IDs.",
+        "",
+        "## Skills",
+        "",
+    ]
+    for sk in index["skills"]:
+        summary = sk["description"].split(" Use when")[0].strip()
+        lines.append(f"- [{sk['name']}]({RAW}/skills/{sk['name']}/SKILL.md): {summary}")
+    lines += [
+        "",
+        "## Reference",
+        "",
+        f"- [AGENTS.md]({RAW}/AGENTS.md): all skills in one file, for agents that read AGENTS.md",
+        f"- [index.json]({RAW}/index.json): machine-readable catalog with triggers, safety labels and framework mappings",
+        f"- [Rule ID registry]({RAW}/rules/rule-ids.yaml): every rule ID and its meaning",
+        f"- [Review report format]({RAW}/_docs/REVIEW-REPORT.md): how saved reviews are structured",
+        f"- [Architecture]({RAW}/_docs/ARCHITECTURE.md): severity models, safety labels, how skills relate",
+        f"- [Framework coverage]({RAW}/FRAMEWORKS.md): MITRE ATT&CK, NIST CSF 2.0 and D3FEND mappings",
+        "",
+        "## Optional",
+        "",
+        f"- [Cheatsheet]({RAW}/_docs/CHEATSHEET.md): example prompts per skill",
+        f"- [Install guide]({RAW}/_docs/INSTALL.md): Claude Code plugin, npx skills, Cursor, Codex",
+        f"- [Changelog]({RAW}/CHANGELOG.md): releases and breaking changes",
+        "",
+    ]
+    return "\n".join(lines)
+
+
 def main() -> int:
     check = "--check" in sys.argv[1:]
     index = build_index()
     index_json = json.dumps(index, indent=2, ensure_ascii=False) + "\n"
     coverage_md = render_coverage(index)
+    llms_txt = render_llms(index)
 
     if check:
         stale = []
@@ -149,6 +195,8 @@ def main() -> int:
             stale.append("index.json")
         if not os.path.exists(COVERAGE_PATH) or open(COVERAGE_PATH, encoding="utf-8").read() != coverage_md:
             stale.append("FRAMEWORKS.md")
+        if not os.path.exists(LLMS_PATH) or open(LLMS_PATH, encoding="utf-8").read() != llms_txt:
+            stale.append("llms.txt")
         if stale:
             print(f"ERROR: {', '.join(stale)} out of date. Run scripts/generate-index.py and commit.", file=sys.stderr)
             return 1
@@ -157,6 +205,7 @@ def main() -> int:
 
     open(INDEX_PATH, "w", encoding="utf-8").write(index_json)
     open(COVERAGE_PATH, "w", encoding="utf-8").write(coverage_md)
+    open(LLMS_PATH, "w", encoding="utf-8").write(llms_txt)
     mapped = sum(1 for s in index["skills"] if s["frameworks"])
     print(f"index: {INDEX_PATH} ({index['count']} skills, {mapped} mapped)")
     print(f"coverage: {COVERAGE_PATH}")

@@ -1,6 +1,6 @@
 # Architecture
 
-How the 17 skills relate, what a rule ID guarantees, why there are three severity
+How the 19 skills relate, what a rule ID guarantees, why there are three severity
 models, and what each skill is allowed to touch. Read this when you want to know
 *why* a finding says what it says; the [README](../README.md) is enough to use them.
 
@@ -103,7 +103,7 @@ Check any skill's label with `grep '^safety:' skills/<name>/SKILL.md`. The repo 
 
 ### Backlog specs
 
-`skills/specs/` holds drafts that are not runnable skills yet: aws-cost, aws-security, azure-cost, azure-security, gcp-cost, gcp-security, kubernetes-cost, kubernetes-security. Promote one by authoring `skills/<name>/SKILL.md` with frontmatter (see [CONTRIBUTING.md](../CONTRIBUTING.md#promote-a-backlog-spec)).
+`_docs/specs/` holds drafts that are not runnable skills yet: aws-cost, aws-security, azure-cost, azure-security, gcp-cost, gcp-security, kubernetes-cost, kubernetes-security. Promote one by authoring `skills/<name>/SKILL.md` with frontmatter (see [CONTRIBUTING.md](../CONTRIBUTING.md#promote-a-backlog-spec)).
 
 ---
 
