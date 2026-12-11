@@ -20,8 +20,8 @@ jobs:
       - run: ansible-playbook --syntax-check playbooks/site.yml
   apply:
     if: github.event_name == 'push'
-    runs-on: [self-hosted, office]
-    environment: office-prod
+    runs-on: [self-hosted, deploy]
+    environment: production
     defaults:
       run:
         working-directory: _infra/ansible

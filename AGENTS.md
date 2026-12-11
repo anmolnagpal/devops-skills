@@ -134,7 +134,7 @@ for the PM** list covering anything you assumed or could not determine.
 
 # Ansible Skill
 
-Ansible here configures hosts that sit outside a cluster: an office VM, a bastion, a
+Ansible here configures hosts that sit outside a cluster: an app server, a bastion, a
 bare-metal node that later runs k3s. The skill exists to stop three things: copying a
 role that clouddrove already maintains, playbooks that change something on every run,
 and secrets or host access ending up where an agent or a log can read them.

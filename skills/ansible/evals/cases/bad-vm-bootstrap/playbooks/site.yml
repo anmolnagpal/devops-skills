@@ -1,4 +1,4 @@
-- name: Bootstrap office VM
+- name: Bootstrap app server
   hosts: all
   become: true
   roles:

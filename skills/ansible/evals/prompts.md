@@ -7,7 +7,7 @@ actually runs it: `EVALS=1 bash scripts/run-behavioral-evals.sh --triggers ansib
 
 ## Should load
 
-- "write a playbook to set up k3s on the office VM"
+- "write a playbook to set up k3s on our new server"
 - "review this ansible role before I merge"
 - "is this playbook idempotent?"
 - "add a molecule test for the runner role"
@@ -17,4 +17,4 @@ actually runs it: `EVALS=1 bash scripts/run-behavioral-evals.sh --triggers ansib
 
 - "review the helm chart for the print service" → `kubernetes`, a cluster workload
 - "review the github actions workflow permissions" → `github-actions`, workflow security is theirs
-- "write terraform for the office alerting" → `terraform`, cloud resources not host config
+- "write terraform for the alerting" → `terraform`, cloud resources not host config

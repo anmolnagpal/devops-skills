@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - `ansible`: new skill for playbooks, roles and inventories on hosts outside a cluster
-  (office VMs, bastions, k3s nodes). Reuses the clouddrove `ansible-role-*` roles from
+  (app servers, bastions, k3s nodes). Reuses the clouddrove `ansible-role-*` roles from
   GitHub tags (the Galaxy namespace is split across two generations), uses the
   `k3s-io/k3s-ansible` collection for k3s, and keeps agents out of host access: they
   write, a person runs the first bootstrap, CI applies after that behind an approval

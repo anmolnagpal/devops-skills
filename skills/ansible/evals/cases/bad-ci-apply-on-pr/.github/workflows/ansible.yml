@@ -4,7 +4,7 @@ on:
     paths: ["_infra/ansible/**"]
 jobs:
   apply:
-    runs-on: [self-hosted, office]
+    runs-on: [self-hosted, deploy]
     steps:
       - uses: actions/checkout@v7
       - run: pip install ansible-core
