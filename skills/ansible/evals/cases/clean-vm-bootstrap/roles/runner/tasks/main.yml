@@ -1,0 +1,40 @@
+- name: Runner user
+  ansible.builtin.user:
+    name: "{{ runner_user }}"
+    system: true
+
+- name: Runner directory
+  ansible.builtin.file:
+    path: "{{ runner_dir }}"
+    state: directory
+    owner: "{{ runner_user }}"
+    mode: "0750"
+
+- name: Download runner
+  ansible.builtin.get_url:
+    url: "https://github.com/actions/runner/releases/download/v{{ runner_version }}/actions-runner-linux-x64-{{ runner_version }}.tar.gz"
+    dest: "/tmp/actions-runner-{{ runner_version }}.tar.gz"
+    checksum: "sha256:{{ runner_sha256 }}"
+    mode: "0644"
+
+- name: Unpack runner
+  ansible.builtin.unarchive:
+    src: "/tmp/actions-runner-{{ runner_version }}.tar.gz"
+    dest: "{{ runner_dir }}"
+    remote_src: true
+    owner: "{{ runner_user }}"
+    creates: "{{ runner_dir }}/config.sh"
+
+- name: Register runner
+  ansible.builtin.command:
+    argv:
+      - "{{ runner_dir }}/config.sh"
+      - --unattended
+      - --url
+      - "{{ runner_repo_url }}"
+      - --token
+      - "{{ runner_registration_token }}"
+    creates: "{{ runner_dir }}/.runner"
+  become_user: "{{ runner_user }}"
+  no_log: true
+  notify: Restart runner

@@ -1,0 +1,15 @@
+- name: Base
+  hosts: all
+  become: true
+  roles:
+    - clouddrove.common
+    - clouddrove.user
+
+- name: K3s
+  ansible.builtin.import_playbook: k3s.orchestration.site
+
+- name: Runner
+  hosts: all
+  become: true
+  roles:
+    - runner

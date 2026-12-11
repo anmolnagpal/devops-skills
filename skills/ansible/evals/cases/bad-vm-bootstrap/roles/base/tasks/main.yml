@@ -1,0 +1,10 @@
+- name: Create deploy user
+  ansible.builtin.user:
+    name: deploy
+    groups: sudo
+    shell: /bin/bash
+
+- name: Add deploy key
+  ansible.posix.authorized_key:
+    user: deploy
+    key: "{{ lookup('file', 'files/deploy.pub') }}"

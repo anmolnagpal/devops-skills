@@ -1,0 +1,5 @@
+roles:
+  - name: clouddrove.common
+    src: https://github.com/clouddrove/ansible-role-common.git
+    scm: git
+    version: master

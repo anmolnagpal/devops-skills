@@ -1,0 +1,3 @@
+runner_dir: /opt/actions-runner
+runner_user: runner
+runner_repo_url: ""  # set per inventory

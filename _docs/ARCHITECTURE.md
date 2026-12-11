@@ -1,6 +1,6 @@
 # Architecture
 
-How the 20 skills relate, what a rule ID guarantees, why there are three severity
+How the 21 skills relate, what a rule ID guarantees, why there are three severity
 models, and what each skill is allowed to touch. Read this when you want to know
 *why* a finding says what it says; the [README](../README.md) is enough to use them.
 

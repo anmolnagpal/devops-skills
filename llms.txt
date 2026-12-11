@@ -7,6 +7,7 @@ To use a skill in a chat assistant, fetch its SKILL.md and follow it. Cloud-spec
 ## Skills
 
 - [adr](https://raw.githubusercontent.com/anmolnagpal/devops-skills/main/skills/adr/SKILL.md): Capture architectural decisions that have already been made, as structured ADRs (Architecture Decision Records).
+- [ansible](https://raw.githubusercontent.com/anmolnagpal/devops-skills/main/skills/ansible/SKILL.md): Write and review Ansible for servers outside Kubernetes: playbooks, roles, inventories, requirements.yml, ansible-lint and Molecule, and the CI job that runs them. Reuses the clouddrove ansible-role-* roles before writing a new one.
 - [app-security-scan](https://raw.githubusercontent.com/anmolnagpal/devops-skills/main/skills/app-security-scan/SKILL.md): Application-level security review: dependency manifests for known-vulnerable packages, missing HTTP security headers, permissive CORS configuration.
 - [deploy-readiness](https://raw.githubusercontent.com/anmolnagpal/devops-skills/main/skills/deploy-readiness/SKILL.md): Deployment strategy, production-readiness gating, and rollback planning for AWS/EKS services.
 - [docker](https://raw.githubusercontent.com/anmolnagpal/devops-skills/main/skills/docker/SKILL.md): Docker operations, Dockerfile best practices, Compose, image optimization, and registry workflows.

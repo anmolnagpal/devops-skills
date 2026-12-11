@@ -15,7 +15,7 @@
 [![frameworks](https://img.shields.io/badge/mapped-MITRE_ATT%26CK_·_NIST_CSF_2.0_·_D3FEND-8A2BE2)](FRAMEWORKS.md)
 [![agentskills.io](https://img.shields.io/badge/agentskills.io-conformant-0aa)](https://agentskills.io)
 
-**20 skills · 198 stable rule IDs · 122 eval fixtures · AWS and Azure · mapped to MITRE ATT&CK, NIST CSF 2.0 & D3FEND.** Findings are tested against fixtures, not asserted, and one rule was [live-validated against a real k3s cluster](skills/security-logging/SKILL.md).
+**21 skills · 209 stable rule IDs · 125 eval fixtures · AWS and Azure · mapped to MITRE ATT&CK, NIST CSF 2.0 & D3FEND.** Findings are tested against fixtures, not asserted, and one rule was [live-validated against a real k3s cluster](skills/security-logging/SKILL.md).
 
 ## Install
 
@@ -66,7 +66,7 @@ Plugin users: `/plugin marketplace update devops-skills`, then restart. `npx ski
 
 A markdown file that teaches your coding agent one job properly: what to check, in what order, and what to say about it. Installed once, the agent picks the right one itself when you open a matching file or ask a matching question.
 
-## The 20 skills
+## The 21 skills
 
 | | Skill | What it does | Auto-triggers on |
 |---|---|---|---|
@@ -74,6 +74,7 @@ A markdown file that teaches your coding agent one job properly: what to check, 
 |  | [`terraform-wrapper`](skills/terraform-wrapper/SKILL.md) | CloudDrove wrapper-module pattern, SOC2/GDPR control mapping. Supersedes `terraform` on these repos | `_modules/**/*.tf`, `environments/**/*.tf` |
 |  | [`terraform-module`](skills/terraform-module/SKILL.md) | Build and review reusable registry modules: version floors, enabled toggle, secure defaults, mocked `terraform test`, releases. Covers the clouddrove AWS, terraform-az-modules, terraform-do-modules and terraform-gcloud-modules layouts | `**/README.yaml`, `**/tests/*.tftest.hcl` |
 |  | [`terraform-plan-review`](skills/terraform-plan-review/SKILL.md) | Reviews the **plan**, not the source: what this apply destroys, replaces, or leaks | `**/tfplan*.json` |
+|  | [`ansible`](skills/ansible/SKILL.md) | Playbooks, roles and inventories for hosts outside a cluster: clouddrove `ansible-role-*` first, pinned requirements, idempotence, secrets, approved CI apply | `**/requirements.yml`, `**/playbooks/*.yml`, `**/_infra/ansible/**` |
 | **Containers** | [`kubernetes`](skills/kubernetes/SKILL.md) | Helm values review and scaffolding, workload and RBAC security (EKS, AKS) | `**/values*.yaml`, `**/Chart.yaml` |
 |  | [`docker`](skills/docker/SKILL.md) | Dockerfile review, image size, Compose, registry workflows | `**/Dockerfile`, `**/docker-compose*.yml` |
 | **CI/CD** | [`github-actions`](skills/github-actions/SKILL.md) | Workflow review and hardening (OIDC to AWS and Azure, SHA pinning, injection) | `**/.github/workflows/*.yml` |
@@ -149,7 +150,7 @@ Ask to save a review and you get a [diffable markdown report](_docs/REVIEW-REPOR
 
 **Skills read your project context.** Copy `templates/CLAUDE.md` into a repo once and every skill knows your AWS accounts, Terraform backend, and conventions before it reviews anything.
 
-**Every skill declares what it can touch.** `read-only`, `runs-commands`, or `writes-files` in frontmatter, and CI fails if the label disagrees with the skill's tool list. Eleven of the twenty cannot modify your repo at all. The bundled bash-guard hook blocks destructive commands too, though it stops accidents rather than attacks: it matches command text, so it is a speed bump, not a boundary.
+**Every skill declares what it can touch.** `read-only`, `runs-commands`, or `writes-files` in frontmatter, and CI fails if the label disagrees with the skill's tool list. Twelve of the twenty-one cannot modify your repo at all. The bundled bash-guard hook blocks destructive commands too, though it stops accidents rather than attacks: it matches command text, so it is a speed bump, not a boundary.
 
 **Findings are tested, not asserted.** 122 fixtures across 18 skills exercise the catalog, and the last live run scored [60/63 with every failure being a bad expectation rather than a bad skill](_docs/EVAL-RESULTS.md). Each skill also ships trigger-phrase evals, because a skill with a weak description never loads at all and no rule test would notice.
 

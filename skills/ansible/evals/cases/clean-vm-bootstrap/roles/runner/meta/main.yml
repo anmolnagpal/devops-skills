@@ -1,0 +1,9 @@
+galaxy_info:
+  author: example
+  description: GitHub Actions runner
+  license: MIT
+  min_ansible_version: "2.16"
+  platforms:
+    - name: Ubuntu
+      versions: [noble]
+dependencies: []

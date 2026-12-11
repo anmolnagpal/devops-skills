@@ -230,6 +230,20 @@ TFMOD:
   TFMOD-REL-001: 'release label or commit type missing or lower than the change needs'
   TFMOD-DOC-001: 'README missing or stale, or module metadata names the wrong repo'
 
+# ── Ansible ───────────────────────────────────────────────────────────────────
+ANS:
+  ANS-VER-001: 'role, collection or ansible tooling not pinned to a version'
+  ANS-VER-002: 'role duplicates a clouddrove ansible-role-* that covers the job'
+  ANS-IDEM-001: 'shell or command task with no creates, removes, changed_when or when guard'
+  ANS-IDEM-002: 'shell or command used where a module exists'
+  ANS-SEC-001: 'secret as a plain literal in tasks, vars or inventory'
+  ANS-SEC-002: 'task handling a secret without no_log'
+  ANS-SEC-003: 'remote script piped to a shell, or executable downloaded with no checksum'
+  ANS-SEC-004: 'SSH host key checking disabled for a non-ephemeral host'
+  ANS-CI-001: 'no ansible-lint and syntax check on pull requests'
+  ANS-CI-002: 'CI applies a playbook to a real host without check mode or an approval gate'
+  ANS-TEST-001: 'local role with no Molecule scenario or no idempotence step'
+
 # ── Vulnerability management ──────────────────────────────────────────────────
 VULN:
   VULN-TRI-001: 'known exploited CVE (CISA KEV) open with a fix available'
