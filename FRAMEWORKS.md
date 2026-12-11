@@ -2,7 +2,7 @@
 
 Generated from `skills/<name>/SKILL.md` frontmatter by `scripts/generate-index.py`. Do not hand-edit.
 
-18 of 20 skills carry framework mappings. Skills without a security-relevant mapping (finops, adr) are intentionally omitted.
+18 of 21 skills carry framework mappings. Skills without a security-relevant mapping (finops, adr) are intentionally omitted.
 
 ## MITRE ATT&CK (Enterprise)
 

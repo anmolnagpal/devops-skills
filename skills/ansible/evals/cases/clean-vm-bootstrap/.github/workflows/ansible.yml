@@ -1,0 +1,32 @@
+name: ansible
+on:
+  pull_request:
+    paths: ["_infra/ansible/**"]
+  push:
+    branches: [main]
+    paths: ["_infra/ansible/**"]
+jobs:
+  lint:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: _infra/ansible
+    steps:
+      - uses: actions/checkout@v7
+      - run: pip install ansible-core==2.22.1 ansible-lint==26.11.1
+      - run: ansible-galaxy install -r requirements.yml
+      - run: ansible-lint
+      - run: ansible-playbook --syntax-check playbooks/site.yml
+  apply:
+    if: github.event_name == 'push'
+    runs-on: [self-hosted, office]
+    environment: office-prod
+    defaults:
+      run:
+        working-directory: _infra/ansible
+    steps:
+      - uses: actions/checkout@v7
+      - run: pip install ansible-core==2.22.1
+      - run: ansible-galaxy install -r requirements.yml
+      - run: ansible-playbook -i inventories/prod/hosts.yml playbooks/site.yml

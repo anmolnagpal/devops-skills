@@ -1,6 +1,6 @@
 {
   "schema": "clouddrove-skills-index/v1",
-  "count": 20,
+  "count": 21,
   "skills": [
     {
       "name": "adr",
@@ -17,6 +17,29 @@
         "Glob",
         "Read",
         "Write"
+      ],
+      "frameworks": {}
+    },
+    {
+      "name": "ansible",
+      "description": "Write and review Ansible for servers outside Kubernetes: playbooks, roles, inventories, requirements.yml, ansible-lint and Molecule, and the CI job that runs them. Reuses the clouddrove ansible-role-* roles before writing a new one. Use when user says 'write a playbook', 'review this ansible', 'set up this VM with ansible', 'bootstrap k3s on a server', 'is this role idempotent', 'add a molecule test', or when working in *.yml under playbooks/, roles/, inventories/ or an _infra/ansible directory, or with requirements.yml, ansible.cfg or .ansible-lint. For Helm or manifests on a running cluster, use /clouddrove:kubernetes.",
+      "safety": "read-only",
+      "category": "devops",
+      "version": "0.1.0",
+      "updated": "2026-12-11",
+      "paths": [
+        "**/ansible.cfg",
+        "**/.ansible-lint",
+        "**/requirements.yml",
+        "**/playbooks/*.yml",
+        "**/roles/*/tasks/*.yml",
+        "**/molecule/*/molecule.yml",
+        "**/_infra/ansible/**/*.yml"
+      ],
+      "allowed_tools": [
+        "Glob",
+        "Read",
+        "Grep"
       ],
       "frameworks": {}
     },
