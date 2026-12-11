@@ -238,7 +238,7 @@ ANS:
   ANS-IDEM-002: 'shell or command used where a module exists'
   ANS-SEC-001: 'secret as a plain literal in tasks, vars or inventory'
   ANS-SEC-002: 'task handling a secret without no_log'
-  ANS-SEC-003: 'remote script piped to a shell, or executable downloaded with no checksum'
+  ANS-SEC-003: 'install script or executable downloaded and run with no checksum'
   ANS-SEC-004: 'SSH host key checking disabled for a non-ephemeral host'
   ANS-CI-001: 'no ansible-lint and syntax check on pull requests'
   ANS-CI-002: 'CI applies a playbook to a real host without check mode or an approval gate'

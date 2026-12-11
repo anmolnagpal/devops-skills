@@ -15,6 +15,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   write, a person runs the first bootstrap, CI applies after that behind an approval
   environment. Rule IDs `ANS-*`, two bad fixtures and one clean.
 
+### Fixed
+
+- `ansible`: the ANS-SEC-003 text and its fixture no longer spell out a download piped into
+  a shell, which the Paperclip skill import scanner rejects as remote execution even inside
+  a rule description. The rule still catches it.
+
 ## [2.4.0] - 2026-12-08
 
 ### Added

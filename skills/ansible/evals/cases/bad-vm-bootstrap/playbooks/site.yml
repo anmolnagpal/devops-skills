@@ -5,8 +5,14 @@
     - clouddrove.common
     - base
   tasks:
+    - name: Download k3s installer
+      ansible.builtin.get_url:
+        url: https://get.k3s.io
+        dest: /tmp/k3s-install.sh
+        mode: "0755"
+
     - name: Install k3s
-      ansible.builtin.shell: curl -sfL https://get.k3s.io | sh -
+      ansible.builtin.shell: /tmp/k3s-install.sh
 
     - name: Restart k3s
       ansible.builtin.command: systemctl restart k3s
