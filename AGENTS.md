@@ -202,7 +202,7 @@ performs writes and runs `ansible-lint` and `ansible-playbook --syntax-check`.
 | **ANS-IDEM-002** | ADVISORY | `shell` / `command` used where a module exists (`apt`, `dnf`, `systemd_service`, `get_url`, `file`, `lineinfile`, `user`, `unarchive`) |
 | **ANS-SEC-001** | BLOCKING | A secret as a plain literal in tasks, vars, `group_vars`, `host_vars` or inventory (password, token, private key, API key) |
 | **ANS-SEC-002** | BLOCKING | A task that receives or writes a secret without `no_log: true` |
-| **ANS-SEC-003** | BLOCKING | Remote code piped to a shell (`curl ... \| sh`), or `get_url` of an executable or install script with no `checksum` |
+| **ANS-SEC-003** | BLOCKING | A downloaded install script run without verification: `get_url` of an executable or script with no `checksum`, or a download streamed straight into a shell interpreter |
 | **ANS-SEC-004** | ADVISORY | `host_key_checking = False` in `ansible.cfg`, or `StrictHostKeyChecking=no` in `ansible_ssh_common_args`, for a non-ephemeral host |
 | **ANS-CI-001** | ADVISORY | Playbook or role changes with no CI job running `ansible-lint` and `ansible-playbook --syntax-check` on pull requests |
 | **ANS-CI-002** | BLOCKING | A CI job that runs `ansible-playbook` against a real inventory without `--check` on `pull_request`, or on push with no approval environment gating it |
