@@ -1,0 +1,95 @@
+# Production values for a single-node k3s host outside AWS: 4 vCPU, 16 GiB, no cluster
+# autoscaler. The app reads from S3 through IAM Roles Anywhere.
+replicaCount: 2
+
+image:
+  repository: 123456789012.dkr.ecr.eu-west-1.amazonaws.com/orders-api
+  tag: ""
+  pullPolicy: IfNotPresent
+
+commonLabels:
+  app: orders-api
+  env: prod
+  team: payments
+
+securityContext:
+  runAsNonRoot: true
+  runAsUser: 1000
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+
+# Native sidecar. Only this container mounts the certificate and key, read-only.
+sidecars:
+  - name: aws-signing-helper
+    image: registry.example.com/platform/aws-signing-helper:1.8.7
+    restartPolicy: Always
+    args:
+      - serve
+      - --certificate=/etc/rolesanywhere/tls.crt
+      - --private-key=/etc/rolesanywhere/tls.key
+      - --trust-anchor-arn=arn:aws:rolesanywhere:eu-west-1:123456789012:trust-anchor/example
+      - --profile-arn=arn:aws:rolesanywhere:eu-west-1:123456789012:profile/example
+      - --role-arn=arn:aws:iam::123456789012:role/orders-api
+    resources:
+      requests:
+        cpu: "20m"
+        memory: "32Mi"
+      limits:
+        cpu: "100m"
+        memory: "32Mi"
+    volumeMounts:
+      - name: rolesanywhere-cert
+        mountPath: /etc/rolesanywhere
+        readOnly: true
+
+env:
+  - name: AWS_EC2_METADATA_SERVICE_ENDPOINT
+    value: http://127.0.0.1:9911
+
+volumes:
+  - name: rolesanywhere-cert
+    secret:
+      secretName: orders-api-rolesanywhere   # synced by External Secrets, never committed
+
+resources:
+  requests:
+    cpu: "500m"
+    memory: "1Gi"
+  limits:
+    cpu: "1"
+    memory: "1Gi"
+
+# 3 x 500m = 1.5 vCPU and 3 GiB at the ceiling, inside the node with room for system pods.
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 3
+  targetCPUUtilizationPercentage: 70
+
+# templates/pdb.yaml quotes this value, so it must be a percent string.
+podDisruptionBudget:
+  minAvailable: "50%"
+
+readinessProbe:
+  httpGet:
+    path: /health
+    port: 8080
+  initialDelaySeconds: 10
+  periodSeconds: 10
+  failureThreshold: 3
+
+livenessProbe:
+  httpGet:
+    path: /health
+    port: 8080
+  initialDelaySeconds: 30
+  periodSeconds: 15
+  failureThreshold: 3
+
+service:
+  type: ClusterIP
+  port: 8080
+
+serviceAccount:
+  create: true
+  automountServiceAccountToken: false

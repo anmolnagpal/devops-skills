@@ -14,6 +14,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `k3s-io/k3s-ansible` collection for k3s, and keeps agents out of host access: they
   write, a person runs the first bootstrap, CI applies after that behind an approval
   environment. Rule IDs `ANS-*`, two bad fixtures and one clean.
+- `ansible`: ANS-VAR-001 (a variable the caller reads after `include_role` that lives only
+  in the included role's defaults, which `include_role` keeps private unless
+  `public: true`) and ANS-IDEM-003 (tasks that change on every run by construction). The
+  bootstrap handoff now requires a full second run with `changed=0`, and covers resuming
+  with `--start-at-task` after `--check --diff` on slow links. A bad and a clean fixture.
+- `kubernetes`: self-managed cluster reference (`references/self-managed.md`) for k3s, RKE2
+  and kubeadm: AWS access through an IAM Roles Anywhere signing-helper sidecar (key only in
+  the sidecar, never host networking), ECR pulls through the kubelet credential provider
+  (and why a `crictl pull` test proves nothing), and `--disable-openapi-validation` for
+  Helm over slow tunnels. New ARCH-SCAL-002 (HPA `maxReplicas` that cannot fit the nodes)
+  and ARCH-HA-004 (integer PDB value passed to a chart that quotes it). A bad and a clean
+  fixture.
+- `github-actions`: CICD-FLOW-005 (production deploy in a private repository whose plan
+  cannot have required reviewers: `workflow_dispatch` from main only, and the review names
+  the missing approval as a risk) and CICD-PERM-005 (cluster deploy with an admin
+  kubeconfig instead of a namespace-scoped deployer ServiceAccount). A bad and a clean
+  fixture.
 
 ### Fixed
 

@@ -1,0 +1,26 @@
+- name: App user
+  ansible.builtin.user:
+    name: "{{ app_user }}"
+    system: true
+
+- name: App directory
+  ansible.builtin.file:
+    path: "{{ app_dir }}"
+    state: directory
+    owner: "{{ app_user }}"
+    mode: "0750"
+
+- name: App env file
+  ansible.builtin.template:
+    src: app.env.j2
+    dest: "{{ app_dir }}/app.env"
+    owner: "{{ app_user }}"
+    mode: "0640"
+
+- name: Installed marker
+  ansible.builtin.file:
+    path: "{{ app_dir }}/.installed"
+    state: touch
+    mode: "0644"
+    access_time: preserve
+    modification_time: preserve

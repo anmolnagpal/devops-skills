@@ -3,10 +3,10 @@ name: ansible
 description: "Write and review Ansible for servers outside Kubernetes: playbooks, roles, inventories, requirements.yml, ansible-lint and Molecule, and the CI job that runs them. Reuses the clouddrove ansible-role-* roles before writing a new one. Use when user says 'write a playbook', 'review this ansible', 'set up this VM with ansible', 'bootstrap k3s on a server', 'is this role idempotent', 'add a molecule test', or when working in *.yml under playbooks/, roles/, inventories/ or an _infra/ansible directory, or with requirements.yml, ansible.cfg or .ansible-lint. For Helm or manifests on a running cluster, use /clouddrove:kubernetes."
 safety: read-only
 metadata:
-  version: 0.1.0
+  version: 0.2.0
   author: Anmol Nagpal
   category: devops
-  updated: 2026-12-11
+  updated: 2026-12-15
 paths:
   - "**/ansible.cfg"
   - "**/.ansible-lint"
@@ -40,7 +40,8 @@ messages are authoritative.
 ## Keywords
 
 ansible, playbook, role, inventory, group_vars, host_vars, requirements.yml, ansible-galaxy,
-collection, ansible-lint, molecule, idempotent, check mode, --check --diff, become, no_log,
+collection, ansible-lint, molecule, idempotent, check mode, --check --diff, --start-at-task,
+include_role, tasks_from, role defaults, changed=0, become, no_log,
 ansible-vault, k3s-ansible, bootstrap a VM, configure a server, clouddrove ansible-role
 
 ## Output Artifacts
@@ -71,10 +72,15 @@ performs writes and runs `ansible-lint` and `ansible-playbook --syntax-check`.
    memory.
 4. **Second run changes nothing.** A playbook is idempotent or it is a script. Modules
    over `shell`; `shell` and `command` only with `creates`, `removes` or `changed_when`.
-5. **Secrets come from outside the repo.** Vault-encrypted files at most, preferably a
+   A second run of the same play must report `changed=0`. Any task that changes on the
+   second run is a bug to fix, not noise to accept.
+5. **Shared variables live in inventory.** A value that more than one role or play reads
+   goes in `group_vars` / `host_vars`, or is passed explicitly with `vars:`. Role
+   defaults are for values only that role reads.
+6. **Secrets come from outside the repo.** Vault-encrypted files at most, preferably a
    lookup to a secrets manager or a CI secret passed at run time. Any task that touches
    one sets `no_log: true`.
-6. **Agents write, humans and CI run.** An agent never runs a playbook against a real
+7. **Agents write, humans and CI run.** An agent never runs a playbook against a real
    host and never holds the SSH key. The first bootstrap of a new host is run once by a
    person from their own machine; after that, changes go through a pull request and an
    approved CI job (or a runner on the host itself).
@@ -89,6 +95,8 @@ performs writes and runs `ansible-lint` and `ansible-playbook --syntax-check`.
 | **ANS-VER-002** | ADVISORY | A local or third-party role that does what a clouddrove `ansible-role-*` already does (see the reference list) |
 | **ANS-IDEM-001** | BLOCKING | `shell` or `command` task with no `creates`, `removes`, `changed_when` or `when` guard, so it reports changed (or runs again) on every run |
 | **ANS-IDEM-002** | ADVISORY | `shell` / `command` used where a module exists (`apt`, `dnf`, `systemd_service`, `get_url`, `file`, `lineinfile`, `user`, `unarchive`) |
+| **ANS-IDEM-003** | ADVISORY | A task that reports changed on every run by construction: a `template` or `copy` whose content holds a run-time value (`ansible_date_time`, `now()`, a random value), or `file` with `state: touch` and no `access_time: preserve` and `modification_time: preserve` |
+| **ANS-VAR-001** | BLOCKING | A variable read by the caller after an `include_role` (later tasks, templates, other roles) that is defined only in the included role's `defaults/` or `vars/`. `include_role` (with or without `tasks_from`) keeps them private unless `public: true` is set, so the caller fails on an undefined variable |
 | **ANS-SEC-001** | BLOCKING | A secret as a plain literal in tasks, vars, `group_vars`, `host_vars` or inventory (password, token, private key, API key) |
 | **ANS-SEC-002** | BLOCKING | A task that receives or writes a secret without `no_log: true` |
 | **ANS-SEC-003** | BLOCKING | A downloaded install script run without verification: `get_url` of an executable or script with no `checksum`, or a download streamed straight into a shell interpreter |
@@ -99,7 +107,7 @@ performs writes and runs `ansible-lint` and `ansible-playbook --syntax-check`.
 | **META-SUP-001** | ADVISORY | Suppression without a reason |
 
 **Registered in `rules/rule-ids.yaml`:** ANS-VER-001, ANS-VER-002, ANS-IDEM-001,
-ANS-IDEM-002, ANS-SEC-001, ANS-SEC-002, ANS-SEC-003, ANS-SEC-004, ANS-CI-001,
+ANS-IDEM-002, ANS-IDEM-003, ANS-VAR-001, ANS-SEC-001, ANS-SEC-002, ANS-SEC-003, ANS-SEC-004, ANS-CI-001,
 ANS-CI-002, ANS-TEST-001.
 
 ansible-lint overlaps some of these (`no-changed-when`, `command-instead-of-module`).
@@ -114,6 +122,10 @@ Report the rule ID here; do not report the same line twice under two names.
 3. `ANS-SEC-004` inside `molecule/` or for an inventory of throwaway CI hosts.
 4. `ANS-VER-002` when the clouddrove role does not support the target OS and the
    pull request says so (and ideally links the upstream fix).
+5. `ANS-VAR-001` when the `include_role` sets `public: true`, or when the same variable
+   is also defined where the caller can see it (inventory, play `vars:`, `set_fact`).
+   Roles listed under `roles:` or loaded with `import_role` expose their defaults at parse
+   time, so they are not this finding; still prefer inventory for shared values.
 
 Exception: none of these apply if the same value or task also appears outside the
 excluded context.
@@ -143,7 +155,9 @@ it, do not report it.
 2. Read `requirements.yml` first (ANS-VER-001), then compare every local and third-party
    role against [`references/clouddrove-roles.md`](references/clouddrove-roles.md)
    (ANS-VER-002).
-3. Walk every task: `shell`/`command` guards, secrets, `no_log`, downloads.
+3. Walk every task: `shell`/`command` guards, secrets, `no_log`, downloads. For each
+   `include_role`, list the variables the caller reads afterwards and check where they
+   are defined (ANS-VAR-001).
 4. Read the CI workflow: lint on PR, check mode on PR, apply only behind approval.
 5. Output: BLOCKING, then ADVISORY, each `[file:line] RULE-ID message → fix`, then
    `Summary: X blocking issue(s), Y advisory issue(s).`
@@ -216,6 +230,20 @@ ansible-playbook -i inventories/<env>/hosts.yml playbooks/bootstrap.yml   # must
 ```
 
 The third run is the idempotence proof; paste its recap into the pull request or issue.
+It must be a full run with `changed=0`. Any task that reports changed there is a bug:
+name it in the issue and fix it before the host counts as done.
+
+On a slow or flaky link, after fixing a failed task, resume from it instead of repeating
+the whole play, and still look at the diff first:
+
+```bash
+ansible-playbook -i inventories/<env>/hosts.yml playbooks/site.yml --check --diff --start-at-task "<task name>"
+ansible-playbook -i inventories/<env>/hosts.yml playbooks/site.yml --start-at-task "<task name>"
+```
+
+`--start-at-task` does not work for tasks inside `include_role` or `include_tasks`, and
+facts or registered variables from the skipped tasks do not exist in the partial run.
+A partial run never counts as the idempotence proof.
 
 ---
 

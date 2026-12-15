@@ -12,6 +12,7 @@ actually runs it: `EVALS=1 bash scripts/run-behavioral-evals.sh --triggers kuber
 - "scaffold a new service chart"
 - "is this pod running as root?"
 - "does this deployment have enough replicas for prod?"
+- "review the helm values for our single-node k3s cluster"
 
 ## Should not load
 
