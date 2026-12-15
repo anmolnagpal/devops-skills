@@ -87,6 +87,7 @@ CICD:
   CICD-PERM-002: 'no contents:read baseline'
   CICD-PERM-003: 'pipeline variables overridable by developers'
   CICD-PERM-004: 'CI job token accepted from any project (no inbound allowlist)'
+  CICD-PERM-005: 'cluster deploy job uses an admin kubeconfig, not a namespace-scoped deployer ServiceAccount'
   CICD-SEC-001: 'secret hardcoded in workflow'
   CICD-SEC-002: 'pull_request_target checks out PR head'
   CICD-SEC-003: 'script injection via ${{ github.event.* }}'
@@ -112,6 +113,7 @@ CICD:
   CICD-FLOW-002: 'no prod approval gate'
   CICD-FLOW-003: 'staging/prod not separate jobs'
   CICD-FLOW-004: 'deploy job missing environment tracking'
+  CICD-FLOW-005: 'production deploy not limited to workflow_dispatch from main in a repo that cannot have required reviewers'
   CICD-HELM-001: 'no helm lint before deploy'
   CICD-HELM-002: 'helm upgrade without --atomic'
   CICD-HELM-003: 'helm without explicit --namespace'
@@ -164,11 +166,13 @@ ARCH:
   ARCH-HA-001: 'single AZ'
   ARCH-HA-002: 'no auto-scaling'
   ARCH-HA-003: 'no readiness/liveness probes'
+  ARCH-HA-004: 'PodDisruptionBudget value the API rejects (bare integer passed to a chart that quotes it)'
   ARCH-DR-001: 'no backup policy'
   ARCH-DR-002: 'no DR/RTO/RPO'
   ARCH-SPOF-001: 'single-instance DB'
   ARCH-SPOF-002: '< 2 replicas for staging/prod'
   ARCH-SCAL-001: 'vertical-only scaling'
+  ARCH-SCAL-002: 'HPA maxReplicas cannot fit the nodes (max replicas times requests exceeds capacity, no node autoscaling)'
 
 # ── Observability ─────────────────────────────────────────────────────────────
 OBS:
@@ -236,6 +240,8 @@ ANS:
   ANS-VER-002: 'role duplicates a clouddrove ansible-role-* that covers the job'
   ANS-IDEM-001: 'shell or command task with no creates, removes, changed_when or when guard'
   ANS-IDEM-002: 'shell or command used where a module exists'
+  ANS-IDEM-003: 'task that reports changed on every run by construction (run-time timestamp in content, touch without preserve)'
+  ANS-VAR-001: 'variable needed outside a role defined only in the defaults of a role pulled in with include_role'
   ANS-SEC-001: 'secret as a plain literal in tasks, vars or inventory'
   ANS-SEC-002: 'task handling a secret without no_log'
   ANS-SEC-003: 'install script or executable downloaded and run with no checksum'

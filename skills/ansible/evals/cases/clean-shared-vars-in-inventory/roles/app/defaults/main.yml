@@ -1,0 +1,3 @@
+app_user: app
+app_dir: /opt/app
+# app_port is shared with the proxy template, so it lives in group_vars.

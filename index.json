@@ -25,8 +25,8 @@
       "description": "Write and review Ansible for servers outside Kubernetes: playbooks, roles, inventories, requirements.yml, ansible-lint and Molecule, and the CI job that runs them. Reuses the clouddrove ansible-role-* roles before writing a new one. Use when user says 'write a playbook', 'review this ansible', 'set up this VM with ansible', 'bootstrap k3s on a server', 'is this role idempotent', 'add a molecule test', or when working in *.yml under playbooks/, roles/, inventories/ or an _infra/ansible directory, or with requirements.yml, ansible.cfg or .ansible-lint. For Helm or manifests on a running cluster, use /clouddrove:kubernetes.",
       "safety": "read-only",
       "category": "devops",
-      "version": "0.1.0",
-      "updated": "2026-12-11",
+      "version": "0.2.0",
+      "updated": "2026-12-15",
       "paths": [
         "**/ansible.cfg",
         "**/.ansible-lint",
@@ -181,8 +181,8 @@
       "description": "GitHub Actions workflow review, scaffolding, and security hardening. Use when user says 'review my workflow', 'check my actions', 'scaffold a workflow', 'is my CI correct', 'pin actions', 'OIDC to AWS', 'OIDC to Azure', or when working in .github/workflows/*.yml files.",
       "safety": "read-only",
       "category": "devops",
-      "version": "0.6.0",
-      "updated": "2026-12-08",
+      "version": "0.7.0",
+      "updated": "2026-12-15",
       "paths": [
         "**/.github/workflows/*.yml",
         "**/.github/workflows/*.yaml",
@@ -398,11 +398,11 @@
     },
     {
       "name": "kubernetes",
-      "description": "Kubernetes and Helm review and scaffolding for EKS, AKS, GKE and DOKS workloads. Use when user says 'review my helm values', 'before I deploy', 'scaffold a new service', 'check values.yaml', or when working in values.yaml, Chart.yaml, or Helm template files.",
+      "description": "Kubernetes and Helm review and scaffolding for EKS, AKS, GKE and DOKS workloads, and for self-managed clusters such as k3s. Use when user says 'review my helm values', 'before I deploy', 'scaffold a new service', 'check values.yaml', or when working in values.yaml, Chart.yaml, or Helm template files.",
       "safety": "read-only",
       "category": "devops",
-      "version": "1.6.0",
-      "updated": "2026-07-05",
+      "version": "1.7.0",
+      "updated": "2026-12-15",
       "paths": [
         "**/values*.yaml",
         "**/Chart.yaml",

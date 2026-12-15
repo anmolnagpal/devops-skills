@@ -1,0 +1,14 @@
+- name: App host
+  hosts: app
+  become: true
+  tasks:
+    - name: App user, directories and env file
+      ansible.builtin.include_role:
+        name: app
+        tasks_from: install.yml
+
+    - name: Reverse proxy config
+      ansible.builtin.template:
+        src: templates/proxy.conf.j2
+        dest: /etc/nginx/conf.d/app.conf
+        mode: "0644"

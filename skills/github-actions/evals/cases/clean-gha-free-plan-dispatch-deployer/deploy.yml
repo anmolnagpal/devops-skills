@@ -1,0 +1,48 @@
+# Fixture: should produce ZERO findings. Private repository in an organization on
+# GitHub Free: the prod environment cannot have required reviewers or a deployment
+# branch policy, so the deploy is manual and limited to main in the workflow.
+# The runner is a self-hosted runner on the single-node k3s host it deploys to.
+name: deploy
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-prod
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: [self-hosted, linux, k3s]
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - run: make test
+
+  deploy:
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, linux, k3s]
+    timeout-minutes: 20
+    environment: prod
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - name: Write the deployer kubeconfig
+        env:
+          # ServiceAccount "deployer" in namespace web, bound by a Role and RoleBinding.
+          DEPLOYER_KUBECONFIG: ${{ secrets.WEB_DEPLOYER_KUBECONFIG }}
+        run: |
+          umask 077
+          printf '%s' "$DEPLOYER_KUBECONFIG" > "$RUNNER_TEMP/kubeconfig"
+      - name: Deploy
+        env:
+          IMAGE_TAG: ${{ github.sha }}
+        run: |
+          export KUBECONFIG="$RUNNER_TEMP/kubeconfig"
+          helm upgrade --install web ./chart --namespace web \
+            --set image.tag="$IMAGE_TAG" --atomic --wait
+      - name: Remove the kubeconfig
+        if: always()
+        run: rm -f "$RUNNER_TEMP/kubeconfig"
