@@ -266,6 +266,34 @@ grype -o json myapp:1.2.3
 grype --fail-on high myapp:1.2.3
 ```
 
+### Fixing CVEs
+
+Scan first, fix the smallest thing that removes the finding, scan again.
+
+1. **Baseline.** `trivy image --scanners vuln --severity CRITICAL,HIGH,MEDIUM --ignore-unfixed --format json <image>@<digest>`
+   for the base image, and `trivy fs --scanners vuln --ignore-unfixed <dir>` for the
+   lockfiles the image copies in. Trivy pulls remote images without a Docker daemon, so
+   this also works in CI jobs and sandboxes with no daemon. Keep the JSON as "before".
+2. **Base image bump.** Move to the newest tag on the same line: same distro release,
+   same language major and minor, same variant (`-slim`, `-alpine`, `-nonroot`). Pin it
+   by digest (`CICD-DOCK-001`). A distro or language major change (Debian 12 to 13,
+   Node 22 to 24) is a migration, not a CVE fix: plan it separately.
+3. **OS packages the new base does not fix.** Add an explicit upgrade only when the
+   scanner lists a fixed version: `apk upgrade --no-cache <pkg>` or
+   `apt-get install --only-upgrade -y <pkg>` in the same layer as the other package
+   steps.
+4. **Language dependencies.** Bump to the fixed version in the lockfile with the
+   project's own tool (`npm`, `go get`, `uv`, `bundle`). If Dependabot or Renovate
+   already opened that bump, use theirs.
+5. **After.** Scan the new base digest or the changed tree with the same command, and
+   put the before and after counts per severity in the pull request. The image built
+   from the PR is scanned again in CI.
+
+One pull request per image keeps the before and after readable. A CVE with no fixed
+version anywhere is not fixable by a bump: record it with the advisory link and
+review it on the next scan. A common deadline policy is CRITICAL 7 days, HIGH 30,
+MEDIUM 90, counted from when the scanner first reported it.
+
 ### Scanning in CI vs Runtime
 
 | When | Tool | Purpose |
