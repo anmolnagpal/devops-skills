@@ -8,6 +8,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `kubernetes`: cluster upgrade reference (`references/cluster-upgrade.md`): one minor at a
+  time, pre-flight for removed APIs (Pluto on manifests and rendered charts), add-on
+  compatibility, node version skew, drain-blocking PDBs and upgrade notes, then the order
+  of changes per environment (add-ons that must move first, control plane, remaining
+  add-ons, node groups) with a health check between steps. EKS, AKS, GKE and
+  self-managed notes.
+- `docker`: "Fixing CVEs" in `references/registry.md`: baseline scan, base image bump on
+  the same line pinned by digest, package and lockfile bumps only to a fixed version,
+  before and after scans in the PR, one PR per image.
 - `ansible`: new skill for playbooks, roles and inventories on hosts outside a cluster
   (app servers, bastions, k3s nodes). Reuses the clouddrove `ansible-role-*` roles from
   GitHub tags (the Galaxy namespace is split across two generations), uses the

@@ -434,6 +434,7 @@ Load these references as needed based on the task:
 | Build is slow | Check `.dockerignore`, layer ordering, BuildKit cache. Read `dockerfile.md` |
 | Hot-reload in dev | Read `compose.md` for bind mount and override patterns |
 | Scanning for vulnerabilities | Read `registry.md` for docker scout, trivy, and grype |
+| Fixing CVEs in an image | Read `registry.md` "Fixing CVEs": base bump on the same line, package and lockfile bumps, before and after scans |
 | Validating compose file | Run `${CLAUDE_SKILL_DIR}/scripts/compose-check.sh` |
 | Auditing image size | Run `${CLAUDE_SKILL_DIR}/scripts/image-audit.sh <image>` |
 

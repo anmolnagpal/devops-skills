@@ -3,10 +3,10 @@ name: docker
 description: "Docker operations, Dockerfile best practices, Compose, image optimization, and registry workflows. Use when user says 'review my Dockerfile', 'optimize my image', 'reduce image size', 'container won't start', 'set up compose', 'multi-stage build', or when working in Dockerfile, docker-compose*.yml, or .dockerignore files."
 safety: runs-commands
 metadata:
-  version: 0.5.0
+  version: 0.6.0
   author: Anmol Nagpal
   category: devops
-  updated: 2026-07-05
+  updated: 2026-12-17
   upstream: clouddrove/claude-skills (docker-skills)
 frameworks:
   mitre_attack:
@@ -475,6 +475,7 @@ Load these references as needed based on the task:
 | Build is slow | Check `.dockerignore`, layer ordering, BuildKit cache. Read `dockerfile.md` |
 | Hot-reload in dev | Read `compose.md` for bind mount and override patterns |
 | Scanning for vulnerabilities | Read `registry.md` for docker scout, trivy, and grype |
+| Fixing CVEs in an image | Read `registry.md` "Fixing CVEs": base bump on the same line, package and lockfile bumps, before and after scans |
 | Validating compose file | Run `${CLAUDE_SKILL_DIR}/scripts/compose-check.sh` |
 | Auditing image size | Run `${CLAUDE_SKILL_DIR}/scripts/image-audit.sh <image>` |
 
