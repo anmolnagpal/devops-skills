@@ -43,10 +43,13 @@ github, actions, workflow, workflows, ci, cd, gha, github-actions, oidc, openid,
 When an input is novel and no specific rule below matches, fall back to these:
 
 1. **Least privilege by default** — start every workflow at `permissions: contents: read`; escalate per-job to only what's needed.
-2. **Immutable supply chain** — pin actions to a 40-char SHA, never a mutable tag.
+2. **Immutable supply chain** — pin actions to a 40-char SHA, never a mutable tag. Tools a step fetches at run time get an exact version too (`npx -p @commitlint/cli@19.8.1`, not `@19`), the same one in CI, local hooks and task runners, bumped together.
 3. **No long-lived cloud keys** — federate to AWS/GCP with OIDC; static keys in secrets are a standing breach.
-4. **Untrusted input is hostile** — never interpolate `github.event.*` into a shell; never check out PR head with elevated permissions.
+4. **Untrusted input is hostile** — never interpolate `github.event.*` into a shell; never check out PR head with elevated permissions. Values read from repo files are input too: check an id against a strict pattern before it goes into an API path or URL.
 5. **Gate what ships.** Production deploys go through a protected `environment` with reviewers. Where the plan cannot have reviewers, say so and use the strongest gate left (CICD-FLOW-005); never describe a gate that does not exist.
+6. **Write keys stay on `main`.** A secret that can write somewhere outside the repo lives in a GitHub Environment limited to `main`, so `workflow_dispatch` from a branch cannot use it. Jobs that validate a pull request get no secrets.
+7. **A check that cannot fail is not a check.** A workflow that validates files runs on `pull_request` and fails on errors; one that runs only after merge, or turns green when its secret is missing, never stops a bad file. Example: a sync job that skips when `SYNC_KEY` is unset needs a PR job that validates the same files with no secret.
+8. **Reruns finish the work.** A job with side effects writes its done marker last, or checks each step on a rerun of the same commit, so a failed run can be fixed by running it again (and never resubmits what a person rejected).
 
 ---
 
@@ -159,7 +162,7 @@ Summary: X blocking issue(s), Y advisory issue(s).
 
 ### Advisory issues
 
-1. **CICD-OPS-001** Concurrency missing — `concurrency: { group: ${{ github.workflow }}-${{ github.ref }}, cancel-in-progress: true }` to prevent overlapping runs.
+1. **CICD-OPS-001** Concurrency missing — `concurrency: { group: ${{ github.workflow }}-${{ github.ref }}, cancel-in-progress: true }` to prevent overlapping runs. Set `cancel-in-progress: true` only for runs that are cheap and re-read their state (lint, plan, PR checks); runs with side effects or a cost (apply, deploy, a paid API or model call) queue with `cancel-in-progress: false`, because a cancel can leave half the work done and the next run pays again. Check each workflow before sharing one concurrency block across several.
 2. **CICD-OPS-002** No `timeout-minutes` on jobs → add 10–30 min default.
 3. **CICD-OPS-003** Caching missing for known tool installs (Terraform, npm, pip, Go modules) → use `actions/cache` or tool-specific cache actions.
 4. **CICD-OPS-004** Matrix without `fail-fast: false` for independent OS/version combinations.

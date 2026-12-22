@@ -191,7 +191,13 @@ performs writes and runs `ansible-lint` and `ansible-playbook --syntax-check`.
 6. **Secrets come from outside the repo.** Vault-encrypted files at most, preferably a
    lookup to a secrets manager or a CI secret passed at run time. Any task that touches
    one sets `no_log: true`.
-7. **Agents write, humans and CI run.** An agent never runs a playbook against a real
+7. **What root runs, only root can change.** Every `template`, `copy` or `file` task for
+   a file that root executes or reads as config (cron script, systemd unit, sudoers
+   drop-in) sets `owner`, `group` and `mode`, and so does its parent directory. A
+   `0755` script in a `0777` directory can be replaced by any local user. Example:
+   `file: path=/opt/backup state=directory owner=root group=root mode=0700` before the
+   `template` of `/opt/backup/run.sh` with `owner: root`, `group: root`, `mode: "0700"`.
+8. **Agents write, humans and CI run.** An agent never runs a playbook against a real
    host and never holds the SSH key. The first bootstrap of a new host is run once by a
    person from their own machine; after that, changes go through a pull request and an
    approved CI job (or a runner on the host itself).
@@ -422,6 +428,11 @@ dependency audit, vulnerable dependency, CVE, SCA, software composition analysis
    unauthenticated API returning `Access-Control-Allow-Origin: *` is normal; the
    same wildcard alongside cookies/session auth is what breaks the same-origin
    security model.
+4. **A scanner allowlist is as narrow as the false positive.** Allow file
+   types, not folders: a secret scanner told to skip `^images/` also skips a
+   config file someone drops there later; allow `\.(png|jpe?g|svg)$` instead.
+   A check that runs only in a local pre-commit hook is not a control until CI
+   runs it too; say "local only" wherever the docs list it.
 
 ---
 
@@ -1598,10 +1609,13 @@ github, actions, workflow, workflows, ci, cd, gha, github-actions, oidc, openid,
 When an input is novel and no specific rule below matches, fall back to these:
 
 1. **Least privilege by default** — start every workflow at `permissions: contents: read`; escalate per-job to only what's needed.
-2. **Immutable supply chain** — pin actions to a 40-char SHA, never a mutable tag.
+2. **Immutable supply chain** — pin actions to a 40-char SHA, never a mutable tag. Tools a step fetches at run time get an exact version too (`npx -p @commitlint/cli@19.8.1`, not `@19`), the same one in CI, local hooks and task runners, bumped together.
 3. **No long-lived cloud keys** — federate to AWS/GCP with OIDC; static keys in secrets are a standing breach.
-4. **Untrusted input is hostile** — never interpolate `github.event.*` into a shell; never check out PR head with elevated permissions.
+4. **Untrusted input is hostile** — never interpolate `github.event.*` into a shell; never check out PR head with elevated permissions. Values read from repo files are input too: check an id against a strict pattern before it goes into an API path or URL.
 5. **Gate what ships.** Production deploys go through a protected `environment` with reviewers. Where the plan cannot have reviewers, say so and use the strongest gate left (CICD-FLOW-005); never describe a gate that does not exist.
+6. **Write keys stay on `main`.** A secret that can write somewhere outside the repo lives in a GitHub Environment limited to `main`, so `workflow_dispatch` from a branch cannot use it. Jobs that validate a pull request get no secrets.
+7. **A check that cannot fail is not a check.** A workflow that validates files runs on `pull_request` and fails on errors; one that runs only after merge, or turns green when its secret is missing, never stops a bad file. Example: a sync job that skips when `SYNC_KEY` is unset needs a PR job that validates the same files with no secret.
+8. **Reruns finish the work.** A job with side effects writes its done marker last, or checks each step on a rerun of the same commit, so a failed run can be fixed by running it again (and never resubmits what a person rejected).
 
 ---
 
@@ -1714,7 +1728,7 @@ Summary: X blocking issue(s), Y advisory issue(s).
 
 ### Advisory issues
 
-1. **CICD-OPS-001** Concurrency missing — `concurrency: { group: ${{ github.workflow }}-${{ github.ref }}, cancel-in-progress: true }` to prevent overlapping runs.
+1. **CICD-OPS-001** Concurrency missing — `concurrency: { group: ${{ github.workflow }}-${{ github.ref }}, cancel-in-progress: true }` to prevent overlapping runs. Set `cancel-in-progress: true` only for runs that are cheap and re-read their state (lint, plan, PR checks); runs with side effects or a cost (apply, deploy, a paid API or model call) queue with `cancel-in-progress: false`, because a cancel can leave half the work done and the next run pays again. Check each workflow before sharing one concurrency block across several.
 2. **CICD-OPS-002** No `timeout-minutes` on jobs → add 10–30 min default.
 3. **CICD-OPS-003** Caching missing for known tool installs (Terraform, npm, pip, Go modules) → use `actions/cache` or tool-specific cache actions.
 4. **CICD-OPS-004** Matrix without `fail-fast: false` for independent OS/version combinations.
@@ -2202,6 +2216,7 @@ Notes:
 - Most specific rule wins; last matching rule is applied.
 - Teams must have write access to the repo to be valid owners.
 - Verify with `gh api repos/{owner}/{repo}/codeowners/errors`.
+- Paths that people or AI agents act on as rules or procedures need a human owner: agent instructions (`AGENTS.md`, `CLAUDE.md`, skills), `docs/adr/`, `docs/runbooks/`, knowledge notes. When a bot or script auto-approves some pull requests, its denylist and CODEOWNERS must name the same paths: change both in one PR, with one self-test case per path. Example: an auto-approver that denies `.github/` but not `docs/adr/` lets a PR rewrite a decision every agent treats as binding with no person looking.
 
 ### Pull request template
 
@@ -3743,6 +3758,7 @@ When an input is novel and no specific rule below matches, fall back to these:
 3. **Bound every workload** — requests *and* limits on every container; probes so the scheduler knows truth; ≥2 replicas for staging/prod.
 4. **Least privilege in the pod** — `runAsNonRoot`, no privilege escalation, read-only root FS.
 5. **Strict for prod, relaxed for dev** — `replicaCount: 1` and missing limits are acceptable only in dev.
+6. **Deleting a chart from the repo deletes nothing in the cluster.** A release installed with `helm install` or a CI job keeps running, and its Secrets and ConfigMaps keep whatever they held (plaintext passwords included); only a GitOps app with prune on removes it. When a change deletes a chart, name the human steps in the output: `helm list -A` to find the leftover release, `helm uninstall` it, and rotate every credential it held.
 
 ---
 
@@ -5146,7 +5162,9 @@ terraform plan, tfplan, plan review, terraform show json, resource_changes, appl
    was reviewed and what runs can differ.
 4. **Drift is information, not noise.** A resource that changed outside Terraform
    means either someone worked around the pipeline or something else manages that
-   resource. Both are worth knowing before you overwrite it.
+   resource. Both are worth knowing before you overwrite it. Only that is drift: a
+   change merged to `main` and not yet applied is pending, not drift. Write "on
+   `main`, not yet applied" for it, never "drift already on `main`".
 5. **Say what is lost, not just what changes.** "Replaces `aws_db_instance.main`"
    is a fact. "Replaces `aws_db_instance.main`, destroying the volume and its
    data, roughly 20 minutes of downtime, no final snapshot configured" is a

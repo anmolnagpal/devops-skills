@@ -46,7 +46,7 @@ spec:
       auth:
         jwt:
           serviceAccountRef:
-            name: external-secrets        # IRSA-annotated, no static credentials
+            name: checkout-secrets-reader # in this namespace, IRSA-annotated, no static credentials
 ---
 apiVersion: external-secrets.io/v1
 kind: ExternalSecret
@@ -124,10 +124,18 @@ seeing the values.
 3. **Check what the mechanism protects.** An ExternalSecret pulling from a store where
    the whole team has `secretsmanager:GetSecretValue` on `*` has moved the problem
    rather than solved it.
-4. **Check the ordering.** The secret machinery must land before the workloads that
+4. **Check whose credentials each store uses.** One `SecretStore` per namespace is a
+   boundary only when each store authenticates as its own identity. A store with no
+   `auth` block falls back to the controller's identity, so every namespace can read
+   whatever the controller can. Give each namespace its own ServiceAccount and IAM role
+   scoped to its own secret paths, and give the controller's ServiceAccount no cloud role
+   at all. Example: `checkout` and `billing` each have a store, neither has `auth`, and
+   the controller role reads `prod/*`: a `billing` ExternalSecret can pull
+   `prod/checkout/stripe`.
+5. **Check the ordering.** The secret machinery must land before the workloads that
    mount it. `sync-wave: 0` for the SecretStore and ExternalSecret, `1` for the
    Deployment, or the first sync fails on a missing Secret and looks like a flake.
-5. **Check for a rotation path.** If rotating a credential requires a commit, a review,
+6. **Check for a rotation path.** If rotating a credential requires a commit, a review,
    and a sync, expect that it has never happened. Ask when it last did.
 
 ## What not to accept

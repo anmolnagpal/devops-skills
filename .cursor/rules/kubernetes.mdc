@@ -50,6 +50,7 @@ When an input is novel and no specific rule below matches, fall back to these:
 3. **Bound every workload** — requests *and* limits on every container; probes so the scheduler knows truth; ≥2 replicas for staging/prod.
 4. **Least privilege in the pod** — `runAsNonRoot`, no privilege escalation, read-only root FS.
 5. **Strict for prod, relaxed for dev** — `replicaCount: 1` and missing limits are acceptable only in dev.
+6. **Deleting a chart from the repo deletes nothing in the cluster.** A release installed with `helm install` or a CI job keeps running, and its Secrets and ConfigMaps keep whatever they held (plaintext passwords included); only a GitOps app with prune on removes it. When a change deletes a chart, name the human steps in the output: `helm list -A` to find the leftover release, `helm uninstall` it, and rotate every credential it held.
 
 ---
 

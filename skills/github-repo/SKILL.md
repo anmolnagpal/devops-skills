@@ -3,10 +3,10 @@ name: github-repo
 description: "GitHub repository operations: PRs, issues, releases, branch protection, CODEOWNERS, Dependabot, and repo settings audits. Use when user says 'review my PR', 'create a release', 'cut a release', 'tag a release', 'set up branch protection', 'add CODEOWNERS', 'audit repo settings', 'is Dependabot configured', or asks about GitHub repo configuration. Repo settings and metadata, not workflow files; /clouddrove:github-actions owns .github/workflows. For GitLab projects use /clouddrove:gitlab-repo."
 safety: runs-commands
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   author: Anmol Nagpal
   category: devops
-  updated: 2026-11-27
+  updated: 2026-12-22
 frameworks:
   mitre_attack:
     - T1195
@@ -267,6 +267,7 @@ Notes:
 - Most specific rule wins; last matching rule is applied.
 - Teams must have write access to the repo to be valid owners.
 - Verify with `gh api repos/{owner}/{repo}/codeowners/errors`.
+- Paths that people or AI agents act on as rules or procedures need a human owner: agent instructions (`AGENTS.md`, `CLAUDE.md`, skills), `docs/adr/`, `docs/runbooks/`, knowledge notes. When a bot or script auto-approves some pull requests, its denylist and CODEOWNERS must name the same paths: change both in one PR, with one self-test case per path. Example: an auto-approver that denies `.github/` but not `docs/adr/` lets a PR rewrite a decision every agent treats as binding with no person looking.
 
 ### Pull request template
 

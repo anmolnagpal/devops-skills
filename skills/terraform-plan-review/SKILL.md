@@ -3,10 +3,10 @@ name: terraform-plan-review
 description: "Review a Terraform plan before applying it: destroys and replacements of data-bearing resources, secrets readable in plan output, out-of-band drift, blast radius, and whether the apply is bound to the plan you actually reviewed. Use when user says 'review my plan', 'is this plan safe to apply', 'check tfplan', 'what will this destroy', 'why is it replacing', 'review before apply', or shares terraform plan output. Complements /clouddrove:terraform and /clouddrove:terraform-wrapper, which review .tf source; this reviews the diff Terraform intends to make."
 safety: read-only
 metadata:
-  version: 0.1.0
+  version: 0.2.0
   author: Anmol Nagpal
   category: devops
-  updated: 2026-07-29
+  updated: 2026-12-22
 frameworks:
   mitre_attack:
     - T1485
@@ -100,7 +100,9 @@ terraform plan, tfplan, plan review, terraform show json, resource_changes, appl
    was reviewed and what runs can differ.
 4. **Drift is information, not noise.** A resource that changed outside Terraform
    means either someone worked around the pipeline or something else manages that
-   resource. Both are worth knowing before you overwrite it.
+   resource. Both are worth knowing before you overwrite it. Only that is drift: a
+   change merged to `main` and not yet applied is pending, not drift. Write "on
+   `main`, not yet applied" for it, never "drift already on `main`".
 5. **Say what is lost, not just what changes.** "Replaces `aws_db_instance.main`"
    is a fact. "Replaces `aws_db_instance.main`, destroying the volume and its
    data, roughly 20 minutes of downtime, no final snapshot configured" is a

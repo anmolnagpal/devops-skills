@@ -25,8 +25,8 @@
       "description": "Write and review Ansible for servers outside Kubernetes: playbooks, roles, inventories, requirements.yml, ansible-lint and Molecule, and the CI job that runs them. Reuses the clouddrove ansible-role-* roles before writing a new one. Use when user says 'write a playbook', 'review this ansible', 'set up this VM with ansible', 'bootstrap k3s on a server', 'is this role idempotent', 'add a molecule test', or when working in *.yml under playbooks/, roles/, inventories/ or an _infra/ansible directory, or with requirements.yml, ansible.cfg or .ansible-lint. For Helm or manifests on a running cluster, use /clouddrove:kubernetes.",
       "safety": "read-only",
       "category": "devops",
-      "version": "0.2.0",
-      "updated": "2026-12-15",
+      "version": "0.3.0",
+      "updated": "2026-12-22",
       "paths": [
         "**/ansible.cfg",
         "**/.ansible-lint",
@@ -48,8 +48,8 @@
       "description": "Application-level security review: dependency manifests for known-vulnerable packages, missing HTTP security headers, permissive CORS configuration. Use when user says 'review my dependencies', 'check for vulnerable packages', 'run a dependency audit', 'audit security headers', 'review CORS config', or when working in package.json/package-lock.json, go.mod/go.sum, requirements.txt/poetry.lock, Gemfile.lock, Cargo.toml/Cargo.lock, pom.xml, or server/app config with CORS or header middleware.",
       "safety": "runs-commands",
       "category": "devops",
-      "version": "0.1.0",
-      "updated": "2026-07-07",
+      "version": "0.2.0",
+      "updated": "2026-12-22",
       "paths": [],
       "allowed_tools": [
         "Glob",
@@ -181,8 +181,8 @@
       "description": "GitHub Actions workflow review, scaffolding, and security hardening. Use when user says 'review my workflow', 'check my actions', 'scaffold a workflow', 'is my CI correct', 'pin actions', 'OIDC to AWS', 'OIDC to Azure', or when working in .github/workflows/*.yml files.",
       "safety": "read-only",
       "category": "devops",
-      "version": "0.7.0",
-      "updated": "2026-12-15",
+      "version": "0.8.0",
+      "updated": "2026-12-22",
       "paths": [
         "**/.github/workflows/*.yml",
         "**/.github/workflows/*.yaml",
@@ -216,8 +216,8 @@
       "description": "GitHub repository operations: PRs, issues, releases, branch protection, CODEOWNERS, Dependabot, and repo settings audits. Use when user says 'review my PR', 'create a release', 'cut a release', 'tag a release', 'set up branch protection', 'add CODEOWNERS', 'audit repo settings', 'is Dependabot configured', or asks about GitHub repo configuration. Repo settings and metadata, not workflow files; /clouddrove:github-actions owns .github/workflows. For GitLab projects use /clouddrove:gitlab-repo.",
       "safety": "runs-commands",
       "category": "devops",
-      "version": "0.7.0",
-      "updated": "2026-11-27",
+      "version": "0.8.0",
+      "updated": "2026-12-22",
       "paths": [
         "**/.github/CODEOWNERS",
         "**/CODEOWNERS",
@@ -336,8 +336,8 @@
       "description": "Argo CD and Flux review and scaffolding: mutable source refs, AppProject wildcard grants, unguarded auto-prune, sync waves and dependency ordering, selfHeal drift enforcement, and per-environment separation. Use when user says 'review my argocd', 'review my Application', 'check my flux config', 'set up gitops', 'why did argo delete my resources', 'app of apps', 'review my Kustomization', or when working in argocd/, flux-system/, AppProject, ApplicationSet, or Flux GitRepository/Kustomization/HelmRelease manifests.",
       "safety": "read-only",
       "category": "devops",
-      "version": "0.1.0",
-      "updated": "2026-07-29",
+      "version": "0.2.0",
+      "updated": "2026-12-22",
       "paths": [
         "**/argocd/**/*.yaml",
         "**/flux-system/**/*.yaml",
@@ -401,8 +401,8 @@
       "description": "Kubernetes and Helm review and scaffolding for EKS, AKS, GKE and DOKS workloads, and for self-managed clusters such as k3s. Use when user says 'review my helm values', 'before I deploy', 'scaffold a new service', 'check values.yaml', or when working in values.yaml, Chart.yaml, or Helm template files.",
       "safety": "read-only",
       "category": "devops",
-      "version": "1.8.0",
-      "updated": "2026-12-17",
+      "version": "1.9.0",
+      "updated": "2026-12-22",
       "paths": [
         "**/values*.yaml",
         "**/Chart.yaml",
@@ -477,8 +477,8 @@
       "description": "Security review requiring judgment about exploitability: injection and input handling, authentication and session management, authorization, secret storage and cryptography, and Agentic AI risks, against OWASP Top 10:2025 and ASVS 5.0. Use when user says 'review for security', 'is this secure', 'review this endpoint for injection', 'check for SQL injection or XSS', 'review auth/authorization', 'how are we storing secrets', 'check how we store secrets in this service', 'is this crypto correct', or when writing cryptography, session management, or AI agent code. Judges reachability and impact in this codebase; /clouddrove:app-security-scan owns the deterministic checks a tool can answer (lockfile CVEs, missing headers, wildcard CORS).",
       "safety": "read-only",
       "category": "devops",
-      "version": "1.4.0",
-      "updated": "2026-07-05",
+      "version": "1.5.0",
+      "updated": "2026-12-22",
       "paths": [],
       "allowed_tools": [
         "Glob",
@@ -618,8 +618,8 @@
       "description": "Review a Terraform plan before applying it: destroys and replacements of data-bearing resources, secrets readable in plan output, out-of-band drift, blast radius, and whether the apply is bound to the plan you actually reviewed. Use when user says 'review my plan', 'is this plan safe to apply', 'check tfplan', 'what will this destroy', 'why is it replacing', 'review before apply', or shares terraform plan output. Complements /clouddrove:terraform and /clouddrove:terraform-wrapper, which review .tf source; this reviews the diff Terraform intends to make.",
       "safety": "read-only",
       "category": "devops",
-      "version": "0.1.0",
-      "updated": "2026-07-29",
+      "version": "0.2.0",
+      "updated": "2026-12-22",
       "paths": [
         "**/tfplan*.json",
         "**/*.tfplan.json"
