@@ -44,7 +44,7 @@ bypass at a time. Check the way a browser parses, and fail closed:
 2. Find every link form: any case (`HTTPS://`), any number of `/` or `\` after the
    scheme, scheme-relative `//host`, and `www.` autolinks.
 3. Read the host as a browser does: drop `user@` userinfo, end the authority at `/`,
-   `?`, `#` or `\`, and reject a host followed by any other character
+   `?`, `#` or `\`, and reject a host containing any character outside `[a-z0-9.-]`
    (`%2e`, `_`, `。`). Language URL parsers differ from browsers here (Python's `urlsplit`
    does not stop at `\`), so test the parser you use against each form.
 4. Fail closed: a scheme or `//` with no readable host goes to a person.

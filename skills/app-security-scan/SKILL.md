@@ -3,7 +3,7 @@ name: app-security-scan
 description: "Application-level security review: dependency manifests for known-vulnerable packages, missing HTTP security headers, permissive CORS configuration. Use when user says 'review my dependencies', 'check for vulnerable packages', 'run a dependency audit', 'audit security headers', 'review CORS config', or when working in package.json/package-lock.json, go.mod/go.sum, requirements.txt/poetry.lock, Gemfile.lock, Cargo.toml/Cargo.lock, pom.xml, or server/app config with CORS or header middleware."
 safety: runs-commands
 metadata:
-  version: 0.2.0
+  version: 0.2.1
   author: Anmol Nagpal
   category: devops
   updated: 2026-12-22
@@ -81,7 +81,8 @@ dependency audit, vulnerable dependency, CVE, SCA, software composition analysis
    security model.
 4. **A scanner allowlist is as narrow as the false positive.** Allow file
    types, not folders: a secret scanner told to skip `^images/` also skips a
-   config file someone drops there later; allow `\.(png|jpe?g|svg)$` instead.
+   config file someone drops there later; allow `\.(png|jpe?g|gif)$` instead
+   (SVG is text and can hold a secret).
    A check that runs only in a local pre-commit hook is not a control until CI
    runs it too; say "local only" wherever the docs list it.
 
