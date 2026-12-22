@@ -59,6 +59,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `ansible`: the ANS-SEC-003 text and its fixture no longer spell out a download piped into
   a shell, which the Paperclip skill import scanner rejects as remote execution even inside
   a rule description. The rule still catches it.
+- Field lesson wording from review: `github-actions` principle 6 allows a read-only OIDC
+  role on pull request jobs and points to CICD-FLOW-005 where the plan has no environment
+  branch policies; `app-security-scan` allowlist example drops SVG (text, can hold a
+  secret); `ansible` principle 7 sets owner and mode only on directories the role creates,
+  checks system directories with `stat` and `assert`, and writes its example as YAML keys;
+  `owasp` link parsing rejects a host with any character outside `[a-z0-9.-]`.
 
 ## [2.4.0] - 2026-12-08
 

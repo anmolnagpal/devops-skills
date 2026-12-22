@@ -193,10 +193,12 @@ performs writes and runs `ansible-lint` and `ansible-playbook --syntax-check`.
    one sets `no_log: true`.
 7. **What root runs, only root can change.** Every `template`, `copy` or `file` task for
    a file that root executes or reads as config (cron script, systemd unit, sudoers
-   drop-in) sets `owner`, `group` and `mode`, and so does its parent directory. A
-   `0755` script in a `0777` directory can be replaced by any local user. Example:
-   `file: path=/opt/backup state=directory owner=root group=root mode=0700` before the
-   `template` of `/opt/backup/run.sh` with `owner: root`, `group: root`, `mode: "0700"`.
+   drop-in) sets `owner`, `group` and `mode`, and so does each parent directory the
+   role creates. For a system directory the role does not own (`/etc/cron.d`), check it
+   with `stat` and `assert` instead of changing it. A `0755` script in a `0777`
+   directory can be replaced by any local user. Example: a `file` task with
+   `path: /opt/backup`, `state: directory`, `owner: root`, `group: root`, `mode: "0700"`
+   before the `template` of `/opt/backup/run.sh` with the same owner, group and mode.
 8. **Agents write, humans and CI run.** An agent never runs a playbook against a real
    host and never holds the SSH key. The first bootstrap of a new host is run once by a
    person from their own machine; after that, changes go through a pull request and an
@@ -430,7 +432,8 @@ dependency audit, vulnerable dependency, CVE, SCA, software composition analysis
    security model.
 4. **A scanner allowlist is as narrow as the false positive.** Allow file
    types, not folders: a secret scanner told to skip `^images/` also skips a
-   config file someone drops there later; allow `\.(png|jpe?g|svg)$` instead.
+   config file someone drops there later; allow `\.(png|jpe?g|gif)$` instead
+   (SVG is text and can hold a secret).
    A check that runs only in a local pre-commit hook is not a control until CI
    runs it too; say "local only" wherever the docs list it.
 
@@ -1613,7 +1616,7 @@ When an input is novel and no specific rule below matches, fall back to these:
 3. **No long-lived cloud keys** — federate to AWS/GCP with OIDC; static keys in secrets are a standing breach.
 4. **Untrusted input is hostile** — never interpolate `github.event.*` into a shell; never check out PR head with elevated permissions. Values read from repo files are input too: check an id against a strict pattern before it goes into an API path or URL.
 5. **Gate what ships.** Production deploys go through a protected `environment` with reviewers. Where the plan cannot have reviewers, say so and use the strongest gate left (CICD-FLOW-005); never describe a gate that does not exist.
-6. **Write keys stay on `main`.** A secret that can write somewhere outside the repo lives in a GitHub Environment limited to `main`, so `workflow_dispatch` from a branch cannot use it. Jobs that validate a pull request get no secrets.
+6. **Write keys stay on `main`.** A secret that can write somewhere outside the repo lives in a GitHub Environment limited to `main` (where the plan supports it, else see CICD-FLOW-005), so `workflow_dispatch` from a branch cannot use it. Jobs that validate a pull request get no write secrets; a read-only OIDC role is fine.
 7. **A check that cannot fail is not a check.** A workflow that validates files runs on `pull_request` and fails on errors; one that runs only after merge, or turns green when its secret is missing, never stops a bad file. Example: a sync job that skips when `SYNC_KEY` is unset needs a PR job that validates the same files with no secret.
 8. **Reruns finish the work.** A job with side effects writes its done marker last, or checks each step on a rerun of the same commit, so a failed run can be fixed by running it again (and never resubmits what a person rejected).
 
