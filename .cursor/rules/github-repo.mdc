@@ -232,6 +232,7 @@ Notes:
 - Most specific rule wins; last matching rule is applied.
 - Teams must have write access to the repo to be valid owners.
 - Verify with `gh api repos/{owner}/{repo}/codeowners/errors`.
+- Paths that people or AI agents act on as rules or procedures need a human owner: agent instructions (`AGENTS.md`, `CLAUDE.md`, skills), `docs/adr/`, `docs/runbooks/`, knowledge notes. When a bot or script auto-approves some pull requests, its denylist and CODEOWNERS must name the same paths: change both in one PR, with one self-test case per path. Example: an auto-approver that denies `.github/` but not `docs/adr/` lets a PR rewrite a decision every agent treats as binding with no person looking.
 
 ### Pull request template
 

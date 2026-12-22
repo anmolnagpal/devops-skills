@@ -40,6 +40,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the missing approval as a risk) and CICD-PERM-005 (cluster deploy with an admin
   kubeconfig instead of a namespace-scoped deployer ServiceAccount). A bad and a clean
   fixture.
+- Field lessons, as principles and reference notes (no new rule IDs):
+  `github-actions` exact versions for tools fetched at run time, ids from repo files
+  validated before an API path, write keys in an environment limited to `main`, checks
+  that run on `pull_request` and cannot pass without their secret, reruns that finish
+  the work, and `cancel-in-progress` only for cheap runs that re-read state;
+  `kubernetes` deleting a chart leaves its release and secrets running;
+  `gitops` one `SecretStore` per namespace is a boundary only with its own credentials;
+  `owasp` secrets passed to a subprocess through `env`, and URL host allowlists checked
+  the way a browser parses; `app-security-scan` scanner allowlists by file type, and
+  local-only hooks named as such; `github-repo` CODEOWNERS and auto-approve denylists
+  cover agent instructions, ADRs and runbooks together; `ansible` owner, group and mode
+  on root-run files and their directories; `terraform-plan-review` drift versus a change
+  merged and not yet applied.
 
 ### Fixed
 

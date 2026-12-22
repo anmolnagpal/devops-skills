@@ -76,7 +76,9 @@ terraform plan, tfplan, plan review, terraform show json, resource_changes, appl
    was reviewed and what runs can differ.
 4. **Drift is information, not noise.** A resource that changed outside Terraform
    means either someone worked around the pipeline or something else manages that
-   resource. Both are worth knowing before you overwrite it.
+   resource. Both are worth knowing before you overwrite it. Only that is drift: a
+   change merged to `main` and not yet applied is pending, not drift. Write "on
+   `main`, not yet applied" for it, never "drift already on `main`".
 5. **Say what is lost, not just what changes.** "Replaces `aws_db_instance.main`"
    is a fact. "Replaces `aws_db_instance.main`, destroying the volume and its
    data, roughly 20 minutes of downtime, no final snapshot configured" is a
