@@ -3,7 +3,7 @@ name: github-actions
 description: "GitHub Actions workflow review, scaffolding, and security hardening. Use when user says 'review my workflow', 'check my actions', 'scaffold a workflow', 'is my CI correct', 'pin actions', 'OIDC to AWS', 'OIDC to Azure', or when working in .github/workflows/*.yml files."
 safety: read-only
 metadata:
-  version: 0.8.0
+  version: 0.8.1
   author: Anmol Nagpal
   category: devops
   updated: 2026-12-22
@@ -74,7 +74,7 @@ When an input is novel and no specific rule below matches, fall back to these:
 3. **No long-lived cloud keys** — federate to AWS/GCP with OIDC; static keys in secrets are a standing breach.
 4. **Untrusted input is hostile** — never interpolate `github.event.*` into a shell; never check out PR head with elevated permissions. Values read from repo files are input too: check an id against a strict pattern before it goes into an API path or URL.
 5. **Gate what ships.** Production deploys go through a protected `environment` with reviewers. Where the plan cannot have reviewers, say so and use the strongest gate left (CICD-FLOW-005); never describe a gate that does not exist.
-6. **Write keys stay on `main`.** A secret that can write somewhere outside the repo lives in a GitHub Environment limited to `main`, so `workflow_dispatch` from a branch cannot use it. Jobs that validate a pull request get no secrets.
+6. **Write keys stay on `main`.** A secret that can write somewhere outside the repo lives in a GitHub Environment limited to `main` (where the plan supports it, else see CICD-FLOW-005), so `workflow_dispatch` from a branch cannot use it. Jobs that validate a pull request get no write secrets; a read-only OIDC role is fine.
 7. **A check that cannot fail is not a check.** A workflow that validates files runs on `pull_request` and fails on errors; one that runs only after merge, or turns green when its secret is missing, never stops a bad file. Example: a sync job that skips when `SYNC_KEY` is unset needs a PR job that validates the same files with no secret.
 8. **Reruns finish the work.** A job with side effects writes its done marker last, or checks each step on a rerun of the same commit, so a failed run can be fixed by running it again (and never resubmits what a person rejected).
 

@@ -3,7 +3,7 @@ name: ansible
 description: "Write and review Ansible for servers outside Kubernetes: playbooks, roles, inventories, requirements.yml, ansible-lint and Molecule, and the CI job that runs them. Reuses the clouddrove ansible-role-* roles before writing a new one. Use when user says 'write a playbook', 'review this ansible', 'set up this VM with ansible', 'bootstrap k3s on a server', 'is this role idempotent', 'add a molecule test', or when working in *.yml under playbooks/, roles/, inventories/ or an _infra/ansible directory, or with requirements.yml, ansible.cfg or .ansible-lint. For Helm or manifests on a running cluster, use /clouddrove:kubernetes."
 safety: read-only
 metadata:
-  version: 0.3.0
+  version: 0.3.1
   author: Anmol Nagpal
   category: devops
   updated: 2026-12-22
@@ -82,10 +82,12 @@ performs writes and runs `ansible-lint` and `ansible-playbook --syntax-check`.
    one sets `no_log: true`.
 7. **What root runs, only root can change.** Every `template`, `copy` or `file` task for
    a file that root executes or reads as config (cron script, systemd unit, sudoers
-   drop-in) sets `owner`, `group` and `mode`, and so does its parent directory. A
-   `0755` script in a `0777` directory can be replaced by any local user. Example:
-   `file: path=/opt/backup state=directory owner=root group=root mode=0700` before the
-   `template` of `/opt/backup/run.sh` with `owner: root`, `group: root`, `mode: "0700"`.
+   drop-in) sets `owner`, `group` and `mode`, and so does each parent directory the
+   role creates. For a system directory the role does not own (`/etc/cron.d`), check it
+   with `stat` and `assert` instead of changing it. A `0755` script in a `0777`
+   directory can be replaced by any local user. Example: a `file` task with
+   `path: /opt/backup`, `state: directory`, `owner: root`, `group: root`, `mode: "0700"`
+   before the `template` of `/opt/backup/run.sh` with the same owner, group and mode.
 8. **Agents write, humans and CI run.** An agent never runs a playbook against a real
    host and never holds the SSH key. The first bootstrap of a new host is run once by a
    person from their own machine; after that, changes go through a pull request and an
