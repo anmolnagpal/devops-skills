@@ -212,6 +212,10 @@ Summary: X blocking issue(s), Y advisory issue(s).
 
 Add an interactive block to `scripts/mcp.sh` using the `_ask` and `_mcp_installed` helpers already defined there. The block should call `claude mcp add-json` to register the server.
 
+## Claude directory edition
+
+Anthropic's plugin directory follows the `claude-directory` branch, not `main`. After each release, run `python3 scripts/build-directory-edition.py <empty folder>` and commit the result to that branch. Never edit the branch by hand. The build fails if the text goes over the directory's 500 KiB limit.
+
 ## Plugins
 
 All plugins are in `config/plugins.txt`, installed by `install.sh`. Two line formats:
