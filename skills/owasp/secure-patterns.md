@@ -14,10 +14,10 @@ cursor.execute("SELECT * FROM users WHERE id = %s", (user_id,))
 ## Command Injection Prevention
 ```python
 # UNSAFE
-os.system(f"convert {filename} output.png")
+os.system(f"convert {filename} output.pdf")
 
 # SAFE
-subprocess.run(["convert", filename, "output.png"], shell=False)
+subprocess.run(["convert", filename, "output.pdf"], shell=False)
 ```
 
 ## Secrets Passed to a Subprocess
