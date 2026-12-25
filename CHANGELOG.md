@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `clawhub/`: source files for the 29 skills published on ClawHub, moved from
   `anmolnagpal/cloud-skills`. They are not part of the plugin.
+- `.codex-plugin/plugin.json`, so Codex can install this repo as a plugin.
 
 ### Changed
 

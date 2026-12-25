@@ -71,6 +71,7 @@ Edit `skills/<name>/SKILL.md` → run `bash scripts/generate.sh` → commit `.cu
 
 ```
 .claude-plugin/  ← plugin.json (devops-skills plugin) + marketplace.json (this repo = its own marketplace)
+.codex-plugin/   ← plugin.json for Codex (same name and version as .claude-plugin)
 skills/          ← Canonical skill sources, one dir per skill (edit here)
   <name>/SKILL.md   ← the skill body
   <name>/evals/     ← static eval fixtures + validate.sh (review skills)

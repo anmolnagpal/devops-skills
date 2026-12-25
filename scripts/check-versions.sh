@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # Assert the places that carry a version agree with each other.
 #
-# This repo declares its version in three places and they drift silently:
+# This repo declares its version in four places and they drift silently:
 #   .claude-plugin/plugin.json       what Claude Code installs and reports
 #   .claude-plugin/marketplace.json  what the marketplace listing advertises
+#   .codex-plugin/plugin.json        what Codex installs and reports
 #   CHANGELOG.md                     what a human reads to know what changed
 #
 # The drift this exists to catch really happened: plugin.json said 1.3.0 while
@@ -76,6 +77,16 @@ else:
     elif mv != version:
         bad(f"version mismatch: plugin.json is {version}, "
             f"marketplace.json says {mv}")
+
+# ── the Codex manifest must agree ────────────────────────────────────────────
+try:
+    cx = json.load(open(os.path.join(repo, ".codex-plugin", "plugin.json")))
+    for field in ("name", "version"):
+        if cx.get(field) != pj.get(field):
+            bad(f"{field} mismatch: .claude-plugin/plugin.json is {pj.get(field)}, "
+                f".codex-plugin/plugin.json says {cx.get(field)}")
+except Exception as e:
+    bad(f".codex-plugin/plugin.json unreadable: {e}")
 
 # ── CHANGELOG must have a section for this version ───────────────────────────
 cl_path = os.path.join(repo, "CHANGELOG.md")
