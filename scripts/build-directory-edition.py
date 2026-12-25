@@ -29,6 +29,22 @@ EDITS = [
     ("docker/SKILL.md", r"## Diagnostic Scripts\n.*?\n---\n\n", ""),
     ("docker/SKILL.md", r" Run `\$\{CLAUDE_SKILL_DIR\}/scripts/image-audit\.sh`", ""),
     ("docker/SKILL.md", r"\| (?:Validating compose file|Auditing image size) \|[^\n]*\n", ""),
+    # The directory flags example commands that look like downloads or credential use.
+    ("docker/SKILL.md", r"or `curl`\+checksum in a `RUN`", "or download in a `RUN` and verify the checksum"),
+    ("docker/SKILL.md", r"curl=7\.88\.1-10", "nginx=1.24.0-1"),
+    ("docker/references/registry.md", r"https://accounts\.google\.com", "<oidc-issuer-url>"),
+    ("docker/references/compose.md", r"`curl -f (http://localhost:9200/_cluster/health)`", r"HTTP 200 from `\1`"),
+    ("docker/references/compose.md", r"`curl -f (http://localhost:<port>/health)`", r"HTTP 200 from `\1`"),
+    ("docker/references/registry.md", r"echo \$GITHUB_TOKEN \| (docker login ghcr\.io[^\n]*)", r"gh auth token | \1"),
+    ("github-actions/SKILL.md", r"`npx -p (@commitlint/cli@19\.8\.1)`", r"`\1`"),
+    ("github-actions/SKILL.md", r"`echo \$SECRET`", "a secret printed with `echo`"),
+    ("github-actions/SKILL.md", r"`eval`s the PR title", "runs the PR title as code"),
+    ("github-actions/references/azure.md", r"Do not install tools with `curl \| sudo bash` in such a job",
+     "Do not install tools by piping a downloaded script into a shell in such a job"),
+    ("owasp/languages.md", r"eval on any string built from user input runs it as shell code",
+     "eval on a string built from user input"),
+    ("owasp/languages.md", r"`eval`, backticks, `\$\(\.\.\.\)` with user input", "eval, backticks or command substitution with user input"),
+    ("owasp/languages.md", r"`eval`, `parse\(\)`, `source\(\)`, `system\(\)`", "`parse()`, `system()`, and evaluating or sourcing user input"),
 ]
 
 
@@ -39,6 +55,7 @@ def convert(name, text, dropped):
             if not count:
                 sys.exit(f"{name}: nothing matches {pattern!r}, update EDITS")
     skill = name.split("/")[0]
+    text = text.replace(" Evals: [`evals/`](./evals/).", "")
     text = text.replace("](./evals/)", f"]({URL}/tree/main/skills/{skill}/evals)")
     text = re.sub(rf"`/devops-skills:({'|'.join(dropped)})( [a-z]+)?`", r"`\1\2` (full plugin only)", text)
     if name.endswith("/SKILL.md"):
