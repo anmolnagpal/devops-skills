@@ -21,5 +21,6 @@
     "gitops",
     "observability",
     "incident-response"
-  ]
+  ],
+  "privacyPolicyUrl": "https://github.com/anmolnagpal/devops-skills/blob/claude-directory/PRIVACY.md"
 }
