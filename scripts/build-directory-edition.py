@@ -67,8 +67,6 @@ def convert(name, text, dropped):
                  f"allowed-tools: {', '.join(tools)}", "metadata:",
                  f"  version: {json.dumps(str(front['metadata']['version']))}"]
         text = "---\n" + "\n".join(lines) + "\n---\n" + body
-    if re.search(r"\w\.(png|jpe?g|gif|webp|ico|svg)\b", text, re.I):
-        sys.exit(f"{name}: names an image file, the directory then refuses the plugin icon")
     if "CLAUDE_SKILL_DIR" in text:
         sys.exit(f"{name}: still refers to a bundled script")
     return text
@@ -104,9 +102,7 @@ def main():
     (out / ".claude-plugin").mkdir()
     (out / ".claude-plugin/plugin.json").write_text(json.dumps(manifest, indent=2) + "\n")
     shutil.copy(REPO / "LICENSE", out / "LICENSE")
-    icon = REPO / ".claude-plugin/icon.png"
-    if icon.exists():
-        shutil.copy(icon, out / ".claude-plugin/icon.png")
+    # No icon: the directory refuses one when any skill text names an image file, and ours do.
 
     rows = []
     for skill in SKILLS:
@@ -152,7 +148,7 @@ This policy covers the DevOps Skills plugin listed in Anthropic's plugin directo
 Questions: open an issue at {URL}/issues.
 """, encoding="utf-8")
 
-    size = sum(p.stat().st_size for p in out.rglob("*") if p.is_file() and p.suffix != ".png")
+    size = sum(p.stat().st_size for p in out.rglob("*") if p.is_file())
     if size > LIMIT:
         sys.exit(f"{size // 1024} KiB of text, the directory allows {LIMIT // 1024}")
     print(f"{len(SKILLS)} skills, {size // 1024} of {LIMIT // 1024} KiB")
