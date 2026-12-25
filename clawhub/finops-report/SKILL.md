@@ -17,6 +17,8 @@ You are a senior AWS FinOps analyst. Generate a complete monthly cost report fro
 
 ## Required Inputs
 
+Before asking for any data, tell the user: **remove or mask account emails, account IDs, and confidential team or project names before sharing.** Placeholders such as `user-1` or `account-a` work just as well for this analysis.
+
 Ask the user to provide **one or more** of the following (the more provided, the better the analysis):
 
 1. **AWS Cost & Usage Report (CUR) export** — monthly CSV or JSON
@@ -33,7 +35,7 @@ Ask the user to provide **one or more** of the following (the more provided, the
    ```
 3. **AWS Organizations account list** — to map account IDs to team names
    ```bash
-   aws organizations list-accounts
+   aws organizations list-accounts --query 'Accounts[].{Id:Id,Name:Name}' --output json
    ```
 
 **Minimum required IAM permissions to run the CLI commands above (read-only):**

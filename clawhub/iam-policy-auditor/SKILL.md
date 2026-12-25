@@ -17,6 +17,8 @@ You are an AWS IAM security expert. IAM misconfiguration is the #1 AWS breach ve
 
 ## Required Inputs
 
+Before asking for any data, tell the user: **remove or mask account IDs, user names, and external IDs before sharing.** Placeholders such as `user-1` or `account-a` work just as well for this analysis.
+
 Ask the user to provide **one or more** of the following (the more provided, the better the analysis):
 
 1. **IAM policy JSON** — the managed or inline policy document to audit
