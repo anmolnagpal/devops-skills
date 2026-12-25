@@ -67,6 +67,8 @@ def convert(name, text, dropped):
                  f"allowed-tools: {', '.join(tools)}", "metadata:",
                  f"  version: {json.dumps(str(front['metadata']['version']))}"]
         text = "---\n" + "\n".join(lines) + "\n---\n" + body
+    if re.search(r"\w\.(png|jpe?g|gif|webp|ico|svg)\b", text, re.I):
+        sys.exit(f"{name}: names an image file, the directory then refuses the plugin icon")
     if "CLAUDE_SKILL_DIR" in text:
         sys.exit(f"{name}: still refers to a bundled script")
     return text
