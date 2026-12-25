@@ -163,6 +163,10 @@ Also planned: cloud security posture checks drawn from the [backlog specs](_docs
 
 Six team plugins (HashiCorp Terraform generation, claude-mem, superpowers, caveman, engineering-workflow-skills) and five MCP servers (live Kubernetes, EKS ops, AWS Cost Explorer, Jira/Confluence, Outline). Both installed by the `--all` one-liner. [Details →](_docs/ARCHITECTURE.md#plugins)
 
+## Changing many Terraform repos at once
+
+[terraform-ai-skills](https://github.com/anmolnagpal/terraform-ai-skills) raises provider versions and publishes releases across a whole set of module repos: a dry run first, then one pull request per repo.
+
 ## Docs
 
 | You are | Read |
