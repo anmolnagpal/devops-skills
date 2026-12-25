@@ -1614,11 +1614,12 @@ When an input is novel and no specific rule below matches, fall back to these:
 1. **Least privilege by default** — start every workflow at `permissions: contents: read`; escalate per-job to only what's needed.
 2. **Immutable supply chain** — pin actions to a 40-char SHA, never a mutable tag. Tools a step fetches at run time get an exact version too (`npx -p @commitlint/cli@19.8.1`, not `@19`), the same one in CI, local hooks and task runners, bumped together.
 3. **No long-lived cloud keys** — federate to AWS/GCP with OIDC; static keys in secrets are a standing breach.
-4. **Untrusted input is hostile** — never interpolate `github.event.*` into a shell; never check out PR head with elevated permissions. Values read from repo files are input too: check an id against a strict pattern before it goes into an API path or URL.
+4. **Untrusted input is hostile** — never interpolate `github.event.*` into a shell; never check out PR head with elevated permissions. Values read from repo files or API responses are input too: check an id against a strict pattern before it goes into an API path or URL, and keep a test case for a crafted one (`id_1/../../other`, `id_1&x=y`).
 5. **Gate what ships.** Production deploys go through a protected `environment` with reviewers. Where the plan cannot have reviewers, say so and use the strongest gate left (CICD-FLOW-005); never describe a gate that does not exist.
 6. **Write keys stay on `main`.** A secret that can write somewhere outside the repo lives in a GitHub Environment limited to `main` (where the plan supports it, else see CICD-FLOW-005), so `workflow_dispatch` from a branch cannot use it. Jobs that validate a pull request get no write secrets; a read-only OIDC role is fine.
 7. **A check that cannot fail is not a check.** A workflow that validates files runs on `pull_request` and fails on errors; one that runs only after merge, or turns green when its secret is missing, never stops a bad file. Example: a sync job that skips when `SYNC_KEY` is unset needs a PR job that validates the same files with no secret.
 8. **Reruns finish the work.** A job with side effects writes its done marker last, or checks each step on a rerun of the same commit, so a failed run can be fixed by running it again (and never resubmits what a person rejected).
+9. **Lists say why.** When you remove a trigger, remove what only it used: concurrency keys, `if:` guards and docs (a leftover `github.event.issue.number` suggests the event still arrives). A workflow, path or event left out of a list on purpose gets a comment with the reason, or a later edit adds it back.
 
 ---
 
@@ -1731,7 +1732,7 @@ Summary: X blocking issue(s), Y advisory issue(s).
 
 ### Advisory issues
 
-1. **CICD-OPS-001** Concurrency missing — `concurrency: { group: ${{ github.workflow }}-${{ github.ref }}, cancel-in-progress: true }` to prevent overlapping runs. Set `cancel-in-progress: true` only for runs that are cheap and re-read their state (lint, plan, PR checks); runs with side effects or a cost (apply, deploy, a paid API or model call) queue with `cancel-in-progress: false`, because a cancel can leave half the work done and the next run pays again. Check each workflow before sharing one concurrency block across several.
+1. **CICD-OPS-001** Concurrency missing — `concurrency: { group: ${{ github.workflow }}-${{ github.ref }}, cancel-in-progress: true }` to prevent overlapping runs. Set `cancel-in-progress: true` only for runs that are cheap and re-read their state (lint, plan, PR checks); runs with side effects or a cost (apply, deploy, a paid API or model call) queue with `cancel-in-progress: false`, because a cancel can leave half the work done and the next run pays again. Check each workflow before sharing one concurrency block across several. Workflow-level `concurrency` applies before any job `if:`, so a run whose jobs all skip still joins the group and can cancel a real run; when jobs skip by event or actor, put `concurrency` on the jobs. Runs in different groups (`pr-1-2` and `pr-1`) run at once: a step that reads state and then writes (approve, comment, tag) must stay safe when two runs read before either writes, and a comment that calls an overlap safe names that worst case.
 2. **CICD-OPS-002** No `timeout-minutes` on jobs → add 10–30 min default.
 3. **CICD-OPS-003** Caching missing for known tool installs (Terraform, npm, pip, Go modules) → use `actions/cache` or tool-specific cache actions.
 4. **CICD-OPS-004** Matrix without `fail-fast: false` for independent OS/version combinations.
@@ -2219,7 +2220,14 @@ Notes:
 - Most specific rule wins; last matching rule is applied.
 - Teams must have write access to the repo to be valid owners.
 - Verify with `gh api repos/{owner}/{repo}/codeowners/errors`.
-- Paths that people or AI agents act on as rules or procedures need a human owner: agent instructions (`AGENTS.md`, `CLAUDE.md`, skills), `docs/adr/`, `docs/runbooks/`, knowledge notes. When a bot or script auto-approves some pull requests, its denylist and CODEOWNERS must name the same paths: change both in one PR, with one self-test case per path. Example: an auto-approver that denies `.github/` but not `docs/adr/` lets a PR rewrite a decision every agent treats as binding with no person looking.
+- Paths that people or AI agents act on as rules or procedures need a human owner: agent instructions (`AGENTS.md`, `CLAUDE.md`, skills), `docs/adr/`, `docs/runbooks/`, knowledge notes.
+- When a bot or script approves some pull requests so that no person has to:
+  - It passes a short allowlist of paths, never "everything minus a denylist": a denylist misses the next file that matters. Example: `*.md` minus a denylist also passes `CLAUDE.local.md` and a module README that a plan workflow reads.
+  - It matches paths the way CODEOWNERS does, with a test for it. In `fnmatch` and many glob libraries `*` crosses `/`; in CODEOWNERS it does not.
+  - Compare the allowlist and CODEOWNERS both ways on every tracked file: an allowed path needs no owner review, and a file the approver refuses keeps an owner, also inside an allowed folder. Change both in one PR, with one self-test case per path.
+  - Change records (worklogs, changelog fragments, audit evidence) pass only when the PR adds them. Read each file's `status` from the API, refuse `modified`, `removed` and `renamed`, and test each status; otherwise a reviewed record can be rewritten with no person approving.
+  - It trusts only a signal the PR author cannot write: a review state, check run or commit status from an identity the author does not share. A comment is not one: anyone with write access can edit or delete other people's comments, and agents often share one login. Test a forged, an edited and a deleted verdict, and fail closed while that identity is not set.
+  - Adding or changing an approver changes change control: update the change-management policy and evidence docs in the same PR, and record the decision in an ADR.
 
 ### Pull request template
 

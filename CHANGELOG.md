@@ -11,6 +11,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `clawhub/`: source files for the 29 skills published on ClawHub, moved from
   `anmolnagpal/cloud-skills`. They are not part of the plugin.
 
+### Changed
+
+- Field lessons, as principles and notes (no new rule IDs): `github-repo` auto-approvers
+  pass a short path allowlist (no longer a denylist), match paths the way CODEOWNERS
+  does, are compared with CODEOWNERS both ways, pass change records only when added,
+  trust only a signal the PR author cannot write, and update change-control docs with an
+  ADR; `github-actions` ids from API responses are validated too, principle 9 removes a
+  trigger's leftovers and comments any item left out of a list on purpose, and
+  CICD-OPS-001 puts `concurrency` on jobs that skip by event and names the worst case of
+  runs in different groups.
+
 ## [3.0.0] - 2026-12-25
 
 Upgrade notes: the plugin is now called `devops-skills`. Run

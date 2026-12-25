@@ -181,8 +181,8 @@
       "description": "GitHub Actions workflow review, scaffolding, and security hardening. Use when user says 'review my workflow', 'check my actions', 'scaffold a workflow', 'is my CI correct', 'pin actions', 'OIDC to AWS', 'OIDC to Azure', or when working in .github/workflows/*.yml files.",
       "safety": "read-only",
       "category": "devops",
-      "version": "0.8.1",
-      "updated": "2026-12-22",
+      "version": "0.9.0",
+      "updated": "2026-12-25",
       "paths": [
         "**/.github/workflows/*.yml",
         "**/.github/workflows/*.yaml",
@@ -216,8 +216,8 @@
       "description": "GitHub repository operations: PRs, issues, releases, branch protection, CODEOWNERS, Dependabot, and repo settings audits. Use when user says 'review my PR', 'create a release', 'cut a release', 'tag a release', 'set up branch protection', 'add CODEOWNERS', 'audit repo settings', 'is Dependabot configured', or asks about GitHub repo configuration. Repo settings and metadata, not workflow files; /devops-skills:github-actions owns .github/workflows. For GitLab projects use /devops-skills:gitlab-repo.",
       "safety": "runs-commands",
       "category": "devops",
-      "version": "0.8.0",
-      "updated": "2026-12-22",
+      "version": "0.9.0",
+      "updated": "2026-12-25",
       "paths": [
         "**/.github/CODEOWNERS",
         "**/CODEOWNERS",
