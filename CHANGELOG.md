@@ -6,6 +6,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `clawhub/`: source files for the 29 skills published on ClawHub, moved from
+  `anmolnagpal/cloud-skills`. They are not part of the plugin.
+
 ## [3.0.0] - 2026-12-25
 
 Upgrade notes: the plugin is now called `devops-skills`. Run

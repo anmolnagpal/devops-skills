@@ -82,6 +82,7 @@ AGENTS.md        ← Generated Codex skill doc (do not hand-edit)
 index.json       ← Generated machine-readable skill catalog (do not hand-edit)
 FRAMEWORKS.md    ← Generated MITRE ATT&CK / NIST CSF 2.0 / D3FEND coverage doc (do not hand-edit)
 agents/          ← Reserved for Claude agents (currently empty)
+clawhub/         ← Source files for the ClawHub listings (separate from the plugin, not generated)
 scripts/         ← bootstrap, install (dispatcher), install-{claude,cursor,codex}, generate, generate-index, mcp, set-aws-profile
 config/          ← plugins.txt, marketplaces.txt (external team plugins, not devops-skills)
 templates/       ← CLAUDE.md template to copy into project repos
