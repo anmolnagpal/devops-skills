@@ -2,7 +2,7 @@
   "name": "devops-skills",
   "displayName": "DevOps Skills",
   "description": "Review Terraform, Kubernetes, Docker, CI/CD, GitOps and application security. Findings carry stable rule IDs and are split into blocking and advisory.",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "author": {
     "name": "Anmol Nagpal",
     "url": "https://github.com/anmolnagpal"
