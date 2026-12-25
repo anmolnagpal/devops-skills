@@ -1,0 +1,43 @@
+{
+  "name": "devops-skills",
+  "version": "3.0.0",
+  "description": "DevOps review skills for Terraform, Kubernetes, Docker, CI/CD, GitOps, security, cloud cost, observability and incidents.",
+  "author": {
+    "name": "Anmol Nagpal",
+    "url": "https://github.com/anmolnagpal"
+  },
+  "homepage": "https://github.com/anmolnagpal/devops-skills",
+  "repository": "https://github.com/anmolnagpal/devops-skills",
+  "license": "MIT",
+  "keywords": [
+    "devops",
+    "terraform",
+    "kubernetes",
+    "docker",
+    "finops",
+    "security",
+    "ci-cd",
+    "aws",
+    "gitops",
+    "observability",
+    "incident-response"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "DevOps Skills",
+    "shortDescription": "Review Terraform, Kubernetes, Docker and CI/CD",
+    "longDescription": "21 skills that review infrastructure code and pipelines. Findings carry stable rule IDs and are split into blocking and advisory, so the same issue is reported the same way each time.",
+    "developerName": "Anmol Nagpal",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/anmolnagpal/devops-skills",
+    "defaultPrompt": [
+      "Review this Terraform plan before I apply it.",
+      "Check these Kubernetes manifests for security problems.",
+      "Review my GitHub Actions workflows."
+    ]
+  }
+}
