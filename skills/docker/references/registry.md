@@ -95,7 +95,7 @@ docker push <region>-docker.pkg.dev/<project-id>/<repo>/myapp:1.2.3
 
 ```bash
 # Authenticate with GitHub token
-docker login ghcr.io -u <username> --password-stdin < token.txt
+gh auth token | docker login ghcr.io -u <username> --password-stdin
 
 # Tag and push
 docker tag myapp:1.2.3 ghcr.io/<owner>/myapp:1.2.3
@@ -325,7 +325,7 @@ cosign verify --key cosign.pub myregistry.com/myapp:1.2.3
 # Keyless verification
 cosign verify \
   --certificate-identity=user@example.com \
-  --certificate-oidc-issuer=https://accounts.google.com \
+  --certificate-oidc-issuer=<oidc-issuer-url> \
   myregistry.com/myapp:1.2.3
 ```
 

@@ -123,7 +123,7 @@ listed under the table.
 | **CICD-DOCK-005** | ADVISORY | `apt-get`/`apk` without `--no-install-recommends` (extra surface) | Add `--no-install-recommends` |
 | **CICD-DOCK-006** | ADVISORY | Shell-form `CMD`/`ENTRYPOINT` (signals don't reach the process) | Use exec form: `CMD ["bin","arg"]` |
 | **CICD-DOCK-007** | ADVISORY | `ADD` used where `COPY` suffices | Use `COPY` unless tar-extract/URL is intended |
-| **CICD-DOCK-008** | ADVISORY | OS packages installed unpinned | Pin versions (`curl=7.88.1-10`) for reproducibility |
+| **CICD-DOCK-008** | ADVISORY | OS packages installed unpinned | Pin versions (`nginx=1.24.0-1`) for reproducibility |
 | **CICD-DOCK-009** | ADVISORY | Layer order invalidates cache (code copied before deps installed) | Copy manifest + install deps before `COPY . .` |
 | **CICD-DOCK-003** | ADVISORY | Single-stage build ships compilers/dev deps | Use multi-stage; copy only artifacts to runtime |
 | **CICD-DOCK-010** | ADVISORY | Heavy base image where slim/alpine/distroless fits | Switch base; verify libc/deps |
@@ -213,7 +213,7 @@ Follow these rules in order of importance:
 
 10. **Add HEALTHCHECK** — Define health endpoints so orchestrators can detect unhealthy containers.
 
-11. **Pin package versions** — Use `apt-get install curl=7.88.1-10` and lock files for reproducible builds.
+11. **Pin package versions** — Use `apt-get install nginx=1.24.0-1` and lock files for reproducible builds.
 
 12. **Don't store secrets in images** — Use BuildKit `--mount=type=secret` for build-time secrets. Never use `ARG` or `ENV` for secrets.
 

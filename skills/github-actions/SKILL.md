@@ -110,7 +110,7 @@ it.
 5. `CICD-FLOW-002` on a repository where CICD-FLOW-005 applies. Required reviewers cannot be added there, so report CICD-FLOW-005 (or, when the deploy already meets it, the risk line described under it) instead of recommending reviewers.
 
 Exception: if the "label-only" workflow's `actions/github-script` step actually
-executes untrusted PR content (e.g. `eval`s the PR title), or the private repo grants
+executes untrusted PR content (e.g. runs the PR title as code), or the private repo grants
 write access to external collaborators, the exclusion doesn't apply.
 
 ---

@@ -185,7 +185,7 @@ rm "$user_file"
 # UNSAFE: eval on a string built from user input
 # SAFE: Never eval user input
 ```
-**Watch for:** Unquoted variables, `eval`, backticks, `$(...)` with user input, missing `set -euo pipefail`
+**Watch for:** Unquoted variables, eval, backticks or command substitution with user input, missing `set -euo pipefail`
 
 ---
 
@@ -206,7 +206,7 @@ rm "$user_file"
 | Language | Top Risk | Watch For |
 |----------|----------|-----------|
 | Scala | XXE, serialization | XML parsing, `Serializable`, Java interop |
-| R | Code injection | `eval`, `parse()`, `source()`, `system()` |
+| R | Code injection | `parse()`, `system()`, and evaluating or sourcing user input |
 | Perl | Regex DoS, open() injection | Two-arg `open()`, backticks, `eval` |
 | Lua | Sandbox escape | `loadstring`, `os.execute`, `io` library |
 | Elixir | Atom exhaustion | `String.to_atom`, `Code.eval_string` |
