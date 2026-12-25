@@ -86,7 +86,7 @@ renumber a shipped rule; deprecate and add.
 **Suppression:** accept a known risk with `# log-skill:ignore <RULE-ID> -- <reason>`
 on the line above (reason mandatory). **Confidence gate:** report only findings
 you are >80% sure are real; quote the exact offending line/value — if you can't
-quote it, don't report it. Evals: [`evals/`](https://github.com/anmolnagpal/devops-skills/tree/main/skills/security-logging/evals).
+quote it, don't report it.
 
 ## False-positive exclusions
 

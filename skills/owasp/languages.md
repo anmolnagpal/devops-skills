@@ -182,7 +182,7 @@ rm $user_file
 # SAFE: Always quote
 rm "$user_file"
 
-# UNSAFE: eval on any string built from user input runs it as shell code
+# UNSAFE: eval on a string built from user input
 # SAFE: Never eval user input
 ```
 **Watch for:** Unquoted variables, `eval`, backticks, `$(...)` with user input, missing `set -euo pipefail`

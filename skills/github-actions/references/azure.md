@@ -64,5 +64,5 @@ the plan as an artifact and apply that file).
 
 `azure/login`, `hashicorp/setup-terraform`, scanners and any reusable workflow called with
 `uses:` must be pinned to a full commit SHA. `@master` or `@main` in a job that holds Azure
-credentials is a blocking finding. Do not install tools with `curl | sudo bash` in such a job;
+credentials is a blocking finding. Do not install tools by piping a downloaded script into a shell in such a job;
 bake them into the runner image or use a pinned setup action.

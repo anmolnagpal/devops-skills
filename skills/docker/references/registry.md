@@ -95,7 +95,7 @@ docker push <region>-docker.pkg.dev/<project-id>/<repo>/myapp:1.2.3
 
 ```bash
 # Authenticate with GitHub token
-echo $GITHUB_TOKEN | docker login ghcr.io -u <username> --password-stdin
+docker login ghcr.io -u <username> --password-stdin < token.txt
 
 # Tag and push
 docker tag myapp:1.2.3 ghcr.io/<owner>/myapp:1.2.3

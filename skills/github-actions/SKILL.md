@@ -46,7 +46,7 @@ github, actions, workflow, workflows, ci, cd, gha, github-actions, oidc, openid,
 When an input is novel and no specific rule below matches, fall back to these:
 
 1. **Least privilege by default** — start every workflow at `permissions: contents: read`; escalate per-job to only what's needed.
-2. **Immutable supply chain** — pin actions to a 40-char SHA, never a mutable tag. Tools a step fetches at run time get an exact version too (`npx -p @commitlint/cli@19.8.1`, not `@19`), the same one in CI, local hooks and task runners, bumped together.
+2. **Immutable supply chain** — pin actions to a 40-char SHA, never a mutable tag. Tools a step fetches at run time get an exact version too (`@commitlint/cli@19.8.1`, not `@19`), the same one in CI, local hooks and task runners, bumped together.
 3. **No long-lived cloud keys** — federate to AWS/GCP with OIDC; static keys in secrets are a standing breach.
 4. **Untrusted input is hostile** — never interpolate `github.event.*` into a shell; never check out PR head with elevated permissions. Values read from repo files or API responses are input too: check an id against a strict pattern before it goes into an API path or URL, and keep a test case for a crafted one (`id_1/../../other`, `id_1&x=y`).
 5. **Gate what ships.** Production deploys go through a protected `environment` with reviewers. Where the plan cannot have reviewers, say so and use the strongest gate left (CICD-FLOW-005); never describe a gate that does not exist.
@@ -98,7 +98,7 @@ known risk with `# gha-skill:ignore <RULE-ID> -- <reason>` on the line above; ho
 it. Reason is mandatory (else `META-SUP-001`). A suppression missing its reason doesn't suppress anything: report the underlying finding as well. **Confidence gate:** report only
 findings you are >80% sure are real; consolidate repeats; severity is the rule's,
 don't invent; quote the exact offending line — if you can't quote it, don't report
-it. Evals: [`evals/`](https://github.com/anmolnagpal/devops-skills/tree/main/skills/github-actions/evals).
+it.
 
 **False-positive exclusions** — don't report these unless a stated exception applies:
 
@@ -149,7 +149,7 @@ Summary: X blocking issue(s), Y advisory issue(s).
 2. **CICD-SEC-002 `pull_request_target` with checkout of PR head** — RCE risk. Use `pull_request` or never check out untrusted code with elevated permissions.
 3. **CICD-PERM-001 `permissions: write-all`** — over-privileged token. Set least-privilege at job or workflow level.
 4. **SEC-IAM-002 Static AWS credentials** — `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` in secrets for cloud auth → switch to OIDC via `aws-actions/configure-aws-credentials` with `role-to-assume`.
-5. **CICD-SEC-001 Secret in `run:` block** — `echo $SECRET` or `env:` exposed in logs without masking → use job-level `env:` with `secrets.*`, never `echo`.
+5. **CICD-SEC-001 Secret in `run:` block** — a secret printed with `echo` or `env:` exposed in logs without masking → use job-level `env:` with `secrets.*`, never `echo`.
 6. **CICD-FLOW-002 Production deploy without environment protection.** `environment: production` missing or no required reviewers → add environment with required reviewers. On a repository that cannot have reviewers, see CICD-FLOW-005.
 7. **CICD-SEC-003 `run:` script injection** — interpolating `${{ github.event.* }}` directly into shell → use an `env:` mapping then reference `$VAR`.
 8. **CICD-SEC-004 Self-hosted runner on public repo without restriction** — fork PRs can run arbitrary code on your infra. Use `pull_request_target` controls or ephemeral runners only.

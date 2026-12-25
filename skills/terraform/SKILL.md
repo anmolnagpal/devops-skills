@@ -106,7 +106,7 @@ accept a known risk with `# tf-skill:ignore <RULE-ID> -- <reason>` on the line a
 honor it (reason mandatory, else `META-SUP-001`). A suppression missing its reason doesn't suppress anything: report the underlying finding as well. **Confidence gate:** report only
 findings you are >80% sure are real; consolidate repeats; severity is the rule's,
 don't invent; quote the exact offending line/value in the finding — if you can't
-quote it, don't report it. Evals: [`evals/`](https://github.com/anmolnagpal/devops-skills/tree/main/skills/terraform/evals).
+quote it, don't report it.
 
 **False-positive exclusions** — don't report these unless a stated exception applies:
 

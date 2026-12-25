@@ -106,9 +106,9 @@ services:
 | MySQL | `mysqladmin ping -h localhost` |
 | Redis | `redis-cli ping` |
 | MongoDB | `echo 'db.runCommand("ping").ok' | mongosh --quiet` |
-| Elasticsearch | `curl -f http://localhost:9200/_cluster/health` |
+| Elasticsearch | HTTP 200 from `http://localhost:9200/_cluster/health` |
 | RabbitMQ | `rabbitmq-diagnostics -q ping` |
-| HTTP app | `curl -f http://localhost:<port>/health` |
+| HTTP app | HTTP 200 from `http://localhost:<port>/health` |
 | TCP check | `nc -z localhost <port>` |
 
 ---

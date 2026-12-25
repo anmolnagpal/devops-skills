@@ -119,7 +119,7 @@ listed under the table.
 | **SEC-SEC-001** | BLOCKING | Secret in an image layer (`ARG`/`ENV`/copied) or compose `environment:` | Use BuildKit `--mount=type=secret`; runtime env / `env_file:`; never commit |
 | **CICD-DOCK-002** | BLOCKING | Runtime stage runs as root (no `USER`, or `USER root`) | Create and switch to a non-root user/UID before `CMD` |
 | **CICD-DOCK-001** | BLOCKING | Base image uses `:latest` or no tag | Pin to a digest (`@sha256:…`) or exact version |
-| **CICD-DOCK-004** | BLOCKING | `ADD` with a remote URL (fetches unverified content) | Use `COPY`, or `curl`+checksum in a `RUN` |
+| **CICD-DOCK-004** | BLOCKING | `ADD` with a remote URL (fetches unverified content) | Use `COPY`, or download in a `RUN` and verify the checksum |
 | **CICD-DOCK-005** | ADVISORY | `apt-get`/`apk` without `--no-install-recommends` (extra surface) | Add `--no-install-recommends` |
 | **CICD-DOCK-006** | ADVISORY | Shell-form `CMD`/`ENTRYPOINT` (signals don't reach the process) | Use exec form: `CMD ["bin","arg"]` |
 | **CICD-DOCK-007** | ADVISORY | `ADD` used where `COPY` suffices | Use `COPY` unless tar-extract/URL is intended |
