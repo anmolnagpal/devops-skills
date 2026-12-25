@@ -70,7 +70,7 @@ Best when a project needs a reproducible skill set that moves only when you bump
 
 ```bash
 git submodule add https://github.com/anmolnagpal/devops-skills .devops-skills
-git -C .devops-skills checkout v3.0.0            # pin a release (see releases page)
+git -C .devops-skills checkout v3.0.1            # pin a release (see releases page)
 ./.devops-skills/scripts/install.sh --cursor --codex --project .
 git add .gitmodules .devops-skills .cursor AGENTS.md
 ```

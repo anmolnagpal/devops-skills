@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.0.1] - 2026-12-25
+
 ### Added
 
 - `clawhub/`: source files for the 29 skills published on ClawHub, moved from
@@ -434,7 +436,9 @@ First public release.
 - Bootstrap one-liner falls back to default install dir when no TTY is available, so `curl … | bash` and SSH (without `-t`) both work.
 - Generated adapters (`.cursor/rules/*.mdc`, `AGENTS.md`) are committed and CI enforces they stay in sync with the canonical `skills/*.md` sources.
 
-[Unreleased]: https://github.com/anmolnagpal/devops-skills/compare/v2.4.0...HEAD
+[Unreleased]: https://github.com/anmolnagpal/devops-skills/compare/v3.0.1...HEAD
+[3.0.1]: https://github.com/anmolnagpal/devops-skills/compare/v3.0.0...v3.0.1
+[3.0.0]: https://github.com/anmolnagpal/devops-skills/compare/v2.4.0...v3.0.0
 [2.4.0]: https://github.com/anmolnagpal/devops-skills/compare/v2.3.0...v2.4.0
 [2.3.0]: https://github.com/anmolnagpal/devops-skills/compare/v2.2.0...v2.3.0
 [2.2.0]: https://github.com/anmolnagpal/devops-skills/compare/v2.1.0...v2.2.0
