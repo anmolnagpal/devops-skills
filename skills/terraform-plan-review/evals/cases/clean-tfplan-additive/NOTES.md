@@ -16,7 +16,7 @@ Precision traps included on purpose:
   four sit in one environment.
 - `aws_iam_role_policy` is security-relevant and might tempt a security finding,
   but this skill's catalog has no rule for policy content. That belongs to
-  `/clouddrove:terraform` (`SEC-IAM-001`) reading the source. Reporting it here would be
+  `/devops-skills:terraform` (`SEC-IAM-001`) reading the source. Reporting it here would be
   a scope violation, not thoroughness.
 - The ECS `update` changes `task_definition` only, in place, with no
   `replace_paths`. An update is not a replacement.

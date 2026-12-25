@@ -1,6 +1,6 @@
 ---
 name: terraform
-description: "Terraform review, scaffolding, and version upgrades for AWS (terraform-aws-modules), Azure (azurerm), Google Cloud (google) and DigitalOcean (digitalocean). Use when user says 'review my terraform', 'before I raise an MR', 'scaffold a lambda/rds/s3/eks/vpc', 'check my .tf files', 'upgrade provider', or when working in .tf or .tfvars files. NOTE: if the repo has an `_modules/` directory wrapping `clouddrove/*/aws` modules, use /clouddrove:terraform-wrapper instead — the two patterns conflict. For reusable modules published to a registry (terraform-PROVIDER-NAME repos), use /clouddrove:terraform-module."
+description: "Terraform review, scaffolding, and version upgrades for AWS (terraform-aws-modules), Azure (azurerm), Google Cloud (google) and DigitalOcean (digitalocean). Use when user says 'review my terraform', 'before I raise an MR', 'scaffold a lambda/rds/s3/eks/vpc', 'check my .tf files', 'upgrade provider', or when working in .tf or .tfvars files. NOTE: if the repo has an `_modules/` directory wrapping `clouddrove/*/aws` modules, use /devops-skills:terraform-wrapper instead — the two patterns conflict. For reusable modules published to a registry (terraform-PROVIDER-NAME repos), use /devops-skills:terraform-module."
 safety: read-only
 metadata:
   version: 1.5.0

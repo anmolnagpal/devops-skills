@@ -9,10 +9,10 @@ Works with **Claude Code**, **Cursor**, and **Codex** (same skills, different in
 
 ```text
 /plugin marketplace add anmolnagpal/devops-skills
-/plugin install clouddrove@devops-skills
+/plugin install devops-skills@devops-skills
 ```
 
-Skills appear as `/clouddrove:terraform`, `/clouddrove:deploy-readiness`, … Does not install Cursor rules, Codex `AGENTS.md`, team plugins, or MCP servers.
+Skills appear as `/devops-skills:terraform`, `/devops-skills:deploy-readiness`, … Does not install Cursor rules, Codex `AGENTS.md`, team plugins, or MCP servers.
 
 ### 2. Installer one-liner (recommended, all tools)
 
@@ -29,7 +29,7 @@ Skills appear as `/clouddrove:terraform`, `/clouddrove:deploy-readiness`, … Do
 
 | Flag | What it installs |
 |------|------------------|
-| `--claude` | `clouddrove` skills plugin (from this repo's marketplace), team plugins from `config/plugins.txt`, MCP servers |
+| `--claude` | `devops-skills` plugin (from this repo's marketplace), team plugins from `config/plugins.txt`, MCP servers |
 | `--cursor` | `.cursor/rules/*.mdc` into `~/.cursor/rules/` (or `--project <path>`) |
 | `--codex`  | `AGENTS.md` into `~/.codex/AGENTS.md` (or `--project <path>`) |
 | `--all`    | All three |

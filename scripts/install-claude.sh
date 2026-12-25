@@ -24,7 +24,7 @@ INSTALLED_PLUGINS="$HOME/.claude/plugins/installed_plugins.json"
 echo "[claude]"
 
 # ── Hooks ───────────────────────────────────────────────────────────────────
-# Hooks now ship inside the clouddrove plugin (hooks/hooks.json, resolved via
+# Hooks now ship inside the devops-skills plugin (hooks/hooks.json, resolved via
 # ${CLAUDE_PLUGIN_ROOT}). Migrate older installs: drop the standalone symlink
 # dir and any settings.json hook entries that pointed at it, so hooks don't
 # double-fire alongside the plugin's.
@@ -122,11 +122,11 @@ PY
 fi
 
 # ── Skills (ClouDrove plugin) ──────────────────────────────────────────────────
-# Skills ship as the `clouddrove` plugin, served from this repo acting as its own
-# marketplace (.claude-plugin/marketplace.json → plugin clouddrove). Installing as
-# a plugin gives native `(clouddrove)` namespacing and `/clouddrove:<skill>`
+# Skills ship as the `devops-skills` plugin, served from this repo acting as its own
+# marketplace (.claude-plugin/marketplace.json → plugin devops-skills). Installing as
+# a plugin gives native `(devops-skills)` namespacing and `/devops-skills:<skill>`
 # commands — no per-skill symlinks to maintain.
-echo "ClouDrove skills (clouddrove plugin):"
+echo "ClouDrove skills (devops-skills plugin):"
 
 # Drop legacy per-skill symlinks from pre-plugin installs so skills don't appear
 # twice (once unscoped, once namespaced).
@@ -151,30 +151,30 @@ else
 fi
 
 # Keys in installed_plugins.json are "<name>@<marketplace>", so an exact match on
-# 'clouddrove' never fired and this branch was dead: every run fell through to
+# the bare name never fired and this branch was dead: every run fell through to
 # `plugin install`, which no-ops when already installed and never updates. That is
 # why re-running the installer never moved anyone off an older version.
 if [ -f "$INSTALLED_PLUGINS" ] && python3 -c "
 import json, sys
 plugins = json.load(open('$INSTALLED_PLUGINS')).get('plugins', {})
-sys.exit(0 if any(k == 'clouddrove' or k.startswith('clouddrove@') for k in plugins) else 1)
+sys.exit(0 if any(k.startswith('devops-skills@') for k in plugins) else 1)
 " 2>/dev/null; then
   # Update rather than skip. Skipping meant an existing install never moved: a
   # teammate on 1.3.0 re-running the installer stayed on 1.3.0, while the README
   # promised that re-running is how you update. That made every release invisible
   # to everyone who already had the plugin, which is most of the team.
-  before="$(claude plugin list 2>/dev/null | awk '/clouddrove@devops-skills/{f=1;next} f&&/Version:/{print $2;exit}')"
-  echo "  clouddrove plugin — installed at ${before:-unknown}, updating ..."
-  claude plugin update clouddrove@devops-skills || echo "  (update failed, continuing)"
-  after="$(claude plugin list 2>/dev/null | awk '/clouddrove@devops-skills/{f=1;next} f&&/Version:/{print $2;exit}')"
+  before="$(claude plugin list 2>/dev/null | awk '/devops-skills@devops-skills/{f=1;next} f&&/Version:/{print $2;exit}')"
+  echo "  devops-skills plugin — installed at ${before:-unknown}, updating ..."
+  claude plugin update devops-skills@devops-skills || echo "  (update failed, continuing)"
+  after="$(claude plugin list 2>/dev/null | awk '/devops-skills@devops-skills/{f=1;next} f&&/Version:/{print $2;exit}')"
   if [ -n "$before" ] && [ -n "$after" ] && [ "$before" = "$after" ]; then
     echo "  already at $after"
   elif [ -n "$after" ]; then
     echo "  now at $after"
   fi
 else
-  echo "  installing clouddrove@devops-skills ..."
-  claude plugin install clouddrove@devops-skills
+  echo "  installing devops-skills@devops-skills ..."
+  claude plugin install devops-skills@devops-skills
 fi
 
 # ── Agents ────────────────────────────────────────────────────────────────────

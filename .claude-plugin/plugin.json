@@ -1,8 +1,8 @@
 {
-  "name": "clouddrove",
+  "name": "devops-skills",
   "displayName": "ClouDrove DevOps Skills",
   "description": "Team DevOps review and scaffolding skills: Terraform (source and plan), Kubernetes/Helm, Docker, GitHub Actions, GitLab CI, Argo CD/Flux, AWS FinOps, OWASP and application security, observability, incident runbooks, deployment gating, and ADRs. Findings carry shared auditkit rule IDs.",
-  "version": "2.4.0",
+  "version": "3.0.0",
   "author": {
     "name": "Anmol Nagpal",
     "email": "anmol@clouddrove.com"

@@ -22,7 +22,7 @@
     },
     {
       "name": "ansible",
-      "description": "Write and review Ansible for servers outside Kubernetes: playbooks, roles, inventories, requirements.yml, ansible-lint and Molecule, and the CI job that runs them. Reuses the clouddrove ansible-role-* roles before writing a new one. Use when user says 'write a playbook', 'review this ansible', 'set up this VM with ansible', 'bootstrap k3s on a server', 'is this role idempotent', 'add a molecule test', or when working in *.yml under playbooks/, roles/, inventories/ or an _infra/ansible directory, or with requirements.yml, ansible.cfg or .ansible-lint. For Helm or manifests on a running cluster, use /clouddrove:kubernetes.",
+      "description": "Write and review Ansible for servers outside Kubernetes: playbooks, roles, inventories, requirements.yml, ansible-lint and Molecule, and the CI job that runs them. Reuses the clouddrove ansible-role-* roles before writing a new one. Use when user says 'write a playbook', 'review this ansible', 'set up this VM with ansible', 'bootstrap k3s on a server', 'is this role idempotent', 'add a molecule test', or when working in *.yml under playbooks/, roles/, inventories/ or an _infra/ansible directory, or with requirements.yml, ansible.cfg or .ansible-lint. For Helm or manifests on a running cluster, use /devops-skills:kubernetes.",
       "safety": "read-only",
       "category": "devops",
       "version": "0.3.1",
@@ -213,7 +213,7 @@
     },
     {
       "name": "github-repo",
-      "description": "GitHub repository operations: PRs, issues, releases, branch protection, CODEOWNERS, Dependabot, and repo settings audits. Use when user says 'review my PR', 'create a release', 'cut a release', 'tag a release', 'set up branch protection', 'add CODEOWNERS', 'audit repo settings', 'is Dependabot configured', or asks about GitHub repo configuration. Repo settings and metadata, not workflow files; /clouddrove:github-actions owns .github/workflows. For GitLab projects use /clouddrove:gitlab-repo.",
+      "description": "GitHub repository operations: PRs, issues, releases, branch protection, CODEOWNERS, Dependabot, and repo settings audits. Use when user says 'review my PR', 'create a release', 'cut a release', 'tag a release', 'set up branch protection', 'add CODEOWNERS', 'audit repo settings', 'is Dependabot configured', or asks about GitHub repo configuration. Repo settings and metadata, not workflow files; /devops-skills:github-actions owns .github/workflows. For GitLab projects use /devops-skills:gitlab-repo.",
       "safety": "runs-commands",
       "category": "devops",
       "version": "0.8.0",
@@ -290,7 +290,7 @@
     },
     {
       "name": "gitlab-repo",
-      "description": "GitLab project settings audit and config: protected branches, merge request approvals, CODEOWNERS, protected environments, CI/CD token and variable settings, secret push protection, Renovate, MR and issue templates, releases. Use when user says 'audit my gitlab project', 'set up protected branches', 'merge request approval rules', 'add CODEOWNERS in gitlab', 'is secret push protection on', 'gitlab project settings', 'cut a gitlab release', or asks about GitLab project or group configuration. Project settings, not pipeline files; /clouddrove:gitlab-ci owns .gitlab-ci.yml.",
+      "description": "GitLab project settings audit and config: protected branches, merge request approvals, CODEOWNERS, protected environments, CI/CD token and variable settings, secret push protection, Renovate, MR and issue templates, releases. Use when user says 'audit my gitlab project', 'set up protected branches', 'merge request approval rules', 'add CODEOWNERS in gitlab', 'is secret push protection on', 'gitlab project settings', 'cut a gitlab release', or asks about GitLab project or group configuration. Project settings, not pipeline files; /devops-skills:gitlab-ci owns .gitlab-ci.yml.",
       "safety": "runs-commands",
       "category": "devops",
       "version": "0.1.0",
@@ -370,7 +370,7 @@
     },
     {
       "name": "incident-response",
-      "description": "Runbooks, on-call readiness, incident response, and blameless postmortems: write a runbook for a service, audit whether a service can be operated at 03:00 before a rotation starts, find alerts that have no runbook, run a severity and escalation model, and turn an incident timeline into a postmortem. Use when user says 'write a runbook', 'review my runbooks', 'are we ready for on-call', 'are we ready to put this service on-call', 'which alerts are missing runbooks', 'set up incident response', 'define severity levels', 'write a postmortem', 'incident retro', or when working in docs/runbooks/ or docs/incidents/. Owns the response side; /clouddrove:observability owns whether a signal exists and reaches anyone, this owns whether the human it wakes knows what to do.",
+      "description": "Runbooks, on-call readiness, incident response, and blameless postmortems: write a runbook for a service, audit whether a service can be operated at 03:00 before a rotation starts, find alerts that have no runbook, run a severity and escalation model, and turn an incident timeline into a postmortem. Use when user says 'write a runbook', 'review my runbooks', 'are we ready for on-call', 'are we ready to put this service on-call', 'which alerts are missing runbooks', 'set up incident response', 'define severity levels', 'write a postmortem', 'incident retro', or when working in docs/runbooks/ or docs/incidents/. Owns the response side; /devops-skills:observability owns whether a signal exists and reaches anyone, this owns whether the human it wakes knows what to do.",
       "safety": "writes-files",
       "category": "devops",
       "version": "0.1.0",
@@ -474,7 +474,7 @@
     },
     {
       "name": "owasp",
-      "description": "Security review requiring judgment about exploitability: injection and input handling, authentication and session management, authorization, secret storage and cryptography, and Agentic AI risks, against OWASP Top 10:2025 and ASVS 5.0. Use when user says 'review for security', 'is this secure', 'review this endpoint for injection', 'check for SQL injection or XSS', 'review auth/authorization', 'how are we storing secrets', 'check how we store secrets in this service', 'is this crypto correct', or when writing cryptography, session management, or AI agent code. Judges reachability and impact in this codebase; /clouddrove:app-security-scan owns the deterministic checks a tool can answer (lockfile CVEs, missing headers, wildcard CORS).",
+      "description": "Security review requiring judgment about exploitability: injection and input handling, authentication and session management, authorization, secret storage and cryptography, and Agentic AI risks, against OWASP Top 10:2025 and ASVS 5.0. Use when user says 'review for security', 'is this secure', 'review this endpoint for injection', 'check for SQL injection or XSS', 'review auth/authorization', 'how are we storing secrets', 'check how we store secrets in this service', 'is this crypto correct', or when writing cryptography, session management, or AI agent code. Judges reachability and impact in this codebase; /devops-skills:app-security-scan owns the deterministic checks a tool can answer (lockfile CVEs, missing headers, wildcard CORS).",
       "safety": "read-only",
       "category": "devops",
       "version": "1.5.1",
@@ -510,7 +510,7 @@
     },
     {
       "name": "security-logging",
-      "description": "Review whether security-relevant logging is enabled, complete, shipped off-host, and tamper-resistant across Kubernetes and the cloud control plane. Use when user says 'review my audit logging', 'is audit logging on', 'check my k8s audit policy', 'are we logging API-server access', 'review GKE/AKS logging', 'do we capture admin activity', or when working in audit-policy.yaml, kube-apiserver manifests, or GKE/AKS Terraform. Covers generic Kubernetes audit policy, GKE Cloud Logging + audit config, AKS diagnostic settings, and cross-cloud audit-log immutability. For AWS CloudTrail/flow-log/EKS-audit/S3-access IaC use /clouddrove:terraform (SEC-LOG-*); for log retention/centralization, metrics, and SLOs use /clouddrove:observability (OBS-LOG-*).",
+      "description": "Review whether security-relevant logging is enabled, complete, shipped off-host, and tamper-resistant across Kubernetes and the cloud control plane. Use when user says 'review my audit logging', 'is audit logging on', 'check my k8s audit policy', 'are we logging API-server access', 'review GKE/AKS logging', 'do we capture admin activity', or when working in audit-policy.yaml, kube-apiserver manifests, or GKE/AKS Terraform. Covers generic Kubernetes audit policy, GKE Cloud Logging + audit config, AKS diagnostic settings, and cross-cloud audit-log immutability. For AWS CloudTrail/flow-log/EKS-audit/S3-access IaC use /devops-skills:terraform (SEC-LOG-*); for log retention/centralization, metrics, and SLOs use /devops-skills:observability (OBS-LOG-*).",
       "safety": "read-only",
       "category": "devops",
       "version": "0.1.0",
@@ -547,7 +547,7 @@
     },
     {
       "name": "terraform",
-      "description": "Terraform review, scaffolding, and version upgrades for AWS (terraform-aws-modules), Azure (azurerm), Google Cloud (google) and DigitalOcean (digitalocean). Use when user says 'review my terraform', 'before I raise an MR', 'scaffold a lambda/rds/s3/eks/vpc', 'check my .tf files', 'upgrade provider', or when working in .tf or .tfvars files. NOTE: if the repo has an `_modules/` directory wrapping `clouddrove/*/aws` modules, use /clouddrove:terraform-wrapper instead — the two patterns conflict. For reusable modules published to a registry (terraform-PROVIDER-NAME repos), use /clouddrove:terraform-module.",
+      "description": "Terraform review, scaffolding, and version upgrades for AWS (terraform-aws-modules), Azure (azurerm), Google Cloud (google) and DigitalOcean (digitalocean). Use when user says 'review my terraform', 'before I raise an MR', 'scaffold a lambda/rds/s3/eks/vpc', 'check my .tf files', 'upgrade provider', or when working in .tf or .tfvars files. NOTE: if the repo has an `_modules/` directory wrapping `clouddrove/*/aws` modules, use /devops-skills:terraform-wrapper instead — the two patterns conflict. For reusable modules published to a registry (terraform-PROVIDER-NAME repos), use /devops-skills:terraform-module.",
       "safety": "read-only",
       "category": "devops",
       "version": "1.5.0",
@@ -584,7 +584,7 @@
     },
     {
       "name": "terraform-module",
-      "description": "Build and review reusable Terraform modules that others consume from a registry: module structure, version constraints for modules (not roots), the enabled toggle, safe defaults, outputs that survive a disabled module, examples, terraform test with mock providers, generated docs and semantic releases. Covers the clouddrove terraform-aws-*, terraform-az-modules (Azure), terraform-do-modules (DigitalOcean), terraform-gcloud-modules (GCP) and terraform-hc-modules (Hetzner Cloud) layouts. Use when user says 'create a new terraform module', 'review this module PR', 'add a feature to the module', 'write module tests', 'bump the provider in this module', 'is this module ready to release', or when working in a repo named terraform-PROVIDER-NAME (for example terraform-aws-s3, terraform-azurerm-storage, terraform-digitalocean-droplet, terraform-gcp-vpc, terraform-hcloud-network) with examples/. For root configurations that call modules, use /clouddrove:terraform.",
+      "description": "Build and review reusable Terraform modules that others consume from a registry: module structure, version constraints for modules (not roots), the enabled toggle, safe defaults, outputs that survive a disabled module, examples, terraform test with mock providers, generated docs and semantic releases. Covers the clouddrove terraform-aws-*, terraform-az-modules (Azure), terraform-do-modules (DigitalOcean), terraform-gcloud-modules (GCP) and terraform-hc-modules (Hetzner Cloud) layouts. Use when user says 'create a new terraform module', 'review this module PR', 'add a feature to the module', 'write module tests', 'bump the provider in this module', 'is this module ready to release', or when working in a repo named terraform-PROVIDER-NAME (for example terraform-aws-s3, terraform-azurerm-storage, terraform-digitalocean-droplet, terraform-gcp-vpc, terraform-hcloud-network) with examples/. For root configurations that call modules, use /devops-skills:terraform.",
       "safety": "read-only",
       "category": "devops",
       "version": "0.3.0",
@@ -615,7 +615,7 @@
     },
     {
       "name": "terraform-plan-review",
-      "description": "Review a Terraform plan before applying it: destroys and replacements of data-bearing resources, secrets readable in plan output, out-of-band drift, blast radius, and whether the apply is bound to the plan you actually reviewed. Use when user says 'review my plan', 'is this plan safe to apply', 'check tfplan', 'what will this destroy', 'why is it replacing', 'review before apply', or shares terraform plan output. Complements /clouddrove:terraform and /clouddrove:terraform-wrapper, which review .tf source; this reviews the diff Terraform intends to make.",
+      "description": "Review a Terraform plan before applying it: destroys and replacements of data-bearing resources, secrets readable in plan output, out-of-band drift, blast radius, and whether the apply is bound to the plan you actually reviewed. Use when user says 'review my plan', 'is this plan safe to apply', 'check tfplan', 'what will this destroy', 'why is it replacing', 'review before apply', or shares terraform plan output. Complements /devops-skills:terraform and /devops-skills:terraform-wrapper, which review .tf source; this reviews the diff Terraform intends to make.",
       "safety": "read-only",
       "category": "devops",
       "version": "0.2.0",
@@ -692,7 +692,7 @@
     },
     {
       "name": "vulnerability-management",
-      "description": "CVE triage and vulnerability management: decide which findings to fix first (CISA KEV, EPSS, CVSS, reachability, exposure), answer 'are we affected by CVE-XXXX', review scanner setup and ignore files, end-of-life runtimes and base images, SBOM and VEX. Use when user says 'triage these CVEs', 'are we affected by CVE-', 'which vulnerabilities matter', 'prioritize the trivy/grype/dependabot results', 'review my .trivyignore', 'is this base image end of life', 'generate an SBOM', 'write a VEX statement', or shares scanner output. /clouddrove:app-security-scan runs the lockfile audit itself; this skill decides what the results mean and what to fix first.",
+      "description": "CVE triage and vulnerability management: decide which findings to fix first (CISA KEV, EPSS, CVSS, reachability, exposure), answer 'are we affected by CVE-XXXX', review scanner setup and ignore files, end-of-life runtimes and base images, SBOM and VEX. Use when user says 'triage these CVEs', 'are we affected by CVE-', 'which vulnerabilities matter', 'prioritize the trivy/grype/dependabot results', 'review my .trivyignore', 'is this base image end of life', 'generate an SBOM', 'write a VEX statement', or shares scanner output. /devops-skills:app-security-scan runs the lockfile audit itself; this skill decides what the results mean and what to fix first.",
       "safety": "runs-commands",
       "category": "security",
       "version": "0.1.0",

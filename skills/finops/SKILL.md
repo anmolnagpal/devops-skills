@@ -33,10 +33,10 @@ This skill covers AWS cost optimization: identifying waste, right-sizing workloa
 
 **References:** Load reference files on demand. Do not pre-load all references.
 
-**Invocation:** `/clouddrove:finops` followed by the task, for example:
-- `/clouddrove:finops audit [account-or-profile]`: account-wide waste audit (idle resources, untagged spend, gp2 volumes, old snapshots)
-- `/clouddrove:finops rightsize [resource-id]`: analyze a workload (EC2 / RDS / ASG) and recommend instance/RDS sizing
-- `/clouddrove:finops commit`: recommend a coordinated reservation portfolio (Savings Plans + RDS/ElastiCache/OpenSearch RIs)
+**Invocation:** `/devops-skills:finops` followed by the task, for example:
+- `/devops-skills:finops audit [account-or-profile]`: account-wide waste audit (idle resources, untagged spend, gp2 volumes, old snapshots)
+- `/devops-skills:finops rightsize [resource-id]`: analyze a workload (EC2 / RDS / ASG) and recommend instance/RDS sizing
+- `/devops-skills:finops commit`: recommend a coordinated reservation portfolio (Savings Plans + RDS/ElastiCache/OpenSearch RIs)
 
 ---
 
@@ -100,7 +100,7 @@ claim about the rest. Tag every recommendation with its rule ID and $-impact.
 
 **Waiver mechanism:** a repo may accept a known cost trade-off (e.g. Multi-AZ kept in
 non-prod for load-test parity) via a tracked `.clouddrove-waivers.yml` at repo root —
-shared format and location with `/clouddrove:github-repo`:
+shared format and location with `/devops-skills:github-repo`:
 
 ```yaml
 waivers:

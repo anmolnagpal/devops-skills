@@ -33,10 +33,11 @@ RUN CI=true bash scripts/install.sh --claude
 RUN echo "" && echo "── ClouDrove plugin ──" && \
     python3 -c "import json; \
 m=json.load(open('.claude-plugin/marketplace.json')); \
-assert any(p['name']=='clouddrove' for p in m['plugins']), 'clouddrove not listed in marketplace'; \
+assert any(p['name']=='devops-skills' for p in m['plugins']), 'devops-skills not listed in marketplace'; \
 p=json.load(open('.claude-plugin/plugin.json')); \
-assert p['name']=='clouddrove', 'plugin.json name mismatch'; \
-print('  ✓ manifests valid, clouddrove plugin listed')" && \
+assert p['name']=='devops-skills', 'plugin.json name mismatch'; \
+assert m.get('renames',{}).get('clouddrove')=='devops-skills', 'old plugin name is not mapped in renames'; \
+print('  ✓ manifests valid, devops-skills plugin listed')" && \
     for skill in adr app-security-scan deploy-readiness docker finops github-actions github-repo gitlab-ci gitops incident-response kubernetes observability owasp security-logging terraform terraform-plan-review terraform-wrapper; do \
       [ -f "skills/$skill/SKILL.md" ] \
         && echo "  ✓ skills/$skill/SKILL.md" \
@@ -47,7 +48,7 @@ print('  ✓ manifests valid, clouddrove plugin listed')" && \
 RUN echo "" && echo "── Claude CLI calls ──" && \
     for expected in \
       "plugin marketplace add /repo" \
-      "plugin install clouddrove@devops-skills" \
+      "plugin install devops-skills@devops-skills" \
       "plugin marketplace add hashicorp/agent-skills" \
       "plugin marketplace add thedotmack/claude-mem" \
       "plugin marketplace add mhattingpete/claude-skills-marketplace" \

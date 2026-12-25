@@ -52,6 +52,6 @@ variables: `name`, `repository`, `environment`, `label_order`, `managedby`, `tag
 - `tests/basic.tftest.hcl` today is a plan with no `mock_provider`, which needs AWS
   credentials in CI: TFMOD-TEST-001. Suggest `mock_provider "aws" {}` plus assertions.
 - `wrappers/` holds a `for_each` wrapper over the module (`items` map). That is a
-  convenience of the module repo, not the `_modules/` pattern of `/clouddrove:terraform-wrapper`.
+  convenience of the module repo, not the `_modules/` pattern of `/devops-skills:terraform-wrapper`.
 - `README.yaml` source for the generated README; `.releaserc.json` and `commitlint` drive
   releases; workflows call `clouddrove/github-shared-workflows`.

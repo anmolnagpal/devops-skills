@@ -1,5 +1,5 @@
 ---
-description: Write and review Ansible for servers outside Kubernetes: playbooks, roles, inventories, requirements.yml, ansible-lint and Molecule, and the CI job that runs them. Reuses the clouddrove ansible-role-* roles before writing a new one. Use when user says 'write a playbook', 'review this ansible', 'set up this VM with ansible', 'bootstrap k3s on a server', 'is this role idempotent', 'add a molecule test', or when working in *.yml under playbooks/, roles/, inventories/ or an _infra/ansible directory, or with requirements.yml, ansible.cfg or .ansible-lint. For Helm or manifests on a running cluster, use /clouddrove:kubernetes.
+description: Write and review Ansible for servers outside Kubernetes: playbooks, roles, inventories, requirements.yml, ansible-lint and Molecule, and the CI job that runs them. Reuses the clouddrove ansible-role-* roles before writing a new one. Use when user says 'write a playbook', 'review this ansible', 'set up this VM with ansible', 'bootstrap k3s on a server', 'is this role idempotent', 'add a molecule test', or when working in *.yml under playbooks/, roles/, inventories/ or an _infra/ansible directory, or with requirements.yml, ansible.cfg or .ansible-lint. For Helm or manifests on a running cluster, use /devops-skills:kubernetes.
 globs: **/ansible.cfg, **/.ansible-lint, **/requirements.yml, **/playbooks/*.yml, **/roles/*/tasks/*.yml, **/molecule/*/molecule.yml, **/_infra/ansible/**/*.yml
 alwaysApply: false
 ---
@@ -239,10 +239,10 @@ A partial run never counts as the idempotence proof.
 
 ## Notes for Claude
 
-- CI workflow syntax, permissions and action pinning are `/clouddrove:github-actions`.
+- CI workflow syntax, permissions and action pinning are `/devops-skills:github-actions`.
   This skill only checks that lint, check mode and the approval gate exist.
-- k3s workloads after the node is up are `/clouddrove:kubernetes` and
-  `/clouddrove:gitops`. This skill stops at a running node and its kubeconfig.
+- k3s workloads after the node is up are `/devops-skills:kubernetes` and
+  `/devops-skills:gitops`. This skill stops at a running node and its kubeconfig.
 
 **References:** [`references/clouddrove-roles.md`](references/clouddrove-roles.md)
 (the role list, install source and OS support), [`references/review-report.md`](references/review-report.md).

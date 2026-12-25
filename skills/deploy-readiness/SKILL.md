@@ -80,8 +80,8 @@ State which mechanism the repo already has before recommending one it doesn't.
 
 ## READINESS — Production gate
 
-A readiness finding *is* the same finding `/clouddrove:kubernetes`, `/clouddrove:gitlab-ci`,
-`/clouddrove:github-actions`, or `/clouddrove:terraform` would raise on the same repo,
+A readiness finding *is* the same finding `/devops-skills:kubernetes`, `/devops-skills:gitlab-ci`,
+`/devops-skills:github-actions`, or `/devops-skills:terraform` would raise on the same repo,
 surfaced at the gate — this skill does not re-derive its own checks for Helm values,
 pipelines, workflows, or Terraform.
 
@@ -91,9 +91,9 @@ repo and collect its real findings:**
 1. Identify which artifacts exist (Glob for `values.yaml`/`Chart.yaml`, `Dockerfile`,
    `.gitlab-ci.yml`, `.github/workflows/*.yml`, `*.tf`).
 2. For each artifact present, run its skill in review mode
-   (`/clouddrove:kubernetes review <env>`, `/clouddrove:docker review`, `/clouddrove:gitlab-ci
-   review`, `/clouddrove:github-actions review`, `/clouddrove:terraform review` or
-   `/clouddrove:terraform-wrapper review`) and capture its BLOCKING/ADVISORY findings.
+   (`/devops-skills:kubernetes review <env>`, `/devops-skills:docker review`, `/devops-skills:gitlab-ci
+   review`, `/devops-skills:github-actions review`, `/devops-skills:terraform review` or
+   `/devops-skills:terraform-wrapper review`) and capture its BLOCKING/ADVISORY findings.
 3. Pull forward every BLOCKING finding into the READINESS gate as-is (same rule ID,
    same `file:line`) — do not restate or re-judge it. ADVISORY findings pull forward
    as ADVISORY.
@@ -115,7 +115,7 @@ Skills run: k8s ✓, docker ✓, github-actions ✓, tf ✗ (not run — see bel
 
 [... BLOCKING/ADVISORY findings from the skills that DID run ...]
 
-Gate: INCOMPLETE — tf artifacts found but /clouddrove:terraform review was not run.
+Gate: INCOMPLETE — tf artifacts found but /devops-skills:terraform review was not run.
 Re-run including that skill before treating this as a readiness verdict.
 ```
 

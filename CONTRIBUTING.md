@@ -28,7 +28,7 @@ pip install pyyaml                            # other environments
 
 ```
 devops-skills/
-  .claude-plugin/            ← plugin.json (clouddrove) + marketplace.json (repo = its own marketplace)
+  .claude-plugin/            ← plugin.json (devops-skills) + marketplace.json (repo = its own marketplace)
   skills/                    ← Canonical skill sources, one dir per skill (edit here)
     <name>/SKILL.md          ← the skill body (tf, k8s, ci, owasp, docker, finops, deploy, adr, wrapper-tf, …)
     <name>/evals/            ← static eval fixtures + validate.sh (file-input skills)
@@ -73,7 +73,7 @@ devops-skills/
 Start from `templates/skill/` (rename `SKILL.md.template` to `SKILL.md`), which carries the frontmatter, the standard
 sections, and a delete-me checklist. Copying beats writing from empty.
 
-1. Skills live in `skills/<name>/SKILL.md` (single canonical source; one directory per skill, with `evals/` and references co-located). They ship as the `clouddrove` plugin.
+1. Skills live in `skills/<name>/SKILL.md` (single canonical source; one directory per skill, with `evals/` and references co-located). They ship as the `devops-skills` plugin.
 2. Frontmatter must include `name`, `description`, `metadata`, and `paths` (when the skill should auto-trigger on file globs).
 3. Body follows the [skill file format](#skill-file-format) below: a short purpose paragraph, a Keywords section, an Output Artifacts table, then one section per mode (REVIEW / NEW / …).
 4. Register any new rule IDs in `rules/rule-ids.yaml` **before** using them in the skill's Rule Catalog. See [Add a rule ID](#add-a-rule-id).

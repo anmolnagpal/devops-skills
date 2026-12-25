@@ -1,5 +1,5 @@
 ---
-description: GitLab project settings audit and config: protected branches, merge request approvals, CODEOWNERS, protected environments, CI/CD token and variable settings, secret push protection, Renovate, MR and issue templates, releases. Use when user says 'audit my gitlab project', 'set up protected branches', 'merge request approval rules', 'add CODEOWNERS in gitlab', 'is secret push protection on', 'gitlab project settings', 'cut a gitlab release', or asks about GitLab project or group configuration. Project settings, not pipeline files; /clouddrove:gitlab-ci owns .gitlab-ci.yml.
+description: GitLab project settings audit and config: protected branches, merge request approvals, CODEOWNERS, protected environments, CI/CD token and variable settings, secret push protection, Renovate, MR and issue templates, releases. Use when user says 'audit my gitlab project', 'set up protected branches', 'merge request approval rules', 'add CODEOWNERS in gitlab', 'is secret push protection on', 'gitlab project settings', 'cut a gitlab release', or asks about GitLab project or group configuration. Project settings, not pipeline files; /devops-skills:gitlab-ci owns .gitlab-ci.yml.
 globs: **/.gitlab/CODEOWNERS, **/.gitlab/merge_request_templates/**, **/.gitlab/issue_templates/**, **/renovate.json, **/renovate.json5
 alwaysApply: false
 ---
@@ -9,7 +9,7 @@ Audit GitLab project settings and draft the right configuration: protected branc
 merge request approvals, CODEOWNERS, protected environments, CI/CD token and variable
 settings, secret push protection, dependency updates, templates and releases.
 
-The GitLab counterpart of `/clouddrove:github-repo`. It uses the same `REPO-*` rule IDs,
+The GitLab counterpart of `/devops-skills:github-repo`. It uses the same `REPO-*` rule IDs,
 so a waiver or report reads the same on either platform.
 
 **Audit-only.** This skill reads settings with `glab api` GET calls. It never changes a
@@ -60,7 +60,7 @@ When a setting is novel and no specific rule below matches, fall back to these:
 
 ## Rule Catalog
 
-Same vocabulary as `/clouddrove:github-repo`. IDs are an API: never renumber a shipped
+Same vocabulary as `/devops-skills:github-repo`. IDs are an API: never renumber a shipped
 rule; deprecate and add.
 
 | ID | Severity | Check |
@@ -98,7 +98,7 @@ the reason, and suggest the Free-tier substitute (for SEC-SEC-005, the
 the checkout. Quote the field and value (`"allow_force_push": true`). If you cannot quote
 it, do not report it.
 
-**Waivers:** same `.clouddrove-waivers.yml` at repo root as `/clouddrove:github-repo`:
+**Waivers:** same `.clouddrove-waivers.yml` at repo root as `/devops-skills:github-repo`:
 
 ```yaml
 waivers:
@@ -161,7 +161,7 @@ glab api projects/:id/security_settings
 ### Local checks (Glob and Read, not the API)
 
 - **REPO-CODE-001** file part: `CODEOWNERS`, `docs/CODEOWNERS` or `.gitlab/CODEOWNERS`.
-- **REPO-DOC-001/002/003**, **REPO-TEST-001**: same file checks as `/clouddrove:github-repo`,
+- **REPO-DOC-001/002/003**, **REPO-TEST-001**: same file checks as `/devops-skills:github-repo`,
   with templates under `.gitlab/` and the test job looked for in `.gitlab-ci.yml` and the
   files it `include:`s.
 - **REPO-DEP-001/002**: `renovate.json`, `renovate.json5`, `.gitlab/renovate.json`, or a

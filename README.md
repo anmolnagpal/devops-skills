@@ -23,7 +23,7 @@ Claude Code, no clone:
 
 ```text
 /plugin marketplace add anmolnagpal/devops-skills
-/plugin install clouddrove@devops-skills
+/plugin install devops-skills@devops-skills
 ```
 
 Everything (Cursor rules, Codex `AGENTS.md`, team plugins, MCP servers):
@@ -108,7 +108,7 @@ Ask in your own words. Nothing to memorize.
 "are we affected by CVE-2024-3094?"
 "audit our gitlab project settings"
 "review this before I put it on-call"
-"/clouddrove:app-security-scan"                          → explicit, when you want a specific skill
+"/devops-skills:app-security-scan"                       → explicit, when you want a specific skill
 ```
 
 [More prompts per skill →](_docs/CHEATSHEET.md)
@@ -172,7 +172,7 @@ Also planned: cloud security posture checks drawn from the [backlog specs](_docs
 
 | Tool | How it reads these skills |
 |---|---|
-| Claude Code | Plugin (`/plugin install clouddrove@devops-skills`); skills load on matching files and prompts |
+| Claude Code | Plugin (`/plugin install devops-skills@devops-skills`); skills load on matching files and prompts |
 | Cursor | Generated rules in [`.cursor/rules/`](.cursor/rules) |
 | Codex, Copilot, Gemini CLI, OpenCode | [`AGENTS.md`](AGENTS.md), or `npx skills add` for agents that support Agent Skills |
 | ChatGPT, Claude.ai, other chat assistants | Point them at [`llms.txt`](llms.txt): a short index of every skill with raw links they can fetch |

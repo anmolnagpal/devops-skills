@@ -39,7 +39,7 @@ allowed-tools:
 # Application Security Skill
 
 Static, tool-driven review of an application's dependency supply chain and its
-HTTP-facing security posture — distinct from `/clouddrove:owasp`'s judgment-heavy,
+HTTP-facing security posture — distinct from `/devops-skills:owasp`'s judgment-heavy,
 per-finding code review. This skill has a fixed rule catalog with fixture evals,
 like `docker`/`kubernetes`/`terraform`, not `owasp`'s contextual per-finding severity model.
 
@@ -165,7 +165,7 @@ advisory finding: `META-SUP-001`. A suppression missing its reason doesn't suppr
 
 For `SEC-DEP-001`, where there's no line to attach a comment to (a transitive
 lockfile entry), use a tracked `.clouddrove-waivers.yml` at repo root instead,
-same format as `/clouddrove:github-repo` and `/clouddrove:finops`:
+same format as `/devops-skills:github-repo` and `/devops-skills:finops`:
 
 ```yaml
 waivers:
