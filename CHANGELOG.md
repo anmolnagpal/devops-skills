@@ -23,6 +23,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   CICD-OPS-001 puts `concurrency` on jobs that skip by event and names the worst case of
   runs in different groups.
 
+### Fixed
+
+- Six ClawHub skills now tell people what to mask before they paste data.
+  `bigquery-optimizer` no longer collects user emails, and `finops-report` no longer
+  collects AWS account emails.
+
 ## [3.0.0] - 2026-12-25
 
 Upgrade notes: the plugin is now called `devops-skills`. Run

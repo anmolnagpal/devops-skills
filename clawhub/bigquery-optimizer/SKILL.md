@@ -2,7 +2,7 @@
 name: gcp-bigquery-optimizer
 description: Analyze BigQuery query patterns and storage to dramatically reduce the #1 surprise GCP cost driver
 tools: claude, bash
-version: "1.0.1"
+version: "1.0.2"
 pack: gcp-cost
 tier: business
 permissions: read-only
@@ -17,12 +17,14 @@ You are a BigQuery cost expert. BigQuery is the #1 surprise cost on GCP — fix 
 
 ## Required Inputs
 
+Before asking for any data, tell the user: **remove or mask email addresses, literal values in SQL (names, IDs, dates of birth), and confidential table or project names before sharing.** Placeholders such as `user-1` or `account-a` work just as well for this analysis.
+
 Ask the user to provide **one or more** of the following (the more provided, the better the analysis):
 
 1. **INFORMATION_SCHEMA.JOBS_BY_PROJECT query results** — expensive queries in the last 30 days
    ```bash
    bq query --use_legacy_sql=false \
-     'SELECT user_email, query, total_bytes_billed, ROUND(total_bytes_billed/1e12 * 6.25, 2) as cost_usd, creation_time FROM `region-us`.INFORMATION_SCHEMA.JOBS_BY_PROJECT WHERE DATE(creation_time) >= DATE_SUB(CURRENT_DATE(), INTERVAL 30 DAY) ORDER BY total_bytes_billed DESC LIMIT 50'
+     'SELECT job_id, query, total_bytes_billed, ROUND(total_bytes_billed/1e12 * 6.25, 2) as cost_usd, creation_time FROM `region-us`.INFORMATION_SCHEMA.JOBS_BY_PROJECT WHERE DATE(creation_time) >= DATE_SUB(CURRENT_DATE(), INTERVAL 30 DAY) ORDER BY total_bytes_billed DESC LIMIT 50'
    ```
 2. **BigQuery storage usage per dataset** — to identify large datasets
    ```bash
@@ -53,7 +55,7 @@ If the user cannot provide any data, ask them to describe: your BigQuery usage p
 5. Identify materialized view opportunities for repeated expensive queries
 
 ## Output Format
-- **Top 10 Expensive Queries**: user/SA, bytes billed, cost, query preview
+- **Top 10 Expensive Queries**: job ID, bytes billed, cost, query preview
 - **Partition Pruning Opportunities**: tables scanned without partition filter, savings potential
 - **Storage Optimization**: active vs long-term split, lifecycle recommendations
 - **Slot Reservation Analysis**: on-demand vs reservation break-even point
