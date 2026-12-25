@@ -1,6 +1,6 @@
 # devops-skills
 
-> Open-source DevOps and security skills for AI coding agents: **Claude Code**, **Cursor**, **Codex**, **GitHub Copilot**, **Gemini CLI** and any tool that reads [Agent Skills](https://agentskills.io) or `AGENTS.md`. Terraform, Kubernetes, Docker, GitHub, GitLab, GitOps, CVE triage, OWASP, cloud cost, observability and incidents, for **AWS** and **Azure**. Every finding has a stable rule ID and is tested against fixtures.
+> Open-source DevOps and security skills for AI coding agents: **Claude Code**, **Cursor**, **Codex**, **GitHub Copilot**, **Gemini CLI** and any tool that reads [Agent Skills](https://agentskills.io) or `AGENTS.md`. Terraform, Kubernetes, Docker, GitHub, GitLab, GitOps, CVE triage, OWASP, cloud cost, observability and incidents, for **AWS**, **Azure**, **Google Cloud** and **DigitalOcean**. Every finding has a stable rule ID and is tested against fixtures.
 
 [![test](https://github.com/anmolnagpal/devops-skills/actions/workflows/test.yml/badge.svg)](https://github.com/anmolnagpal/devops-skills/actions/workflows/test.yml)
 [![release](https://img.shields.io/github/v/release/anmolnagpal/devops-skills?label=release)](https://github.com/anmolnagpal/devops-skills/releases)
@@ -15,7 +15,26 @@
 [![frameworks](https://img.shields.io/badge/mapped-MITRE_ATT%26CK_·_NIST_CSF_2.0_·_D3FEND-8A2BE2)](FRAMEWORKS.md)
 [![agentskills.io](https://img.shields.io/badge/agentskills.io-conformant-0aa)](https://agentskills.io)
 
-**21 skills · 220 stable rule IDs · 131 eval fixtures · AWS and Azure · mapped to MITRE ATT&CK, NIST CSF 2.0 & D3FEND.** Findings are tested against fixtures, not asserted, and one rule was [live-validated against a real k3s cluster](skills/security-logging/SKILL.md).
+**21 skills · 220 stable rule IDs · 131 eval fixtures · AWS, Azure, Google Cloud, DigitalOcean · mapped to MITRE ATT&CK, NIST CSF 2.0 & D3FEND.** Findings are tested against fixtures, not asserted, and one rule was [live-validated against a real k3s cluster](skills/security-logging/SKILL.md).
+
+## What the output looks like
+
+Every review answers in the same shape, each finding carrying a stable rule ID and a `file:line`:
+
+```text
+BLOCKING: must fix before MR
+[main.tf:14] TF-STATE-001 No remote backend, so state would live on a laptop
+  → add a `backend "s3"` block with `use_lockfile = true`
+[rds.tf:31] TF-VAR-001 Hardcoded DB password in `default` → move to a variable,
+  mark `sensitive = true`, source from AWS Secrets Manager
+
+ADVISORY: should fix
+[s3.tf:8] TF-RES-001 Bucket missing required tags (Environment, Team, ManagedBy)
+
+Summary: 2 blocking issue(s), 1 advisory issue(s).
+```
+
+Those rule IDs are the point. All 220 live in [`rules/rule-ids.yaml`](rules/rule-ids.yaml), CI rejects any a skill invents, and the [auditkit](https://github.com/clouddrove-ci/auditkit) audit engine reads the same registry, so an inline finding and a deep-audit finding are the same finding.
 
 ## Install
 
@@ -41,26 +60,7 @@ npx skills add anmolnagpal/devops-skills            # pick skills and agents int
 npx skills add anmolnagpal/devops-skills --skill terraform kubernetes -g
 ```
 
-### Upgrading from 1.x or 2.0 (breaking names)
-
-2.0.0 renamed ten skills to full names. Rule IDs did not change, so waivers and saved reports still match. Update any slash command you call by name:
-
-| 1.x | 2.0 |
-|---|---|
-| `tf` | `terraform` |
-| `tf-plan` | `terraform-plan-review` |
-| `wrapper-tf` | `terraform-wrapper` |
-| `k8s` | `kubernetes` |
-| `ci` | `gitlab-ci` |
-| `github` | `github-repo` |
-| `deploy` | `deploy-readiness` |
-| `incident` | `incident-response` |
-| `appsec` | `app-security-scan` |
-| `logging` | `security-logging` |
-
-On 2.0.0 already? 2.1.0 renamed `terraform-wrapper-modules` to `terraform-wrapper`.
-
-Plugin users: `/plugin marketplace update devops-skills`, then restart. `npx skills` users: remove the old names (`npx skills remove -g tf tf-plan wrapper-tf k8s ci github deploy incident appsec logging`) and add the new ones. Cursor users: re-run the installer; it removes rules for renamed skills. [Full changelog →](CHANGELOG.md)
+Installed before 3.0? The plugin was called `clouddrove`. Run `/plugin marketplace update devops-skills`, then the install command above. [Upgrade notes →](_docs/INSTALL.md#upgrading)
 
 ## What is a skill?
 
@@ -70,12 +70,12 @@ A markdown file that teaches your coding agent one job properly: what to check, 
 
 | | Skill | What it does | Auto-triggers on |
 |---|---|---|---|
-| **IaC** | [`terraform`](skills/terraform/SKILL.md) | Terraform review, scaffolding and provider upgrades for AWS and Azure | `**/*.tf`, `**/*.tfvars` |
+| **IaC** | [`terraform`](skills/terraform/SKILL.md) | Terraform review, scaffolding and provider upgrades for AWS, Azure, Google Cloud and DigitalOcean | `**/*.tf`, `**/*.tfvars` |
 |  | [`terraform-wrapper`](skills/terraform-wrapper/SKILL.md) | CloudDrove wrapper-module pattern, SOC2/GDPR control mapping. Supersedes `terraform` on these repos | `_modules/**/*.tf`, `environments/**/*.tf` |
 |  | [`terraform-module`](skills/terraform-module/SKILL.md) | Build and review reusable registry modules: version floors, enabled toggle, secure defaults, mocked `terraform test`, releases. Covers the clouddrove AWS, terraform-az-modules, terraform-do-modules and terraform-gcloud-modules layouts | `**/README.yaml`, `**/tests/*.tftest.hcl` |
 |  | [`terraform-plan-review`](skills/terraform-plan-review/SKILL.md) | Reviews the **plan**, not the source: what this apply destroys, replaces, or leaks | `**/tfplan*.json` |
 |  | [`ansible`](skills/ansible/SKILL.md) | Playbooks, roles and inventories for hosts outside a cluster: clouddrove `ansible-role-*` first, pinned requirements, idempotence, secrets, approved CI apply | `**/requirements.yml`, `**/playbooks/*.yml`, `**/_infra/ansible/**` |
-| **Containers** | [`kubernetes`](skills/kubernetes/SKILL.md) | Helm values review and scaffolding, workload and RBAC security (EKS, AKS) | `**/values*.yaml`, `**/Chart.yaml` |
+| **Containers** | [`kubernetes`](skills/kubernetes/SKILL.md) | Helm values review and scaffolding, workload and RBAC security (EKS, AKS, GKE, DOKS) | `**/values*.yaml`, `**/Chart.yaml` |
 |  | [`docker`](skills/docker/SKILL.md) | Dockerfile review, image size, Compose, registry workflows | `**/Dockerfile`, `**/docker-compose*.yml` |
 | **CI/CD** | [`github-actions`](skills/github-actions/SKILL.md) | Workflow review and hardening (OIDC to AWS and Azure, SHA pinning, injection) | `**/.github/workflows/*.yml` |
 |  | [`gitlab-ci`](skills/gitlab-ci/SKILL.md) | GitLab CI pipeline review and Terraform/Helm scaffolds | `**/.gitlab-ci.yml` |
@@ -87,7 +87,7 @@ A markdown file that teaches your coding agent one job properly: what to check, 
 |  | [`vulnerability-management`](skills/vulnerability-management/SKILL.md) | CVE triage by KEV, EPSS and reachability; "are we affected by CVE-X"; scanner ignores, EOL images, SBOM and VEX | `**/.trivyignore*`, `**/.grype.yaml` |
 | **Observability** | [`observability`](skills/observability/SKILL.md) | Logging, retention, metrics, alerts that actually page a human, tracing, SLOs | `**/prometheus*.y*ml`, `**/alertmanager*.y*ml` |
 |  | [`security-logging`](skills/security-logging/SKILL.md) | Audit/access-log posture across k8s (incl. k3s/RKE2), GKE, AKS, and CloudWatch: is it on, complete, off-host, and tamper-proof | `**/audit-policy*.yaml`, `**/kube-apiserver*.yaml` |
-| **Cost** | [`finops`](skills/finops/SKILL.md) | AWS and Azure waste detection, right-sizing, Savings Plans/RIs, EKS cost | manual |
+| **Cost** | [`finops`](skills/finops/SKILL.md) | AWS, Azure, Google Cloud and DigitalOcean waste detection, right-sizing, Savings Plans/RIs, EKS cost | manual |
 | **Delivery** | [`deploy-readiness`](skills/deploy-readiness/SKILL.md) | Rollout strategy, production-readiness gate, rollback playbook | manual |
 |  | [`incident-response`](skills/incident-response/SKILL.md) | Runbooks that work at 03:00, on-call readiness, blameless postmortems | `**/docs/runbooks/*.md` |
 |  | [`adr`](skills/adr/SKILL.md) | Capture architectural decisions as structured ADRs | `**/docs/adr/*.md` |
@@ -108,29 +108,10 @@ Ask in your own words. Nothing to memorize.
 "are we affected by CVE-2024-3094?"
 "audit our gitlab project settings"
 "review this before I put it on-call"
-"/devops-skills:app-security-scan"                       → explicit, when you want a specific skill
+"/devops-skills:app-security-scan"          → explicit, when you want a specific skill
 ```
 
 [More prompts per skill →](_docs/CHEATSHEET.md)
-
-## What the output looks like
-
-Every review answers in the same shape, each finding carrying a stable rule ID and a `file:line`:
-
-```text
-BLOCKING: must fix before MR
-[main.tf:14] TF-STATE-001 No remote backend, so state would live on a laptop
-  → add a `backend "s3"` block with `use_lockfile = true`
-[rds.tf:31] TF-VAR-001 Hardcoded DB password in `default` → move to a variable,
-  mark `sensitive = true`, source from AWS Secrets Manager
-
-ADVISORY: should fix
-[s3.tf:8] TF-RES-001 Bucket missing required tags (Environment, Team, ManagedBy)
-
-Summary: 2 blocking issue(s), 1 advisory issue(s).
-```
-
-Those rule IDs are the point. All 220 live in [`rules/rule-ids.yaml`](rules/rule-ids.yaml), CI rejects any a skill invents, and the [auditkit](https://github.com/clouddrove-ci/auditkit) audit engine reads the same registry, so an inline finding and a deep-audit finding are the same finding.
 
 ## Mapped to the frameworks
 

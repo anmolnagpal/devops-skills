@@ -50,7 +50,7 @@ The [open Agent Skills CLI](https://github.com/vercel-labs/skills) reads this re
 
 ```bash
 npx skills add anmolnagpal/devops-skills --list          # show the 21 skills
-npx skills add anmolnagpal/devops-skills -s tf,k8s       # install two
+npx skills add anmolnagpal/devops-skills -s terraform kubernetes  # install two
 npx skills add anmolnagpal/devops-skills --all           # all skills, all detected agents
 npx skills add anmolnagpal/devops-skills -g              # user-level instead of project-level
 ```
@@ -70,7 +70,7 @@ Best when a project needs a reproducible skill set that moves only when you bump
 
 ```bash
 git submodule add https://github.com/anmolnagpal/devops-skills .devops-skills
-git -C .devops-skills checkout v1.2.0            # pin a release (see releases page)
+git -C .devops-skills checkout v3.0.0            # pin a release (see releases page)
 ./.devops-skills/scripts/install.sh --cursor --codex --project .
 git add .gitmodules .devops-skills .cursor AGENTS.md
 ```
@@ -96,3 +96,37 @@ CI carries over with the fork, so your changes keep the same six gates. Merge up
 The template ships a safe DevOps allow-list (read-only kubectl/terraform/aws/git) and a deny-list (`kubectl delete`, `terraform apply`, `terraform destroy`, `rm -rf`, `aws s3 rm`, `aws ec2 terminate-instances`). The plugin also registers two hooks: a `SessionStart` context banner and a `PreToolUse` bash-guard that blocks destructive commands.
 
 `install.sh` is idempotent: already-installed plugins, MCP servers, and symlinks are reused.
+
+## Upgrading
+
+### To 3.0 (plugin renamed)
+
+The Claude Code plugin was called `clouddrove`. It is now `devops-skills`:
+
+```text
+/plugin marketplace update devops-skills
+/plugin install devops-skills@devops-skills
+```
+
+Run both: the first retires the old plugin, the second installs the new one. Or re-run the installer. Then replace `/clouddrove:<skill>` with `/devops-skills:<skill>` in your prompts, docs and scripts. Skill names, rule IDs and `.clouddrove-waivers.yml` did not change, so `npx skills`, Cursor and Codex users have nothing to rename.
+
+### From 1.x (ten skills renamed in 2.0)
+
+Rule IDs did not change, so waivers and saved reports still match.
+
+| 1.x | 2.0 |
+|---|---|
+| `tf` | `terraform` |
+| `tf-plan` | `terraform-plan-review` |
+| `wrapper-tf` | `terraform-wrapper` |
+| `k8s` | `kubernetes` |
+| `ci` | `gitlab-ci` |
+| `github` | `github-repo` |
+| `deploy` | `deploy-readiness` |
+| `incident` | `incident-response` |
+| `appsec` | `app-security-scan` |
+| `logging` | `security-logging` |
+
+`npx skills` users: remove the old names (`npx skills remove -g tf tf-plan wrapper-tf k8s ci github deploy incident appsec logging`) and add the new ones. Cursor users: re-run the installer; it removes rules for renamed skills. On 2.0.0 already? 2.1.0 renamed `terraform-wrapper-modules` to `terraform-wrapper`.
+
+[Full changelog](../CHANGELOG.md)
