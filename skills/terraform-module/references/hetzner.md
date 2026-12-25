@@ -68,7 +68,7 @@ each `create_<feature> = false` (TFMOD-TOG-001).
 - `.tflint.hcl`, `.tfsec.yml`, `.editorconfig`; few repos have `.pre-commit-config.yaml`.
 - Workflows: shared `tf-checks.yml@v2` (one job per example), `security-checkov.yml@v2`,
   `pr-checks.yml@v2`, `pr-auto-merge.yml@v2`, plus a repo-local `ci.yml`. Review action
-  pinning with `/clouddrove:github-actions`: `ci.yml` uses tags (`actions/checkout@v7`).
+  pinning with `/devops-skills:github-actions`: `ci.yml` uses tags (`actions/checkout@v7`).
 - Releases are label driven: the repo's own `tag-release.yml` tags the next version from the
   PR label `major`, `minor` or `patch` on merge and writes `CHANGELOG.md`. No label, no
   release (TFMOD-REL-001). `.releaserc.json` is present but no workflow runs

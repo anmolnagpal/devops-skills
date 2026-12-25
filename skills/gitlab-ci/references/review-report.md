@@ -92,7 +92,7 @@ suppressed: 1
 ## Not assessed
 
 - `TF-MOD-001` — no raw AWS resources in scope, nothing to compare against a module.
-- Live-state rules — this is a source review; run `/clouddrove:terraform-plan-review` against the
+- Live-state rules — this is a source review; run `/devops-skills:terraform-plan-review` against the
   plan for anything that depends on current state.
 ```
 

@@ -193,7 +193,7 @@ Reason is mandatory. A suppression without one is itself an advisory finding:
 
 For tree-level findings with no single line (`CICD-GITOPS-004`,
 `CICD-GITOPS-006`), use the tracked `.clouddrove-waivers.yml` at repo root, same
-format as `/clouddrove:github-repo` and `/clouddrove:finops`:
+format as `/devops-skills:github-repo` and `/devops-skills:finops`:
 
 ```yaml
 waivers:
@@ -329,7 +329,7 @@ API: never renumber a shipped rule; deprecate and add. Severities are the
 plaintext secret anywhere else, so it stays `SEC-SEC-001` rather than becoming a
 GitOps-flavored duplicate: one ID, one meaning, wherever it is raised. Likewise a
 silent failed sync is an alerting gap (`OBS-MON-002`, owned by
-`/clouddrove:observability`), not a new rule. New IDs were added only for the four
+`/devops-skills:observability`), not a new rule. New IDs were added only for the four
 things that have no equivalent outside continuous reconciliation, plus ordering and
 environment separation.
 

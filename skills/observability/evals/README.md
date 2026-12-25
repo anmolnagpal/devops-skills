@@ -1,6 +1,6 @@
 # Observability skill evals
 
-Eval-driven development for the `/clouddrove:observability` review mode. Each case is an **input
+Eval-driven development for the `/devops-skills:observability` review mode. Each case is an **input
 fixture** plus the **exact rule IDs** the skill must surface on it. This makes
 "the skill catches X" provable and regression-gated, not claimed.
 
@@ -25,7 +25,7 @@ evals/
    case expects nothing. Catches typos, renamed/deleted rules, and drift between
    the catalog and the evals. No model invocation.
 
-2. **Model grading (manual / harness).** Run the `/clouddrove:observability review` skill against
+2. **Model grading (manual / harness).** Run the `/devops-skills:observability review` skill against
    each `cases/<name>/` input and compare reported rule IDs to `expected.txt`:
    - **Recall (the pass/fail gate):** every ID in `expected.txt` MUST be reported.
      A missing one = false negative = case fails. `expected.txt` is the
@@ -52,7 +52,7 @@ case. Runs in CI (`scripts/check-evals.sh`) alongside `scripts/generate.sh --che
 EVALS=1 bash scripts/run-behavioral-evals.sh observability
 ```
 
-Actually invokes `/clouddrove:observability review` against each fixture via `claude -p` and
+Actually invokes `/devops-skills:observability review` against each fixture via `claude -p` and
 diffs live output against `expected.txt` — catches a real regression (skill stops
 detecting a violation), not just doc drift. Opt-in: spends API tokens, not wired
 into the free CI gates. Run manually or on a nightly schedule.

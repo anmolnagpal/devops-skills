@@ -1,5 +1,5 @@
 ---
-description: Runbooks, on-call readiness, incident response, and blameless postmortems: write a runbook for a service, audit whether a service can be operated at 03:00 before a rotation starts, find alerts that have no runbook, run a severity and escalation model, and turn an incident timeline into a postmortem. Use when user says 'write a runbook', 'review my runbooks', 'are we ready for on-call', 'are we ready to put this service on-call', 'which alerts are missing runbooks', 'set up incident response', 'define severity levels', 'write a postmortem', 'incident retro', or when working in docs/runbooks/ or docs/incidents/. Owns the response side; /clouddrove:observability owns whether a signal exists and reaches anyone, this owns whether the human it wakes knows what to do.
+description: Runbooks, on-call readiness, incident response, and blameless postmortems: write a runbook for a service, audit whether a service can be operated at 03:00 before a rotation starts, find alerts that have no runbook, run a severity and escalation model, and turn an incident timeline into a postmortem. Use when user says 'write a runbook', 'review my runbooks', 'are we ready for on-call', 'are we ready to put this service on-call', 'which alerts are missing runbooks', 'set up incident response', 'define severity levels', 'write a postmortem', 'incident retro', or when working in docs/runbooks/ or docs/incidents/. Owns the response side; /devops-skills:observability owns whether a signal exists and reaches anyone, this owns whether the human it wakes knows what to do.
 globs: **/docs/runbooks/*.md, **/docs/incidents/*.md, **/RUNBOOK.md
 alwaysApply: false
 ---
@@ -314,16 +314,16 @@ API: never renumber a shipped rule; deprecate and add.
 
 **Why no new IDs.** Incident readiness is not a new category of defect, it is the
 existing documentation, alerting, and recovery rules asked at a different moment.
-"No runbook" is `REPO-DOC-002` whether `/clouddrove:github-repo` finds it during a repo
+"No runbook" is `REPO-DOC-002` whether `/devops-skills:github-repo` finds it during a repo
 audit or this skill finds it before a rotation starts. Minting `INC-*` duplicates
 would split one finding across two vocabularies and break dedup against auditkit,
 which is the one property the registry exists to protect.
 
-**Note on `OBS-MON-002`.** In `/clouddrove:observability` this rule is ADVISORY and
+**Note on `OBS-MON-002`.** In `/devops-skills:observability` this rule is ADVISORY and
 means "no alerting reaches a human". Here it is BLOCKING and means "the page that
 reaches a human carries no instructions". Same underlying gap, judged at the
 moment someone is about to be woken by it, which is the same
-context-escalation pattern `/clouddrove:deploy-readiness` applies to `OBS-MON-001`. The
+context-escalation pattern `/devops-skills:deploy-readiness` applies to `OBS-MON-001`. The
 escalation is documented rather than invented per finding.
 
 **Confidence gate:** report only findings you are >80% sure are real. For

@@ -1,5 +1,5 @@
 ---
-description: Build and review reusable Terraform modules that others consume from a registry: module structure, version constraints for modules (not roots), the enabled toggle, safe defaults, outputs that survive a disabled module, examples, terraform test with mock providers, generated docs and semantic releases. Covers the clouddrove terraform-aws-*, terraform-az-modules (Azure), terraform-do-modules (DigitalOcean), terraform-gcloud-modules (GCP) and terraform-hc-modules (Hetzner Cloud) layouts. Use when user says 'create a new terraform module', 'review this module PR', 'add a feature to the module', 'write module tests', 'bump the provider in this module', 'is this module ready to release', or when working in a repo named terraform-PROVIDER-NAME (for example terraform-aws-s3, terraform-azurerm-storage, terraform-digitalocean-droplet, terraform-gcp-vpc, terraform-hcloud-network) with examples/. For root configurations that call modules, use /clouddrove:terraform.
+description: Build and review reusable Terraform modules that others consume from a registry: module structure, version constraints for modules (not roots), the enabled toggle, safe defaults, outputs that survive a disabled module, examples, terraform test with mock providers, generated docs and semantic releases. Covers the clouddrove terraform-aws-*, terraform-az-modules (Azure), terraform-do-modules (DigitalOcean), terraform-gcloud-modules (GCP) and terraform-hc-modules (Hetzner Cloud) layouts. Use when user says 'create a new terraform module', 'review this module PR', 'add a feature to the module', 'write module tests', 'bump the provider in this module', 'is this module ready to release', or when working in a repo named terraform-PROVIDER-NAME (for example terraform-aws-s3, terraform-azurerm-storage, terraform-digitalocean-droplet, terraform-gcp-vpc, terraform-hcloud-network) with examples/. For root configurations that call modules, use /devops-skills:terraform.
 globs: **/README.yaml, **/tests/*.tftest.hcl, **/tests/**/*.tftest.hcl, **/examples/*/*.tf
 alwaysApply: false
 ---
@@ -102,7 +102,7 @@ performs writes and runs `terraform fmt`, `validate` and `test`.
 | **TF-OUT-002** | BLOCKING | Output exposing a secret not marked `sensitive = true` |
 | **META-SUP-001** | ADVISORY | Suppression without a reason |
 
-`TF-PROV-001` (use `~>` pins) from `/clouddrove:terraform` does **not** apply to a
+`TF-PROV-001` (use `~>` pins) from `/devops-skills:terraform` does **not** apply to a
 reusable module; `TFMOD-VER-*` replace it. Do not report both.
 
 Suppression: a comment `# tfmod-skill:ignore <RULE-ID> <reason>` on the line or the
@@ -217,7 +217,7 @@ IDs, GUIDs); use `mock_resource` defaults for those.
 
 ## Notes for Claude
 
-- A module repository's own CI workflows are reviewed by `/clouddrove:github-actions`;
+- A module repository's own CI workflows are reviewed by `/devops-skills:github-actions`;
   this skill only checks that examples and tests exist for CI to run.
 - Never remove a variable or output in a minor release; deprecate it first (keep it,
   mark the description "Deprecated: use X", remove it in the next major).

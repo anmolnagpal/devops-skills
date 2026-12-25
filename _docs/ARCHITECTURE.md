@@ -125,7 +125,7 @@ Do this once per project repo. Every skill above reads it before reviewing, whic
 
 | Instead of… | You get here |
 |---|---|
-| **Copy-pasting the same prompt** into every repo | One versioned source, auto-triggers on file globs, namespaced `/clouddrove:<skill>`. Edit once, everyone pulls the update |
+| **Copy-pasting the same prompt** into every repo | One versioned source, auto-triggers on file globs, namespaced `/devops-skills:<skill>`. Edit once, everyone pulls the update |
 | **A generic skill pack** | Opinionated DevOps depth: real Terraform/EKS/Helm/FinOps/OWASP review and scaffolding, not vibes |
 | **A static linter** (tfsec, checkov, hadolint) | In-context reasoning *and* scaffolding *and* explanation, in your editor. Linters still win on deterministic pattern checks, so run both |
 | **Claude-only skills** | One source emits Cursor `.mdc` and Codex `AGENTS.md` too, so you get the same review across all three tools |
@@ -193,6 +193,6 @@ Upgrading:
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/anmolnagpal/devops-skills/main/scripts/bootstrap.sh)"
 ```
 
-Same command as install; it pulls the latest and re-runs. In Claude Code alone: `/plugin update clouddrove@devops-skills`. On a submodule pin, checkout the new tag and re-run `scripts/install.sh`. Rule IDs are treated as a public contract: an ID's meaning never changes silently, and removals are called out in the CHANGELOG.
+Same command as install; it pulls the latest and re-runs. In Claude Code alone: `/plugin update devops-skills@devops-skills`. On a submodule pin, checkout the new tag and re-run `scripts/install.sh`. Rule IDs are treated as a public contract: an ID's meaning never changes silently, and removals are called out in the CHANGELOG.
 
 ---

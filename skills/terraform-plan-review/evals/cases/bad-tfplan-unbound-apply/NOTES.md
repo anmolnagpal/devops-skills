@@ -7,7 +7,7 @@ Two findings that source review structurally cannot see.
 flag is additional metadata, not the cause of exposure. Anyone with read access
 to a published JSON artifact has the
 production database password. The `.tf` source may well have sourced it from a
-variable; that is not the point, and `/clouddrove:terraform`'s `TF-VAR-001` would not fire
+variable; that is not the point, and `/devops-skills:terraform`'s `TF-VAR-001` would not fire
 on it.
 
 `TF-PLAN-006` — the plan job writes `-out=tfplan` and the apply job never receives

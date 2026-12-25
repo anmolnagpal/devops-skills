@@ -116,4 +116,4 @@ pattern to copy into new code:
   `terraform_validate`.
 - Workflows call `clouddrove/github-shared-workflows` reusable workflows: one
   `smurf-tf-checks` job per example, `tf-lint`, `checkov`, `tag-release` on merge. Review
-  the pinning of those calls with `/clouddrove:github-actions`.
+  the pinning of those calls with `/devops-skills:github-actions`.

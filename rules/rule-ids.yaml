@@ -1,7 +1,7 @@
 # Canonical rule-ID registry — shared vocabulary for ClouDrove DevOps tooling.
 #
 # This is the single source of truth for the rule IDs that review skills emit.
-# Both this repo (the `clouddrove` Claude Code plugin) and the auditkit audit
+# Both this repo (the `devops-skills` Claude Code plugin) and the auditkit audit
 # engine reference these IDs so findings line up and never drift.
 #
 # Format: <DOMAIN>-<CATEGORY>-<NNN>. Each entry is `id: one-line meaning`.
@@ -261,7 +261,7 @@ VULN:
   VULN-SBOM-001: 'release artifacts built without an SBOM'
 
 # ── Skill-local: CloudDrove wrapper Terraform (wrapper-tf only) ────────────────
-# These are specific to the /clouddrove:terraform-wrapper skill and not part of the
+# These are specific to the /devops-skills:terraform-wrapper skill and not part of the
 # generic shared audit vocabulary. Skill-local means the skill's own Rule
 # Catalog table is the source of truth for meaning — this registry mirrors it
 # so check-rule-ids.sh has something to validate IDs against, but if the two

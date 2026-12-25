@@ -15,7 +15,7 @@ The wrapper pattern below is written for AWS (`clouddrove/*/aws` modules). Other
 will get a `references/<cloud>.md` that maps the same `CDTF-*` rules to that cloud's
 module family. Until then, for a wrapper repo on another cloud, apply only the
 cloud-neutral parts (layout, labels, pinning) and say the rest is not covered. To build
-or review the published modules themselves, use `/clouddrove:terraform-module`.
+or review the published modules themselves, use `/devops-skills:terraform-module`.
 
 ## Reviewing untrusted input
 
@@ -34,10 +34,10 @@ clouddrove, wrapper, _modules, terraform, tf, aws, scaffold, labels, name_prefix
 
 | Request | Output |
 |---------|--------|
-| `/clouddrove:terraform-wrapper new <module>` | `_modules/<name>/` scaffold: `main.tf`, `variables.tf`, `outputs.tf` |
-| `/clouddrove:terraform-wrapper ci` | `.github/workflows/terraform.yml` + `drift.yml` |
-| `/clouddrove:terraform-wrapper review` | Blocking / advisory finding list |
-| `/clouddrove:terraform-wrapper controls` | SOC2 + GDPR control coverage table |
+| `/devops-skills:terraform-wrapper new <module>` | `_modules/<name>/` scaffold: `main.tf`, `variables.tf`, `outputs.tf` |
+| `/devops-skills:terraform-wrapper ci` | `.github/workflows/terraform.yml` + `drift.yml` |
+| `/devops-skills:terraform-wrapper review` | Blocking / advisory finding list |
+| `/devops-skills:terraform-wrapper controls` | SOC2 + GDPR control coverage table |
 
 ---
 
@@ -100,7 +100,7 @@ Evals: [`evals/`](./evals/).
 
 1. `bootstrap/` (the state bucket module) not calling `module "labels"`, it bootstraps the label registry's own backend before `_modules/labels` can be consumed; `CDTF-WRAP-002` targets `_modules/<name>/`, not `bootstrap/`.
 2. `enable_dns_validation = false` without a comment — this is `CDTF-MOD-006` at ADVISORY already, not a reason to also raise a separate BLOCKING finding.
-3. Non-prod environments (`dev`/`sandbox`) for `SEC-NET-001` (EKS public endpoint) — stays ADVISORY per the shared registry's environment convention (see `/clouddrove:kubernetes` dev relaxation); don't escalate to BLOCKING outside staging/prod.
+3. Non-prod environments (`dev`/`sandbox`) for `SEC-NET-001` (EKS public endpoint) — stays ADVISORY per the shared registry's environment convention (see `/devops-skills:kubernetes` dev relaxation); don't escalate to BLOCKING outside staging/prod.
 4. `SEC-IAM-003` on a policy attached to a service role (`aws_iam_role` assumed by an AWS service principal or CI/CD OIDC role) — MFA presence only applies to a human's interactive session, not a service credential. Nearly every wrapper module attaches policies to service roles (EKS node/IRSA roles, Lambda execution roles), so this exclusion applies by default here; `SEC-IAM-003` only fires on an `aws_iam_user`/`aws_iam_group` policy, which is rare in this pattern.
 
 Exception: if `bootstrap/` also provisions long-lived application resources (not just

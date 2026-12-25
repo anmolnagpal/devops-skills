@@ -6,6 +6,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.0.0] - 2026-12-25
+
+Upgrade notes: the plugin is now called `devops-skills`. Run
+`/plugin marketplace update devops-skills`, then
+`/plugin install devops-skills@devops-skills`, or re-run the installer. Replace `/clouddrove:<skill>` with `/devops-skills:<skill>` in your own
+prompts, docs and scripts. `npx skills`, Cursor and Codex installs keep their skill names.
+
+### Changed (BREAKING)
+
+- **Plugin renamed from `clouddrove` to `devops-skills`**, to match the repository name.
+  Install with `/plugin install devops-skills@devops-skills`; skills are called as
+  `/devops-skills:<skill>`. A `renames` entry in `marketplace.json` retires the old
+  name on existing installs, so skills do not load twice. Skill names, rule IDs and
+  `.clouddrove-waivers.yml` are unchanged.
+
 ### Added
 
 - `kubernetes`: cluster upgrade reference (`references/cluster-upgrade.md`): one minor at a

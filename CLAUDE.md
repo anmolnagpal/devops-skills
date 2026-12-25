@@ -30,7 +30,7 @@ These rules apply to every push originating from this repo. They override defaul
 
 ## Purpose
 
-This repo distributes reusable Claude Code **skills**, **plugins**, and **MCP servers** to the team. Skills are markdown files that encode DevOps best practices; they ship as the **`clouddrove` plugin** (this repo is also its own marketplace), installed via `claude plugin install clouddrove@devops-skills`, alongside the team plugins and MCP servers wired by the install scripts.
+This repo distributes reusable Claude Code **skills**, **plugins**, and **MCP servers** to the team. Skills are markdown files that encode DevOps best practices; they ship as the **`devops-skills` plugin** (this repo is also its own marketplace), installed via `claude plugin install devops-skills@devops-skills`, alongside the team plugins and MCP servers wired by the install scripts.
 
 ## Validation commands
 
@@ -70,7 +70,7 @@ Edit `skills/<name>/SKILL.md` → run `bash scripts/generate.sh` → commit `.cu
 ## Repository Structure
 
 ```
-.claude-plugin/  ← plugin.json (clouddrove plugin) + marketplace.json (this repo = its own marketplace)
+.claude-plugin/  ← plugin.json (devops-skills plugin) + marketplace.json (this repo = its own marketplace)
 skills/          ← Canonical skill sources, one dir per skill (edit here)
   <name>/SKILL.md   ← the skill body
   <name>/evals/     ← static eval fixtures + validate.sh (review skills)
@@ -83,13 +83,13 @@ index.json       ← Generated machine-readable skill catalog (do not hand-edit)
 FRAMEWORKS.md    ← Generated MITRE ATT&CK / NIST CSF 2.0 / D3FEND coverage doc (do not hand-edit)
 agents/          ← Reserved for Claude agents (currently empty)
 scripts/         ← bootstrap, install (dispatcher), install-{claude,cursor,codex}, generate, generate-index, mcp, set-aws-profile
-config/          ← plugins.txt, marketplaces.txt (external team plugins, not clouddrove)
+config/          ← plugins.txt, marketplaces.txt (external team plugins, not devops-skills)
 templates/       ← CLAUDE.md template to copy into project repos
 _docs/           ← CHEATSHEET.md with example prompts
 _test/           ← Dockerfile + test.sh for Docker-based install testing
 ```
 
-Skills install as the **`clouddrove` plugin** served from this repo's own marketplace (`.claude-plugin/marketplace.json`). `install-claude.sh` runs `claude plugin marketplace add <repo>` + `claude plugin install clouddrove@devops-skills`, so skills are namespaced `/clouddrove:<skill>` natively — no per-skill symlinks.
+Skills install as the **`devops-skills` plugin** served from this repo's own marketplace (`.claude-plugin/marketplace.json`). `install-claude.sh` runs `claude plugin marketplace add <repo>` + `claude plugin install devops-skills@devops-skills`, so skills are namespaced `/devops-skills:<skill>` natively — no per-skill symlinks.
 
 ## Skill Architecture
 
@@ -132,23 +132,23 @@ allowed-tools:            # Optional: restrict available tools
 
 | Skill (Claude slash) | Source | Auto-triggers on |
 |-------|------|-----------------|
-| `/clouddrove:terraform` | `skills/terraform/SKILL.md` | `**/*.tf`, `**/*.tfvars` |
-| `/clouddrove:kubernetes` | `skills/kubernetes/SKILL.md` | `**/values*.yaml`, `**/Chart.yaml`, Helm templates |
-| `/clouddrove:gitlab-ci` | `skills/gitlab-ci/SKILL.md` | `**/.gitlab-ci.yml` |
-| `/clouddrove:github-actions` | `skills/github-actions/SKILL.md` | `**/.github/workflows/*.yml` |
-| `/clouddrove:github-repo` | `skills/github-repo/SKILL.md` | `**/CODEOWNERS`, `**/.github/dependabot.yml` |
-| `/clouddrove:owasp` | `skills/owasp/SKILL.md` | Manual only |
-| `/clouddrove:app-security-scan` | `skills/app-security-scan/SKILL.md` | Manual only |
-| `/clouddrove:docker` | `skills/docker/SKILL.md` | `**/Dockerfile`, `**/docker-compose*.yml` |
-| `/clouddrove:finops` | `skills/finops/SKILL.md` | Manual only |
-| `/clouddrove:deploy-readiness` | `skills/deploy-readiness/SKILL.md` | Manual only |
-| `/clouddrove:adr` | `skills/adr/SKILL.md` | `**/docs/adr/*.md` |
-| `/clouddrove:terraform-wrapper` | `skills/terraform-wrapper/SKILL.md` | `_modules/**/*.tf`, `environments/**/*.tf` |
-| `/clouddrove:terraform-plan-review` | `skills/terraform-plan-review/SKILL.md` | `**/tfplan*.json`, `**/*.tfplan.json` |
-| `/clouddrove:gitops` | `skills/gitops/SKILL.md` | `**/argocd/**/*.yaml`, `**/flux-system/**/*.yaml`, `**/*helmrelease*.yaml` |
-| `/clouddrove:observability` | `skills/observability/SKILL.md` | `**/prometheus*.yaml`, `**/alertmanager*.yaml`, `**/servicemonitor*.yaml` |
-| `/clouddrove:incident-response` | `skills/incident-response/SKILL.md` | `**/docs/runbooks/*.md`, `**/docs/incidents/*.md`, `**/RUNBOOK.md` |
-| `/clouddrove:security-logging` | `skills/security-logging/SKILL.md` | `**/audit-policy*.yaml`, `**/kube-apiserver*.yaml` |
+| `/devops-skills:terraform` | `skills/terraform/SKILL.md` | `**/*.tf`, `**/*.tfvars` |
+| `/devops-skills:kubernetes` | `skills/kubernetes/SKILL.md` | `**/values*.yaml`, `**/Chart.yaml`, Helm templates |
+| `/devops-skills:gitlab-ci` | `skills/gitlab-ci/SKILL.md` | `**/.gitlab-ci.yml` |
+| `/devops-skills:github-actions` | `skills/github-actions/SKILL.md` | `**/.github/workflows/*.yml` |
+| `/devops-skills:github-repo` | `skills/github-repo/SKILL.md` | `**/CODEOWNERS`, `**/.github/dependabot.yml` |
+| `/devops-skills:owasp` | `skills/owasp/SKILL.md` | Manual only |
+| `/devops-skills:app-security-scan` | `skills/app-security-scan/SKILL.md` | Manual only |
+| `/devops-skills:docker` | `skills/docker/SKILL.md` | `**/Dockerfile`, `**/docker-compose*.yml` |
+| `/devops-skills:finops` | `skills/finops/SKILL.md` | Manual only |
+| `/devops-skills:deploy-readiness` | `skills/deploy-readiness/SKILL.md` | Manual only |
+| `/devops-skills:adr` | `skills/adr/SKILL.md` | `**/docs/adr/*.md` |
+| `/devops-skills:terraform-wrapper` | `skills/terraform-wrapper/SKILL.md` | `_modules/**/*.tf`, `environments/**/*.tf` |
+| `/devops-skills:terraform-plan-review` | `skills/terraform-plan-review/SKILL.md` | `**/tfplan*.json`, `**/*.tfplan.json` |
+| `/devops-skills:gitops` | `skills/gitops/SKILL.md` | `**/argocd/**/*.yaml`, `**/flux-system/**/*.yaml`, `**/*helmrelease*.yaml` |
+| `/devops-skills:observability` | `skills/observability/SKILL.md` | `**/prometheus*.yaml`, `**/alertmanager*.yaml`, `**/servicemonitor*.yaml` |
+| `/devops-skills:incident-response` | `skills/incident-response/SKILL.md` | `**/docs/runbooks/*.md`, `**/docs/incidents/*.md`, `**/RUNBOOK.md` |
+| `/devops-skills:security-logging` | `skills/security-logging/SKILL.md` | `**/audit-policy*.yaml`, `**/kube-apiserver*.yaml` |
 
 Backlog spec drafts (not active): `_docs/specs/` — aws-cost, aws-security, azure-cost, azure-security, gcp-cost, gcp-security, kubernetes-cost, kubernetes-security.
 

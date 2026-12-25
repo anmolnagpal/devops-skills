@@ -52,7 +52,7 @@ case. Runs in CI (`scripts/check-evals.sh`) alongside `scripts/generate.sh --che
 EVALS=1 bash scripts/run-behavioral-evals.sh k8s
 ```
 
-Actually invokes `/clouddrove:kubernetes review` against each fixture via `claude -p` and
+Actually invokes `/devops-skills:kubernetes review` against each fixture via `claude -p` and
 diffs live output against `expected.txt` — catches a real regression (skill stops
 detecting a violation), not just doc drift. Opt-in: spends API tokens, not wired
 into the free CI gates. Run manually or on a nightly schedule.

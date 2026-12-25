@@ -6,20 +6,20 @@ Real example prompts for every skill, plugin, and MCP server in this repo.
 
 ## Tips
 
-> **Command namespacing** — these skills ship as the `clouddrove` plugin, so in Claude Code the slash commands are namespaced: `/clouddrove:terraform`, `/clouddrove:kubernetes`, etc. Examples below use the short `/terraform` form for brevity — prefix with `clouddrove:` when typing them.
+> **Command namespacing** — these skills ship as the `devops-skills` plugin, so in Claude Code the slash commands are namespaced: `/devops-skills:terraform`, `/devops-skills:kubernetes`, etc. Examples below use the short `/terraform` form for brevity — prefix with `devops-skills:` when typing them.
 
 **Auto-trigger** — skills activate automatically when you open relevant files. You don't need to type the skill name:
-- `*.tf` / `*.tfvars` → `/terraform` (or `/clouddrove:terraform-wrapper` if the repo has an `_modules/` directory)
+- `*.tf` / `*.tfvars` → `/terraform` (or `/devops-skills:terraform-wrapper` if the repo has an `_modules/` directory)
 - `values.yaml`, `Chart.yaml`, Helm templates → `/kubernetes`
 - `.gitlab-ci.yml` → `/gitlab-ci`
 - `.github/workflows/*.yml` → `/github-actions`
 - `CODEOWNERS`, `.github/dependabot.yml`, PR/issue templates → `/github-repo`
 - `Dockerfile`, `docker-compose*.yml` → `/docker`
-- `_modules/**/*.tf`, `environments/**/*.tf`, `.github/workflows/terraform.yml` → `/clouddrove:terraform-wrapper`
+- `_modules/**/*.tf`, `environments/**/*.tf`, `.github/workflows/terraform.yml` → `/devops-skills:terraform-wrapper`
 
 **Which Terraform skill?** Two skills cover Terraform — pick one per repo:
 - `/terraform` — generic Terraform / `terraform-aws-modules` ecosystem
-- `/clouddrove:terraform-wrapper` — repo wraps `clouddrove/*/aws` modules under `_modules/` (team standard)
+- `/devops-skills:terraform-wrapper` — repo wraps `clouddrove/*/aws` modules under `_modules/` (team standard)
 
 Don't mix them in the same repo — they give conflicting recommendations.
 
@@ -71,16 +71,16 @@ Don't mix them in the same repo — they give conflicting recommendations.
 
 ---
 
-### `/clouddrove:terraform-wrapper` — Team Standard for CloudDrove Wrapper Repos
+### `/devops-skills:terraform-wrapper` — Team Standard for CloudDrove Wrapper Repos
 
 Use on any repo where `_modules/<name>/` wraps `clouddrove/<name>/aws`. Supersedes `/terraform` on these repos.
 
 ```
-/clouddrove:terraform-wrapper new monitoring       # Scaffold _modules/monitoring/ with module "labels" + standard vars
-/clouddrove:terraform-wrapper new vpc              # Scaffold _modules/vpc/
-/clouddrove:terraform-wrapper ci                   # Generate .github/workflows/terraform.yml + drift.yml
-/clouddrove:terraform-wrapper review               # Pre-PR check: wrapper pattern, naming, CloudDrove gotchas, security baseline
-/clouddrove:terraform-wrapper controls             # SOC2 CC6/CC7/C1/A1 + GDPR Art.5/25/32/33 coverage table
+/devops-skills:terraform-wrapper new monitoring       # Scaffold _modules/monitoring/ with module "labels" + standard vars
+/devops-skills:terraform-wrapper new vpc              # Scaffold _modules/vpc/
+/devops-skills:terraform-wrapper ci                   # Generate .github/workflows/terraform.yml + drift.yml
+/devops-skills:terraform-wrapper review               # Pre-PR check: wrapper pattern, naming, CloudDrove gotchas, security baseline
+/devops-skills:terraform-wrapper controls             # SOC2 CC6/CC7/C1/A1 + GDPR Art.5/25/32/33 coverage table
 ```
 
 **Example conversations:**
@@ -211,7 +211,7 @@ Use on any repo where `_modules/<name>/` wraps `clouddrove/<name>/aws`. Supersed
 
 ---
 
-### `/clouddrove:terraform-plan-review` — Terraform Plan Review
+### `/devops-skills:terraform-plan-review` — Terraform Plan Review
 
 Run `terraform plan -out=tfplan && terraform show -json tfplan > tfplan.json`
 first. The skill reads the artifact; it never runs Terraform itself.
@@ -228,7 +228,7 @@ first. The skill reads the artifact; it never runs Terraform itself.
 
 ---
 
-### `/clouddrove:gitops` — Argo CD / Flux
+### `/devops-skills:gitops` — Argo CD / Flux
 
 **Example conversations:**
 ```
@@ -243,7 +243,7 @@ first. The skill reads the artifact; it never runs Terraform itself.
 
 ---
 
-### `/clouddrove:observability` — Monitoring, Alerting, SLOs
+### `/devops-skills:observability` — Monitoring, Alerting, SLOs
 
 **Example conversations:**
 ```
@@ -259,7 +259,7 @@ first. The skill reads the artifact; it never runs Terraform itself.
 
 ---
 
-### `/clouddrove:incident-response` — Runbooks, On-call, Postmortems
+### `/devops-skills:incident-response` — Runbooks, On-call, Postmortems
 
 **Example conversations:**
 ```

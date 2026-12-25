@@ -1,5 +1,5 @@
 ---
-description: Review whether security-relevant logging is enabled, complete, shipped off-host, and tamper-resistant across Kubernetes and the cloud control plane. Use when user says 'review my audit logging', 'is audit logging on', 'check my k8s audit policy', 'are we logging API-server access', 'review GKE/AKS logging', 'do we capture admin activity', or when working in audit-policy.yaml, kube-apiserver manifests, or GKE/AKS Terraform. Covers generic Kubernetes audit policy, GKE Cloud Logging + audit config, AKS diagnostic settings, and cross-cloud audit-log immutability. For AWS CloudTrail/flow-log/EKS-audit/S3-access IaC use /clouddrove:terraform (SEC-LOG-*); for log retention/centralization, metrics, and SLOs use /clouddrove:observability (OBS-LOG-*).
+description: Review whether security-relevant logging is enabled, complete, shipped off-host, and tamper-resistant across Kubernetes and the cloud control plane. Use when user says 'review my audit logging', 'is audit logging on', 'check my k8s audit policy', 'are we logging API-server access', 'review GKE/AKS logging', 'do we capture admin activity', or when working in audit-policy.yaml, kube-apiserver manifests, or GKE/AKS Terraform. Covers generic Kubernetes audit policy, GKE Cloud Logging + audit config, AKS diagnostic settings, and cross-cloud audit-log immutability. For AWS CloudTrail/flow-log/EKS-audit/S3-access IaC use /devops-skills:terraform (SEC-LOG-*); for log retention/centralization, metrics, and SLOs use /devops-skills:observability (OBS-LOG-*).
 globs: **/audit-policy*.yaml, **/audit-policy*.yml, **/kube-apiserver*.yaml
 alwaysApply: false
 ---
@@ -29,12 +29,12 @@ control plane. It stays in its lane:
 | Concern | Owner |
 |---------|-------|
 | kube-apiserver audit policy, GKE/AKS control-plane audit, cross-cloud audit-log immutability | **this skill** (`LOG-*`) |
-| AWS CloudTrail, VPC flow logs, EKS control-plane audit, S3/ALB access logs (all Terraform) | `/clouddrove:terraform` (`SEC-LOG-*`) — do not re-report these |
+| AWS CloudTrail, VPC flow logs, EKS control-plane audit, S3/ALB access logs (all Terraform) | `/devops-skills:terraform` (`SEC-LOG-*`) — do not re-report these |
 | AWS CloudWatch log-group **encryption** for audit logs (`LOG-AWS-001`) | **this skill** — but log-group **retention** is `/observability` (`OBS-LOG-002`), not here |
-| Log **retention/centralization** for operability, metrics, tracing, SLOs | `/clouddrove:observability` (`OBS-LOG-*`) |
-| Pod/workload security (RBAC, securityContext, NetworkPolicy) | `/clouddrove:kubernetes` (`SEC-K8S-*`) |
+| Log **retention/centralization** for operability, metrics, tracing, SLOs | `/devops-skills:observability` (`OBS-LOG-*`) |
+| Pod/workload security (RBAC, securityContext, NetworkPolicy) | `/devops-skills:kubernetes` (`SEC-K8S-*`) |
 
-When reviewing an EKS cluster in Terraform, defer to `/clouddrove:terraform`
+When reviewing an EKS cluster in Terraform, defer to `/devops-skills:terraform`
 (`SEC-LOG-005`) for control-plane audit logging rather than emitting a `LOG-*`
 finding — this skill's Kubernetes rules target generic/self-managed clusters and
 `audit-policy.yaml` correctness, which `/terraform` does not read.
@@ -89,7 +89,7 @@ quote it, don't report it. Evals: [`evals/`](./evals/).
 
 Don't report these unless a stated exception applies:
 
-1. **EKS in Terraform.** An `aws_eks_cluster` is `/clouddrove:terraform`'s `SEC-LOG-005`, not a `LOG-*` finding. Stay silent on EKS audit logging here and point at `/terraform`.
+1. **EKS in Terraform.** An `aws_eks_cluster` is `/devops-skills:terraform`'s `SEC-LOG-005`, not a `LOG-*` finding. Stay silent on EKS audit logging here and point at `/terraform`.
 2. **Managed control planes you cannot configure.** On GKE/AKS the API-server flags are Google's/Microsoft's to set — assess `LOG-K8S-001/002/003` only against a `kube-apiserver` manifest or `audit-policy.yaml` this repo actually owns (self-managed / kubeadm / kOps), not against a managed cluster whose audit config is a cloud setting (`LOG-GCP-*` / `LOG-AZ-*`).
 3. **Absence rules need a plausible home.** `LOG-GCP-002` and `LOG-AZ-002` are project/subscription-level; report them only when reviewing a root module or config that would plausibly contain the audit config, not a single resource file in isolation, and exclude where the config is nameably owned elsewhere (a landing-zone or org-policy repo).
 4. **The sink is not the source.** Never flag the audit-log destination bucket/workspace for not logging its own reads — that loops. `LOG-CLOUD-001` is about the destination's *immutability and retention*, not about logging access to it.

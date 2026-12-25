@@ -129,7 +129,7 @@ for the PM** list covering anything you assumed or could not determine.
 
 ## /ansible
 
-  - **Use when**: Write and review Ansible for servers outside Kubernetes: playbooks, roles, inventories, requirements.yml, ansible-lint and Molecule, and the CI job that runs them. Reuses the clouddrove ansible-role-* roles before writing a new one. Use when user says 'write a playbook', 'review this ansible', 'set up this VM with ansible', 'bootstrap k3s on a server', 'is this role idempotent', 'add a molecule test', or when working in *.yml under playbooks/, roles/, inventories/ or an _infra/ansible directory, or with requirements.yml, ansible.cfg or .ansible-lint. For Helm or manifests on a running cluster, use /clouddrove:kubernetes.
+  - **Use when**: Write and review Ansible for servers outside Kubernetes: playbooks, roles, inventories, requirements.yml, ansible-lint and Molecule, and the CI job that runs them. Reuses the clouddrove ansible-role-* roles before writing a new one. Use when user says 'write a playbook', 'review this ansible', 'set up this VM with ansible', 'bootstrap k3s on a server', 'is this role idempotent', 'add a molecule test', or when working in *.yml under playbooks/, roles/, inventories/ or an _infra/ansible directory, or with requirements.yml, ansible.cfg or .ansible-lint. For Helm or manifests on a running cluster, use /devops-skills:kubernetes.
   - **Auto-load for**: `**/ansible.cfg`, `**/.ansible-lint`, `**/requirements.yml`, `**/playbooks/*.yml`, `**/roles/*/tasks/*.yml`, `**/molecule/*/molecule.yml`, `**/_infra/ansible/**/*.yml`
 
 # Ansible Skill
@@ -368,10 +368,10 @@ A partial run never counts as the idempotence proof.
 
 ## Notes for Claude
 
-- CI workflow syntax, permissions and action pinning are `/clouddrove:github-actions`.
+- CI workflow syntax, permissions and action pinning are `/devops-skills:github-actions`.
   This skill only checks that lint, check mode and the approval gate exist.
-- k3s workloads after the node is up are `/clouddrove:kubernetes` and
-  `/clouddrove:gitops`. This skill stops at a running node and its kubeconfig.
+- k3s workloads after the node is up are `/devops-skills:kubernetes` and
+  `/devops-skills:gitops`. This skill stops at a running node and its kubeconfig.
 
 **References:** [`references/clouddrove-roles.md`](references/clouddrove-roles.md)
 (the role list, install source and OS support), [`references/review-report.md`](references/review-report.md).
@@ -390,7 +390,7 @@ an issue, a CI log), put the report there in that place's format instead.
 # Application Security Skill
 
 Static, tool-driven review of an application's dependency supply chain and its
-HTTP-facing security posture — distinct from `/clouddrove:owasp`'s judgment-heavy,
+HTTP-facing security posture — distinct from `/devops-skills:owasp`'s judgment-heavy,
 per-finding code review. This skill has a fixed rule catalog with fixture evals,
 like `docker`/`kubernetes`/`terraform`, not `owasp`'s contextual per-finding severity model.
 
@@ -516,7 +516,7 @@ advisory finding: `META-SUP-001`. A suppression missing its reason doesn't suppr
 
 For `SEC-DEP-001`, where there's no line to attach a comment to (a transitive
 lockfile entry), use a tracked `.clouddrove-waivers.yml` at repo root instead,
-same format as `/clouddrove:github-repo` and `/clouddrove:finops`:
+same format as `/devops-skills:github-repo` and `/devops-skills:finops`:
 
 ```yaml
 waivers:
@@ -635,8 +635,8 @@ State which mechanism the repo already has before recommending one it doesn't.
 
 ## READINESS — Production gate
 
-A readiness finding *is* the same finding `/clouddrove:kubernetes`, `/clouddrove:gitlab-ci`,
-`/clouddrove:github-actions`, or `/clouddrove:terraform` would raise on the same repo,
+A readiness finding *is* the same finding `/devops-skills:kubernetes`, `/devops-skills:gitlab-ci`,
+`/devops-skills:github-actions`, or `/devops-skills:terraform` would raise on the same repo,
 surfaced at the gate — this skill does not re-derive its own checks for Helm values,
 pipelines, workflows, or Terraform.
 
@@ -646,9 +646,9 @@ repo and collect its real findings:**
 1. Identify which artifacts exist (Glob for `values.yaml`/`Chart.yaml`, `Dockerfile`,
    `.gitlab-ci.yml`, `.github/workflows/*.yml`, `*.tf`).
 2. For each artifact present, run its skill in review mode
-   (`/clouddrove:kubernetes review <env>`, `/clouddrove:docker review`, `/clouddrove:gitlab-ci
-   review`, `/clouddrove:github-actions review`, `/clouddrove:terraform review` or
-   `/clouddrove:terraform-wrapper review`) and capture its BLOCKING/ADVISORY findings.
+   (`/devops-skills:kubernetes review <env>`, `/devops-skills:docker review`, `/devops-skills:gitlab-ci
+   review`, `/devops-skills:github-actions review`, `/devops-skills:terraform review` or
+   `/devops-skills:terraform-wrapper review`) and capture its BLOCKING/ADVISORY findings.
 3. Pull forward every BLOCKING finding into the READINESS gate as-is (same rule ID,
    same `file:line`) — do not restate or re-judge it. ADVISORY findings pull forward
    as ADVISORY.
@@ -670,7 +670,7 @@ Skills run: k8s ✓, docker ✓, github-actions ✓, tf ✗ (not run — see bel
 
 [... BLOCKING/ADVISORY findings from the skills that DID run ...]
 
-Gate: INCOMPLETE — tf artifacts found but /clouddrove:terraform review was not run.
+Gate: INCOMPLETE — tf artifacts found but /devops-skills:terraform review was not run.
 Re-run including that skill before treating this as a readiness verdict.
 ```
 
@@ -1241,10 +1241,10 @@ This skill covers AWS cost optimization: identifying waste, right-sizing workloa
 
 **References:** Load reference files on demand. Do not pre-load all references.
 
-**Invocation:** `/clouddrove:finops` followed by the task, for example:
-- `/clouddrove:finops audit [account-or-profile]`: account-wide waste audit (idle resources, untagged spend, gp2 volumes, old snapshots)
-- `/clouddrove:finops rightsize [resource-id]`: analyze a workload (EC2 / RDS / ASG) and recommend instance/RDS sizing
-- `/clouddrove:finops commit`: recommend a coordinated reservation portfolio (Savings Plans + RDS/ElastiCache/OpenSearch RIs)
+**Invocation:** `/devops-skills:finops` followed by the task, for example:
+- `/devops-skills:finops audit [account-or-profile]`: account-wide waste audit (idle resources, untagged spend, gp2 volumes, old snapshots)
+- `/devops-skills:finops rightsize [resource-id]`: analyze a workload (EC2 / RDS / ASG) and recommend instance/RDS sizing
+- `/devops-skills:finops commit`: recommend a coordinated reservation portfolio (Savings Plans + RDS/ElastiCache/OpenSearch RIs)
 
 ---
 
@@ -1308,7 +1308,7 @@ claim about the rest. Tag every recommendation with its rule ID and $-impact.
 
 **Waiver mechanism:** a repo may accept a known cost trade-off (e.g. Multi-AZ kept in
 non-prod for load-test parity) via a tracked `.clouddrove-waivers.yml` at repo root —
-shared format and location with `/clouddrove:github-repo`:
+shared format and location with `/devops-skills:github-repo`:
 
 ```yaml
 waivers:
@@ -1987,7 +1987,7 @@ put the report there in that place's format and do not propose or name a `docs/r
 
 ## /github-repo
 
-  - **Use when**: GitHub repository operations: PRs, issues, releases, branch protection, CODEOWNERS, Dependabot, and repo settings audits. Use when user says 'review my PR', 'create a release', 'cut a release', 'tag a release', 'set up branch protection', 'add CODEOWNERS', 'audit repo settings', 'is Dependabot configured', or asks about GitHub repo configuration. Repo settings and metadata, not workflow files; /clouddrove:github-actions owns .github/workflows. For GitLab projects use /clouddrove:gitlab-repo.
+  - **Use when**: GitHub repository operations: PRs, issues, releases, branch protection, CODEOWNERS, Dependabot, and repo settings audits. Use when user says 'review my PR', 'create a release', 'cut a release', 'tag a release', 'set up branch protection', 'add CODEOWNERS', 'audit repo settings', 'is Dependabot configured', or asks about GitHub repo configuration. Repo settings and metadata, not workflow files; /devops-skills:github-actions owns .github/workflows. For GitLab projects use /devops-skills:gitlab-repo.
   - **Auto-load for**: `**/.github/CODEOWNERS`, `**/CODEOWNERS`, `**/.github/pull_request_template.md`, `**/.github/ISSUE_TEMPLATE/**`, `**/.github/dependabot.yml`
 
 # GitHub Skill
@@ -2088,7 +2088,7 @@ waivers:
 Before AUDIT, Glob/Read `.clouddrove-waivers.yml` if present. A finding whose rule ID
 appears there is suppressed — cite the waiver's reason instead of reporting the
 finding. An entry missing `reason` doesn't suppress anything and is itself a finding:
-`META-SUP-001`. This file is shared with `/clouddrove:finops` — same format, same
+`META-SUP-001`. This file is shared with `/devops-skills:finops` — same format, same
 location, one place a repo records every accepted risk from a live-state skill.
 
 **False-positive exclusions** — don't report these unless a stated exception applies:
@@ -2707,7 +2707,7 @@ put the report there in that place's format and do not propose or name a `docs/r
 
 ## /gitlab-repo
 
-  - **Use when**: GitLab project settings audit and config: protected branches, merge request approvals, CODEOWNERS, protected environments, CI/CD token and variable settings, secret push protection, Renovate, MR and issue templates, releases. Use when user says 'audit my gitlab project', 'set up protected branches', 'merge request approval rules', 'add CODEOWNERS in gitlab', 'is secret push protection on', 'gitlab project settings', 'cut a gitlab release', or asks about GitLab project or group configuration. Project settings, not pipeline files; /clouddrove:gitlab-ci owns .gitlab-ci.yml.
+  - **Use when**: GitLab project settings audit and config: protected branches, merge request approvals, CODEOWNERS, protected environments, CI/CD token and variable settings, secret push protection, Renovate, MR and issue templates, releases. Use when user says 'audit my gitlab project', 'set up protected branches', 'merge request approval rules', 'add CODEOWNERS in gitlab', 'is secret push protection on', 'gitlab project settings', 'cut a gitlab release', or asks about GitLab project or group configuration. Project settings, not pipeline files; /devops-skills:gitlab-ci owns .gitlab-ci.yml.
   - **Auto-load for**: `**/.gitlab/CODEOWNERS`, `**/.gitlab/merge_request_templates/**`, `**/.gitlab/issue_templates/**`, `**/renovate.json`, `**/renovate.json5`
 
 # GitLab Project Skill
@@ -2716,7 +2716,7 @@ Audit GitLab project settings and draft the right configuration: protected branc
 merge request approvals, CODEOWNERS, protected environments, CI/CD token and variable
 settings, secret push protection, dependency updates, templates and releases.
 
-The GitLab counterpart of `/clouddrove:github-repo`. It uses the same `REPO-*` rule IDs,
+The GitLab counterpart of `/devops-skills:github-repo`. It uses the same `REPO-*` rule IDs,
 so a waiver or report reads the same on either platform.
 
 **Audit-only.** This skill reads settings with `glab api` GET calls. It never changes a
@@ -2767,7 +2767,7 @@ When a setting is novel and no specific rule below matches, fall back to these:
 
 ## Rule Catalog
 
-Same vocabulary as `/clouddrove:github-repo`. IDs are an API: never renumber a shipped
+Same vocabulary as `/devops-skills:github-repo`. IDs are an API: never renumber a shipped
 rule; deprecate and add.
 
 | ID | Severity | Check |
@@ -2805,7 +2805,7 @@ the reason, and suggest the Free-tier substitute (for SEC-SEC-005, the
 the checkout. Quote the field and value (`"allow_force_push": true`). If you cannot quote
 it, do not report it.
 
-**Waivers:** same `.clouddrove-waivers.yml` at repo root as `/clouddrove:github-repo`:
+**Waivers:** same `.clouddrove-waivers.yml` at repo root as `/devops-skills:github-repo`:
 
 ```yaml
 waivers:
@@ -2868,7 +2868,7 @@ glab api projects/:id/security_settings
 ### Local checks (Glob and Read, not the API)
 
 - **REPO-CODE-001** file part: `CODEOWNERS`, `docs/CODEOWNERS` or `.gitlab/CODEOWNERS`.
-- **REPO-DOC-001/002/003**, **REPO-TEST-001**: same file checks as `/clouddrove:github-repo`,
+- **REPO-DOC-001/002/003**, **REPO-TEST-001**: same file checks as `/devops-skills:github-repo`,
   with templates under `.gitlab/` and the test job looked for in `.gitlab-ci.yml` and the
   files it `include:`s.
 - **REPO-DEP-001/002**: `renovate.json`, `renovate.json5`, `.gitlab/renovate.json`, or a
@@ -3186,7 +3186,7 @@ Reason is mandatory. A suppression without one is itself an advisory finding:
 
 For tree-level findings with no single line (`CICD-GITOPS-004`,
 `CICD-GITOPS-006`), use the tracked `.clouddrove-waivers.yml` at repo root, same
-format as `/clouddrove:github-repo` and `/clouddrove:finops`:
+format as `/devops-skills:github-repo` and `/devops-skills:finops`:
 
 ```yaml
 waivers:
@@ -3322,7 +3322,7 @@ API: never renumber a shipped rule; deprecate and add. Severities are the
 plaintext secret anywhere else, so it stays `SEC-SEC-001` rather than becoming a
 GitOps-flavored duplicate: one ID, one meaning, wherever it is raised. Likewise a
 silent failed sync is an alerting gap (`OBS-MON-002`, owned by
-`/clouddrove:observability`), not a new rule. New IDs were added only for the four
+`/devops-skills:observability`), not a new rule. New IDs were added only for the four
 things that have no equivalent outside continuous reconciliation, plus ordering and
 environment separation.
 
@@ -3361,7 +3361,7 @@ for the PM** list covering anything you assumed or could not determine.
 
 ## /incident-response
 
-  - **Use when**: Runbooks, on-call readiness, incident response, and blameless postmortems: write a runbook for a service, audit whether a service can be operated at 03:00 before a rotation starts, find alerts that have no runbook, run a severity and escalation model, and turn an incident timeline into a postmortem. Use when user says 'write a runbook', 'review my runbooks', 'are we ready for on-call', 'are we ready to put this service on-call', 'which alerts are missing runbooks', 'set up incident response', 'define severity levels', 'write a postmortem', 'incident retro', or when working in docs/runbooks/ or docs/incidents/. Owns the response side; /clouddrove:observability owns whether a signal exists and reaches anyone, this owns whether the human it wakes knows what to do.
+  - **Use when**: Runbooks, on-call readiness, incident response, and blameless postmortems: write a runbook for a service, audit whether a service can be operated at 03:00 before a rotation starts, find alerts that have no runbook, run a severity and escalation model, and turn an incident timeline into a postmortem. Use when user says 'write a runbook', 'review my runbooks', 'are we ready for on-call', 'are we ready to put this service on-call', 'which alerts are missing runbooks', 'set up incident response', 'define severity levels', 'write a postmortem', 'incident retro', or when working in docs/runbooks/ or docs/incidents/. Owns the response side; /devops-skills:observability owns whether a signal exists and reaches anyone, this owns whether the human it wakes knows what to do.
   - **Auto-load for**: `**/docs/runbooks/*.md`, `**/docs/incidents/*.md`, `**/RUNBOOK.md`
 
 # Incident Response Skill
@@ -3675,16 +3675,16 @@ API: never renumber a shipped rule; deprecate and add.
 
 **Why no new IDs.** Incident readiness is not a new category of defect, it is the
 existing documentation, alerting, and recovery rules asked at a different moment.
-"No runbook" is `REPO-DOC-002` whether `/clouddrove:github-repo` finds it during a repo
+"No runbook" is `REPO-DOC-002` whether `/devops-skills:github-repo` finds it during a repo
 audit or this skill finds it before a rotation starts. Minting `INC-*` duplicates
 would split one finding across two vocabularies and break dedup against auditkit,
 which is the one property the registry exists to protect.
 
-**Note on `OBS-MON-002`.** In `/clouddrove:observability` this rule is ADVISORY and
+**Note on `OBS-MON-002`.** In `/devops-skills:observability` this rule is ADVISORY and
 means "no alerting reaches a human". Here it is BLOCKING and means "the page that
 reaches a human carries no instructions". Same underlying gap, judged at the
 moment someone is about to be woken by it, which is the same
-context-escalation pattern `/clouddrove:deploy-readiness` applies to `OBS-MON-001`. The
+context-escalation pattern `/devops-skills:deploy-readiness` applies to `OBS-MON-001`. The
 escalation is documented rather than invented per finding.
 
 **Confidence gate:** report only findings you are >80% sure are real. For
@@ -4353,7 +4353,7 @@ advisory finding: `META-SUP-001`. A suppression missing its reason doesn't suppr
 
 For findings with no line to attach to (`OBS-SLO-001`, `OBS-DASH-001`), use the
 tracked `.clouddrove-waivers.yml` at repo root, same format as
-`/clouddrove:github-repo` and `/clouddrove:finops`:
+`/devops-skills:github-repo` and `/devops-skills:finops`:
 
 ```yaml
 waivers:
@@ -4506,9 +4506,9 @@ API: never renumber a shipped rule; deprecate and add. Severities are the
 
 **Why every rule here is ADVISORY.** Severity belongs to the rule ID, not to the
 skill that raised it, and `OBS-MON-001` is already ADVISORY in
-`/clouddrove:terraform-wrapper`. An observability gap is real but it is not a reason to
+`/devops-skills:terraform-wrapper`. An observability gap is real but it is not a reason to
 block a merge, so nothing in this catalog is BLOCKING. The one documented
-escalation is `/clouddrove:deploy-readiness`, where `OBS-MON-001` and `OBS-MON-002` are
+escalation is `/devops-skills:deploy-readiness`, where `OBS-MON-001` and `OBS-MON-002` are
 BLOCKING inside the production-readiness gate: shipping a first prod release with
 no way to detect failure is a release decision, not a code-review nit.
 
@@ -4549,7 +4549,7 @@ for the PM** list covering anything you assumed or could not determine.
 
 ## /owasp
 
-  - **Use when**: Security review requiring judgment about exploitability: injection and input handling, authentication and session management, authorization, secret storage and cryptography, and Agentic AI risks, against OWASP Top 10:2025 and ASVS 5.0. Use when user says 'review for security', 'is this secure', 'review this endpoint for injection', 'check for SQL injection or XSS', 'review auth/authorization', 'how are we storing secrets', 'check how we store secrets in this service', 'is this crypto correct', or when writing cryptography, session management, or AI agent code. Judges reachability and impact in this codebase; /clouddrove:app-security-scan owns the deterministic checks a tool can answer (lockfile CVEs, missing headers, wildcard CORS).
+  - **Use when**: Security review requiring judgment about exploitability: injection and input handling, authentication and session management, authorization, secret storage and cryptography, and Agentic AI risks, against OWASP Top 10:2025 and ASVS 5.0. Use when user says 'review for security', 'is this secure', 'review this endpoint for injection', 'check for SQL injection or XSS', 'review auth/authorization', 'how are we storing secrets', 'check how we store secrets in this service', 'is this crypto correct', or when writing cryptography, session management, or AI agent code. Judges reachability and impact in this codebase; /devops-skills:app-security-scan owns the deterministic checks a tool can answer (lockfile CVEs, missing headers, wildcard CORS).
 
 # OWASP Security Skill
 
@@ -4722,7 +4722,7 @@ for the PM** list covering anything you assumed or could not determine.
 
 ## /security-logging
 
-  - **Use when**: Review whether security-relevant logging is enabled, complete, shipped off-host, and tamper-resistant across Kubernetes and the cloud control plane. Use when user says 'review my audit logging', 'is audit logging on', 'check my k8s audit policy', 'are we logging API-server access', 'review GKE/AKS logging', 'do we capture admin activity', or when working in audit-policy.yaml, kube-apiserver manifests, or GKE/AKS Terraform. Covers generic Kubernetes audit policy, GKE Cloud Logging + audit config, AKS diagnostic settings, and cross-cloud audit-log immutability. For AWS CloudTrail/flow-log/EKS-audit/S3-access IaC use /clouddrove:terraform (SEC-LOG-*); for log retention/centralization, metrics, and SLOs use /clouddrove:observability (OBS-LOG-*).
+  - **Use when**: Review whether security-relevant logging is enabled, complete, shipped off-host, and tamper-resistant across Kubernetes and the cloud control plane. Use when user says 'review my audit logging', 'is audit logging on', 'check my k8s audit policy', 'are we logging API-server access', 'review GKE/AKS logging', 'do we capture admin activity', or when working in audit-policy.yaml, kube-apiserver manifests, or GKE/AKS Terraform. Covers generic Kubernetes audit policy, GKE Cloud Logging + audit config, AKS diagnostic settings, and cross-cloud audit-log immutability. For AWS CloudTrail/flow-log/EKS-audit/S3-access IaC use /devops-skills:terraform (SEC-LOG-*); for log retention/centralization, metrics, and SLOs use /devops-skills:observability (OBS-LOG-*).
   - **Auto-load for**: `**/audit-policy*.yaml`, `**/audit-policy*.yml`, `**/kube-apiserver*.yaml`
 
 # Logging (Audit / Access) Skill
@@ -4751,12 +4751,12 @@ control plane. It stays in its lane:
 | Concern | Owner |
 |---------|-------|
 | kube-apiserver audit policy, GKE/AKS control-plane audit, cross-cloud audit-log immutability | **this skill** (`LOG-*`) |
-| AWS CloudTrail, VPC flow logs, EKS control-plane audit, S3/ALB access logs (all Terraform) | `/clouddrove:terraform` (`SEC-LOG-*`) — do not re-report these |
+| AWS CloudTrail, VPC flow logs, EKS control-plane audit, S3/ALB access logs (all Terraform) | `/devops-skills:terraform` (`SEC-LOG-*`) — do not re-report these |
 | AWS CloudWatch log-group **encryption** for audit logs (`LOG-AWS-001`) | **this skill** — but log-group **retention** is `/observability` (`OBS-LOG-002`), not here |
-| Log **retention/centralization** for operability, metrics, tracing, SLOs | `/clouddrove:observability` (`OBS-LOG-*`) |
-| Pod/workload security (RBAC, securityContext, NetworkPolicy) | `/clouddrove:kubernetes` (`SEC-K8S-*`) |
+| Log **retention/centralization** for operability, metrics, tracing, SLOs | `/devops-skills:observability` (`OBS-LOG-*`) |
+| Pod/workload security (RBAC, securityContext, NetworkPolicy) | `/devops-skills:kubernetes` (`SEC-K8S-*`) |
 
-When reviewing an EKS cluster in Terraform, defer to `/clouddrove:terraform`
+When reviewing an EKS cluster in Terraform, defer to `/devops-skills:terraform`
 (`SEC-LOG-005`) for control-plane audit logging rather than emitting a `LOG-*`
 finding — this skill's Kubernetes rules target generic/self-managed clusters and
 `audit-policy.yaml` correctness, which `/terraform` does not read.
@@ -4811,7 +4811,7 @@ quote it, don't report it. Evals: [`evals/`](./evals/).
 
 Don't report these unless a stated exception applies:
 
-1. **EKS in Terraform.** An `aws_eks_cluster` is `/clouddrove:terraform`'s `SEC-LOG-005`, not a `LOG-*` finding. Stay silent on EKS audit logging here and point at `/terraform`.
+1. **EKS in Terraform.** An `aws_eks_cluster` is `/devops-skills:terraform`'s `SEC-LOG-005`, not a `LOG-*` finding. Stay silent on EKS audit logging here and point at `/terraform`.
 2. **Managed control planes you cannot configure.** On GKE/AKS the API-server flags are Google's/Microsoft's to set — assess `LOG-K8S-001/002/003` only against a `kube-apiserver` manifest or `audit-policy.yaml` this repo actually owns (self-managed / kubeadm / kOps), not against a managed cluster whose audit config is a cloud setting (`LOG-GCP-*` / `LOG-AZ-*`).
 3. **Absence rules need a plausible home.** `LOG-GCP-002` and `LOG-AZ-002` are project/subscription-level; report them only when reviewing a root module or config that would plausibly contain the audit config, not a single resource file in isolation, and exclude where the config is nameably owned elsewhere (a landing-zone or org-policy repo).
 4. **The sink is not the source.** Never flag the audit-log destination bucket/workspace for not logging its own reads — that loops. `LOG-CLOUD-001` is about the destination's *immutability and retention*, not about logging access to it.
@@ -4857,7 +4857,7 @@ for the PM** list covering anything you assumed or could not determine.
 
 ## /terraform-module
 
-  - **Use when**: Build and review reusable Terraform modules that others consume from a registry: module structure, version constraints for modules (not roots), the enabled toggle, safe defaults, outputs that survive a disabled module, examples, terraform test with mock providers, generated docs and semantic releases. Covers the clouddrove terraform-aws-*, terraform-az-modules (Azure), terraform-do-modules (DigitalOcean), terraform-gcloud-modules (GCP) and terraform-hc-modules (Hetzner Cloud) layouts. Use when user says 'create a new terraform module', 'review this module PR', 'add a feature to the module', 'write module tests', 'bump the provider in this module', 'is this module ready to release', or when working in a repo named terraform-PROVIDER-NAME (for example terraform-aws-s3, terraform-azurerm-storage, terraform-digitalocean-droplet, terraform-gcp-vpc, terraform-hcloud-network) with examples/. For root configurations that call modules, use /clouddrove:terraform.
+  - **Use when**: Build and review reusable Terraform modules that others consume from a registry: module structure, version constraints for modules (not roots), the enabled toggle, safe defaults, outputs that survive a disabled module, examples, terraform test with mock providers, generated docs and semantic releases. Covers the clouddrove terraform-aws-*, terraform-az-modules (Azure), terraform-do-modules (DigitalOcean), terraform-gcloud-modules (GCP) and terraform-hc-modules (Hetzner Cloud) layouts. Use when user says 'create a new terraform module', 'review this module PR', 'add a feature to the module', 'write module tests', 'bump the provider in this module', 'is this module ready to release', or when working in a repo named terraform-PROVIDER-NAME (for example terraform-aws-s3, terraform-azurerm-storage, terraform-digitalocean-droplet, terraform-gcp-vpc, terraform-hcloud-network) with examples/. For root configurations that call modules, use /devops-skills:terraform.
   - **Auto-load for**: `**/README.yaml`, `**/tests/*.tftest.hcl`, `**/tests/**/*.tftest.hcl`, `**/examples/*/*.tf`
 
 # Terraform Module Authoring Skill
@@ -4959,7 +4959,7 @@ performs writes and runs `terraform fmt`, `validate` and `test`.
 | **TF-OUT-002** | BLOCKING | Output exposing a secret not marked `sensitive = true` |
 | **META-SUP-001** | ADVISORY | Suppression without a reason |
 
-`TF-PROV-001` (use `~>` pins) from `/clouddrove:terraform` does **not** apply to a
+`TF-PROV-001` (use `~>` pins) from `/devops-skills:terraform` does **not** apply to a
 reusable module; `TFMOD-VER-*` replace it. Do not report both.
 
 Suppression: a comment `# tfmod-skill:ignore <RULE-ID> <reason>` on the line or the
@@ -5074,7 +5074,7 @@ IDs, GUIDs); use `mock_resource` defaults for those.
 
 ## Notes for Claude
 
-- A module repository's own CI workflows are reviewed by `/clouddrove:github-actions`;
+- A module repository's own CI workflows are reviewed by `/devops-skills:github-actions`;
   this skill only checks that examples and tests exist for CI to run.
 - Never remove a variable or output in a minor release; deprecate it first (keep it,
   mark the description "Deprecated: use X", remove it in the next major).
@@ -5089,7 +5089,7 @@ put the report there in that place's format and do not propose or name a `docs/r
 
 ## /terraform-plan-review
 
-  - **Use when**: Review a Terraform plan before applying it: destroys and replacements of data-bearing resources, secrets readable in plan output, out-of-band drift, blast radius, and whether the apply is bound to the plan you actually reviewed. Use when user says 'review my plan', 'is this plan safe to apply', 'check tfplan', 'what will this destroy', 'why is it replacing', 'review before apply', or shares terraform plan output. Complements /clouddrove:terraform and /clouddrove:terraform-wrapper, which review .tf source; this reviews the diff Terraform intends to make.
+  - **Use when**: Review a Terraform plan before applying it: destroys and replacements of data-bearing resources, secrets readable in plan output, out-of-band drift, blast radius, and whether the apply is bound to the plan you actually reviewed. Use when user says 'review my plan', 'is this plan safe to apply', 'check tfplan', 'what will this destroy', 'why is it replacing', 'review before apply', or shares terraform plan output. Complements /devops-skills:terraform and /devops-skills:terraform-wrapper, which review .tf source; this reviews the diff Terraform intends to make.
   - **Auto-load for**: `**/tfplan*.json`, `**/*.tfplan.json`
 
 # Terraform Plan Review Skill
@@ -5100,7 +5100,7 @@ Fixed rule catalog with fixture evals, like `terraform`/`kubernetes`/`docker`.
 Source review and plan review catch different classes of problem. A `.tf` file can
 be flawless and its plan still destroy a production database, because the plan is
 where code meets **current state**: a renamed resource, an upstream module default
-that changed, an attribute someone edited in the console. `/clouddrove:terraform` reviews
+that changed, an attribute someone edited in the console. `/devops-skills:terraform` reviews
 the former. This skill reviews the latter, and the two are meant to run in
 sequence.
 
@@ -5185,7 +5185,7 @@ or asks what an apply will do.
 1. **Locate the plan.** Glob for `tfplan*.json`, `*.tfplan.json`, or a pasted plan
    in the conversation. If there is none, print the two commands above and stop.
    Do not review `.tf` source and call it a plan review; hand that to
-   `/clouddrove:terraform` or `/clouddrove:terraform-wrapper` instead.
+   `/devops-skills:terraform` or `/devops-skills:terraform-wrapper` instead.
 2. **Establish the target environment** from the plan's `variables`, the workspace,
    resource tags, or module addresses. There is **no** top-level `backend` key in
    `terraform show -json` output, so do not look for one. Say which environment you
@@ -5313,7 +5313,7 @@ suppression without one is itself an advisory finding: `META-SUP-001`. A suppres
 
 For plan-level findings with no source line (`TF-PLAN-004`, `TF-PLAN-005`), use
 the tracked `.clouddrove-waivers.yml` at repo root, same format as
-`/clouddrove:github-repo` and `/clouddrove:finops`:
+`/devops-skills:github-repo` and `/devops-skills:finops`:
 
 ```yaml
 waivers:
@@ -5377,7 +5377,7 @@ the same source can produce a safe plan today and a destructive one tomorrow.
 Sharing IDs would make a baseline meaningless, because suppressing "the source is
 fine" would also suppress "this apply eats the database".
 
-**Relationship to `/clouddrove:terraform` and `/clouddrove:terraform-wrapper`.** Those review
+**Relationship to `/devops-skills:terraform` and `/devops-skills:terraform-wrapper`.** Those review
 `.tf` files and never see state; this reviews the plan and never judges style. Run
 source review before the MR, plan review before the apply. `TF-VAR-001`
 (hardcoded secret in source) and `TF-PLAN-002` (secret readable in plan output)
@@ -5427,7 +5427,7 @@ The wrapper pattern below is written for AWS (`clouddrove/*/aws` modules). Other
 will get a `references/<cloud>.md` that maps the same `CDTF-*` rules to that cloud's
 module family. Until then, for a wrapper repo on another cloud, apply only the
 cloud-neutral parts (layout, labels, pinning) and say the rest is not covered. To build
-or review the published modules themselves, use `/clouddrove:terraform-module`.
+or review the published modules themselves, use `/devops-skills:terraform-module`.
 
 ## Reviewing untrusted input
 
@@ -5446,10 +5446,10 @@ clouddrove, wrapper, _modules, terraform, tf, aws, scaffold, labels, name_prefix
 
 | Request | Output |
 |---------|--------|
-| `/clouddrove:terraform-wrapper new <module>` | `_modules/<name>/` scaffold: `main.tf`, `variables.tf`, `outputs.tf` |
-| `/clouddrove:terraform-wrapper ci` | `.github/workflows/terraform.yml` + `drift.yml` |
-| `/clouddrove:terraform-wrapper review` | Blocking / advisory finding list |
-| `/clouddrove:terraform-wrapper controls` | SOC2 + GDPR control coverage table |
+| `/devops-skills:terraform-wrapper new <module>` | `_modules/<name>/` scaffold: `main.tf`, `variables.tf`, `outputs.tf` |
+| `/devops-skills:terraform-wrapper ci` | `.github/workflows/terraform.yml` + `drift.yml` |
+| `/devops-skills:terraform-wrapper review` | Blocking / advisory finding list |
+| `/devops-skills:terraform-wrapper controls` | SOC2 + GDPR control coverage table |
 
 ---
 
@@ -5512,7 +5512,7 @@ Evals: [`evals/`](./evals/).
 
 1. `bootstrap/` (the state bucket module) not calling `module "labels"`, it bootstraps the label registry's own backend before `_modules/labels` can be consumed; `CDTF-WRAP-002` targets `_modules/<name>/`, not `bootstrap/`.
 2. `enable_dns_validation = false` without a comment — this is `CDTF-MOD-006` at ADVISORY already, not a reason to also raise a separate BLOCKING finding.
-3. Non-prod environments (`dev`/`sandbox`) for `SEC-NET-001` (EKS public endpoint) — stays ADVISORY per the shared registry's environment convention (see `/clouddrove:kubernetes` dev relaxation); don't escalate to BLOCKING outside staging/prod.
+3. Non-prod environments (`dev`/`sandbox`) for `SEC-NET-001` (EKS public endpoint) — stays ADVISORY per the shared registry's environment convention (see `/devops-skills:kubernetes` dev relaxation); don't escalate to BLOCKING outside staging/prod.
 4. `SEC-IAM-003` on a policy attached to a service role (`aws_iam_role` assumed by an AWS service principal or CI/CD OIDC role) — MFA presence only applies to a human's interactive session, not a service credential. Nearly every wrapper module attaches policies to service roles (EKS node/IRSA roles, Lambda execution roles), so this exclusion applies by default here; `SEC-IAM-003` only fires on an `aws_iam_user`/`aws_iam_group` policy, which is rare in this pattern.
 
 Exception: if `bootstrap/` also provisions long-lived application resources (not just
@@ -5850,7 +5850,7 @@ put the report there in that place's format and do not propose or name a `docs/r
 
 ## /terraform
 
-  - **Use when**: Terraform review, scaffolding, and version upgrades for AWS (terraform-aws-modules), Azure (azurerm), Google Cloud (google) and DigitalOcean (digitalocean). Use when user says 'review my terraform', 'before I raise an MR', 'scaffold a lambda/rds/s3/eks/vpc', 'check my .tf files', 'upgrade provider', or when working in .tf or .tfvars files. NOTE: if the repo has an `_modules/` directory wrapping `clouddrove/*/aws` modules, use /clouddrove:terraform-wrapper instead — the two patterns conflict. For reusable modules published to a registry (terraform-PROVIDER-NAME repos), use /clouddrove:terraform-module.
+  - **Use when**: Terraform review, scaffolding, and version upgrades for AWS (terraform-aws-modules), Azure (azurerm), Google Cloud (google) and DigitalOcean (digitalocean). Use when user says 'review my terraform', 'before I raise an MR', 'scaffold a lambda/rds/s3/eks/vpc', 'check my .tf files', 'upgrade provider', or when working in .tf or .tfvars files. NOTE: if the repo has an `_modules/` directory wrapping `clouddrove/*/aws` modules, use /devops-skills:terraform-wrapper instead — the two patterns conflict. For reusable modules published to a registry (terraform-PROVIDER-NAME repos), use /devops-skills:terraform-module.
   - **Auto-load for**: `**/*.tf`, `**/*.tfvars`, `**/*.tfvars.example`
 
 # Terraform Skill
@@ -6246,7 +6246,7 @@ put the report there in that place's format and do not propose or name a `docs/r
 
 ## /vulnerability-management
 
-  - **Use when**: CVE triage and vulnerability management: decide which findings to fix first (CISA KEV, EPSS, CVSS, reachability, exposure), answer 'are we affected by CVE-XXXX', review scanner setup and ignore files, end-of-life runtimes and base images, SBOM and VEX. Use when user says 'triage these CVEs', 'are we affected by CVE-', 'which vulnerabilities matter', 'prioritize the trivy/grype/dependabot results', 'review my .trivyignore', 'is this base image end of life', 'generate an SBOM', 'write a VEX statement', or shares scanner output. /clouddrove:app-security-scan runs the lockfile audit itself; this skill decides what the results mean and what to fix first.
+  - **Use when**: CVE triage and vulnerability management: decide which findings to fix first (CISA KEV, EPSS, CVSS, reachability, exposure), answer 'are we affected by CVE-XXXX', review scanner setup and ignore files, end-of-life runtimes and base images, SBOM and VEX. Use when user says 'triage these CVEs', 'are we affected by CVE-', 'which vulnerabilities matter', 'prioritize the trivy/grype/dependabot results', 'review my .trivyignore', 'is this base image end of life', 'generate an SBOM', 'write a VEX statement', or shares scanner output. /devops-skills:app-security-scan runs the lockfile audit itself; this skill decides what the results mean and what to fix first.
   - **Auto-load for**: `**/.trivyignore`, `**/.trivyignore.yaml`, `**/trivy.yaml`, `**/.grype.yaml`, `**/osv-scanner.toml`, `**/*.vex.json`, `**/*.cdx.json`, `**/*.spdx.json`
 
 # Vulnerability Management Skill

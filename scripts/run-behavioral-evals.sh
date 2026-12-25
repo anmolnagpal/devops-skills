@@ -47,16 +47,16 @@ command -v claude >/dev/null 2>&1 || { echo "FAIL: 'claude' CLI not found on PAT
 # added in 1.4.0 while appearing to pass.
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 want="$(python3 -c "import json;print(json.load(open('$REPO_ROOT/.claude-plugin/plugin.json'))['version'])" 2>/dev/null || echo '')"
-have="$(claude plugin list 2>/dev/null | awk '/clouddrove@devops-skills/{f=1;next} f&&/Version:/{print $2;exit}')"
+have="$(claude plugin list 2>/dev/null | awk '/devops-skills@devops-skills/{f=1;next} f&&/Version:/{print $2;exit}')"
 if [ -z "$have" ]; then
-  echo "FAIL: the clouddrove plugin is not installed, so 'claude -p' cannot load any skill." >&2
-  echo "      Install it:  claude plugin install clouddrove@devops-skills" >&2
+  echo "FAIL: the devops-skills plugin is not installed, so 'claude -p' cannot load any skill." >&2
+  echo "      Install it:  claude plugin install devops-skills@devops-skills" >&2
   exit 3
 fi
 if [ -n "$want" ] && [ "$have" != "$want" ]; then
   echo "FAIL: installed plugin is $have but this tree is $want." >&2
   echo "      Testing a stale install would report results for code that is not here." >&2
-  echo "      Update it:  claude plugin marketplace update devops-skills && claude plugin update clouddrove@devops-skills" >&2
+  echo "      Update it:  claude plugin marketplace update devops-skills && claude plugin update devops-skills@devops-skills" >&2
   exit 3
 fi
 # A matching version is necessary but not sufficient. `claude plugin update` is a
@@ -67,7 +67,7 @@ fi
 # reported the fixes as failures. A version field cannot see this; a content hash
 # can.
 tree_root="$REPO_ROOT"
-inst_root="$(ls -d "$HOME"/.claude/plugins/cache/*/clouddrove/"$have" 2>/dev/null | head -1)"
+inst_root="$(ls -d "$HOME"/.claude/plugins/cache/*/devops-skills/"$have" 2>/dev/null | head -1)"
 if [ -z "$inst_root" ] || [ ! -d "$inst_root/skills" ]; then
   echo "harness: plugin $have matches the working tree by version; could not locate the" >&2
   echo "         installed copy on disk to compare content, so proceeding unverified." >&2
@@ -92,8 +92,8 @@ PYEOF
     echo "FAIL: installed plugin is version $have, same as this tree, but its skill" >&2
     echo "      bodies differ (tree $want_hash, installed $have_hash)." >&2
     echo "      'claude plugin update' will not fix this: it compares versions, and they match." >&2
-    echo "      Force it:  claude plugin uninstall clouddrove@devops-skills \\" >&2
-    echo "                 && claude plugin install clouddrove@devops-skills" >&2
+    echo "      Force it:  claude plugin uninstall devops-skills@devops-skills \\" >&2
+    echo "                 && claude plugin install devops-skills@devops-skills" >&2
     exit 3
   fi
   echo "harness: plugin $have matches the working tree, content hash $want_hash, skills under test are this repo's."
@@ -263,7 +263,7 @@ for skill in "${SKILLS[@]}"; do
     # a real REVIEW pass reads every relevant file in a directory — avoids
     # guessing which single file is "the" fixture when a case legitimately
     # ships more than one (e.g. Dockerfile + .dockerignore).
-    output="$(cd "$work" && claude -p "Use the /clouddrove:$skill skill in review mode on every file in this directory except expected.txt. Print every finding's rule ID, one per line, and nothing else. If there are no findings, print nothing." 2>&1 || true)"
+    output="$(cd "$work" && claude -p "Use the /devops-skills:$skill skill in review mode on every file in this directory except expected.txt. Print every finding's rule ID, one per line, and nothing else. If there are no findings, print nothing." 2>&1 || true)"
 
     # Constrain to this skill's own known rule IDs, not any ID-shaped token —
     # a stray CVE-2024-12345 or similar in the model's commentary must not

@@ -96,7 +96,7 @@ jobs:
           # by version and by content hash, so install from this checkout rather
           # than from the published marketplace.
           claude plugin marketplace add "$GITHUB_WORKSPACE"
-          claude plugin install clouddrove@devops-skills
+          claude plugin install devops-skills@devops-skills
           claude plugin list
 
       - name: Fixtures
