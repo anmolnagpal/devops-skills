@@ -98,6 +98,7 @@ def main():
         "Findings carry stable rule IDs and are split into blocking and advisory.")
     manifest["author"] = {"name": manifest["author"]["name"], "url": "https://github.com/anmolnagpal"}
     manifest["keywords"] = [k for k in manifest["keywords"] if k != "finops"]
+    manifest["privacyPolicyUrl"] = f"{URL}/blob/claude-directory/PRIVACY.md"
     (out / ".claude-plugin").mkdir()
     (out / ".claude-plugin/plugin.json").write_text(json.dumps(manifest, indent=2) + "\n")
     shutil.copy(REPO / "LICENSE", out / "LICENSE")
@@ -135,6 +136,18 @@ This edition is Markdown instructions only. It has no hooks, scripts or MCP serv
 The [full version]({URL}) adds {len(dropped)} more skills ({', '.join(sorted(dropped))}), a safety hook that blocks destructive commands, automatic activation by file type, and Cursor and Codex support. Report issues there.
 
 MIT licensed.
+""", encoding="utf-8")
+
+    (out / "PRIVACY.md").write_text(f"""# Privacy policy
+
+This policy covers the DevOps Skills plugin listed in Anthropic's plugin directory.
+
+- The plugin is a set of Markdown instructions. It has no hooks, scripts, MCP servers or analytics.
+- It does not collect, send, store or share any data, and its author receives nothing from your use of it.
+- When you use a skill, Claude reads the files needed for your request. Anthropic handles that content under its own privacy policy and your settings.
+- A skill may suggest a command, such as a scanner or a read-only cloud command. Claude asks you before it runs one, unless you have already allowed it. Those tools follow their own policies.
+
+Questions: open an issue at {URL}/issues.
 """, encoding="utf-8")
 
     size = sum(p.stat().st_size for p in out.rglob("*") if p.is_file() and p.suffix != ".png")
