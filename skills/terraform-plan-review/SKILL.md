@@ -3,10 +3,10 @@ name: terraform-plan-review
 description: "Review a Terraform plan before applying it: destroys and replacements of data-bearing resources, secrets readable in plan output, out-of-band drift, blast radius, and whether the apply is bound to the plan you actually reviewed. Use when user says 'review my plan', 'is this plan safe to apply', 'check tfplan', 'what will this destroy', 'why is it replacing', 'review before apply', or shares terraform plan output. Complements /devops-skills:terraform and /devops-skills:terraform-wrapper, which review .tf source; this reviews the diff Terraform intends to make."
 safety: read-only
 metadata:
-  version: 0.2.0
+  version: 0.3.0
   author: Anmol Nagpal
   category: devops
-  updated: 2026-12-22
+  updated: 2027-01-01
 frameworks:
   mitre_attack:
     - T1485
@@ -95,6 +95,9 @@ terraform plan, tfplan, plan review, terraform show json, resource_changes, appl
    reads as an update in the summary line, and takes the data with it.
 2. **Read the plan, not the summary.** `3 to add, 1 to change, 1 to destroy` tells
    you nothing about *which* one. The finding lives in `resource_changes[]`.
+   Count resources from their addresses there, not from a module's inputs: an
+   upstream module creates resources its caller never lists. Example: a
+   `key_names` list of 8 is not 8 KMS keys when the EKS module adds its own.
 3. **A plan is only a promise if it is the artifact you apply.** `terraform apply`
    with no plan file re-plans against whatever state exists at that moment. What
    was reviewed and what runs can differ.

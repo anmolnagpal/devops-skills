@@ -1612,7 +1612,7 @@ github, actions, workflow, workflows, ci, cd, gha, github-actions, oidc, openid,
 When an input is novel and no specific rule below matches, fall back to these:
 
 1. **Least privilege by default** — start every workflow at `permissions: contents: read`; escalate per-job to only what's needed.
-2. **Immutable supply chain** — pin actions to a 40-char SHA, never a mutable tag. Tools a step fetches at run time get an exact version too (`npx -p @commitlint/cli@19.8.1`, not `@19`), the same one in CI, local hooks and task runners, bumped together.
+2. **Immutable supply chain** — pin actions to a 40-char SHA, never a mutable tag. Tools a step fetches at run time get an exact version too (`npx -p @commitlint/cli@19.8.1`, not `@19`), the same one in CI, local hooks and task runners, bumped together. Two workflows that run a tool on the same code take the same version: a drift job on a root uses the Terraform wrapper version the plan and apply job uses, read from that workflow on `main`.
 3. **No long-lived cloud keys** — federate to AWS/GCP with OIDC; static keys in secrets are a standing breach.
 4. **Untrusted input is hostile** — never interpolate `github.event.*` into a shell; never check out PR head with elevated permissions. Values read from repo files or API responses are input too: check an id against a strict pattern before it goes into an API path or URL, and keep a test case for a crafted one (`id_1/../../other`, `id_1&x=y`).
 5. **Gate what ships.** Production deploys go through a protected `environment` with reviewers. Where the plan cannot have reviewers, say so and use the strongest gate left (CICD-FLOW-005); never describe a gate that does not exist.
@@ -2225,7 +2225,9 @@ Notes:
   - It passes a short allowlist of paths, never "everything minus a denylist": a denylist misses the next file that matters. Example: `*.md` minus a denylist also passes `CLAUDE.local.md` and a module README that a plan workflow reads.
   - It matches paths the way CODEOWNERS does, with a test for it. In `fnmatch` and many glob libraries `*` crosses `/`; in CODEOWNERS it does not.
   - Compare the allowlist and CODEOWNERS both ways on every tracked file: an allowed path needs no owner review, and a file the approver refuses keeps an owner, also inside an allowed folder. Change both in one PR, with one self-test case per path.
-  - Change records (worklogs, changelog fragments, audit evidence) pass only when the PR adds them. Read each file's `status` from the API, refuse `modified`, `removed` and `renamed`, and test each status; otherwise a reviewed record can be rewritten with no person approving.
+  - Change records (worklogs, changelog fragments, audit evidence) pass only when the PR adds them. Read each file's `status` from the API, refuse `modified`, `removed` and `renamed`, and test each status; otherwise a reviewed record can be rewritten with no person approving. An append-only record such as `CHANGELOG.md` passes only when the PR deletes no line. CODEOWNERS cannot tell an added file from an edit, so when you take such a path off CODEOWNERS, give each file already there its own owner line below the ownerless pattern.
+  - A file with no `patch` in the files API goes to a person, renames included. The API shows a binary rewrite as `+0 -0` with no `patch`, and a renamed binary with new content the same way, so a rule that reads line counts or the patch fails closed when the patch is missing.
+  - A file named after the PR passes only for that PR: compare the number in `lessons/pr-<N>.md` with the PR number in code, and test both a match and another number.
   - It trusts only a signal the PR author cannot write: a review state, check run or commit status from an identity the author does not share. A comment is not one: anyone with write access can edit or delete other people's comments, and agents often share one login. Test a forged, an edited and a deleted verdict, and fail closed while that identity is not set.
   - Adding or changing an approver changes change control: update the change-management policy and evidence docs in the same PR, and record the decision in an ADR.
 
@@ -5168,6 +5170,9 @@ terraform plan, tfplan, plan review, terraform show json, resource_changes, appl
    reads as an update in the summary line, and takes the data with it.
 2. **Read the plan, not the summary.** `3 to add, 1 to change, 1 to destroy` tells
    you nothing about *which* one. The finding lives in `resource_changes[]`.
+   Count resources from their addresses there, not from a module's inputs: an
+   upstream module creates resources its caller never lists. Example: a
+   `key_names` list of 8 is not 8 KMS keys when the EKS module adds its own.
 3. **A plan is only a promise if it is the artifact you apply.** `terraform apply`
    with no plan file re-plans against whatever state exists at that moment. What
    was reviewed and what runs can differ.

@@ -3,10 +3,10 @@ name: github-actions
 description: "GitHub Actions workflow review, scaffolding, and security hardening. Use when user says 'review my workflow', 'check my actions', 'scaffold a workflow', 'is my CI correct', 'pin actions', 'OIDC to AWS', 'OIDC to Azure', or when working in .github/workflows/*.yml files."
 safety: read-only
 metadata:
-  version: 0.9.0
+  version: 0.10.0
   author: Anmol Nagpal
   category: devops
-  updated: 2026-12-25
+  updated: 2027-01-01
 frameworks:
   mitre_attack:
     - T1195.002
@@ -70,7 +70,7 @@ github, actions, workflow, workflows, ci, cd, gha, github-actions, oidc, openid,
 When an input is novel and no specific rule below matches, fall back to these:
 
 1. **Least privilege by default** — start every workflow at `permissions: contents: read`; escalate per-job to only what's needed.
-2. **Immutable supply chain** — pin actions to a 40-char SHA, never a mutable tag. Tools a step fetches at run time get an exact version too (`npx -p @commitlint/cli@19.8.1`, not `@19`), the same one in CI, local hooks and task runners, bumped together.
+2. **Immutable supply chain** — pin actions to a 40-char SHA, never a mutable tag. Tools a step fetches at run time get an exact version too (`npx -p @commitlint/cli@19.8.1`, not `@19`), the same one in CI, local hooks and task runners, bumped together. Two workflows that run a tool on the same code take the same version: a drift job on a root uses the Terraform wrapper version the plan and apply job uses, read from that workflow on `main`.
 3. **No long-lived cloud keys** — federate to AWS/GCP with OIDC; static keys in secrets are a standing breach.
 4. **Untrusted input is hostile** — never interpolate `github.event.*` into a shell; never check out PR head with elevated permissions. Values read from repo files or API responses are input too: check an id against a strict pattern before it goes into an API path or URL, and keep a test case for a crafted one (`id_1/../../other`, `id_1&x=y`).
 5. **Gate what ships.** Production deploys go through a protected `environment` with reviewers. Where the plan cannot have reviewers, say so and use the strongest gate left (CICD-FLOW-005); never describe a gate that does not exist.

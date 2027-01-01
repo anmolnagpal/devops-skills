@@ -59,6 +59,29 @@ https://evil.example?@github.com/x
 https://github.com%2eevil.example/x
 ```
 
+## Regex and Hand-Written Parsers in Checks
+A validator or gate that matches text with a regex, or stands in for a real parser,
+fails one case per review round unless it is tested against the real thing first:
+1. Diff-test against the reference parser (`yaml.safe_load`, a semver library, a URL
+   parser) on a generated set of inputs before the first review. Every disagreement is
+   a bypass or a false failure.
+2. A version part that goes into `int()` refuses leading zeros (`0|[1-9][0-9]*`), or
+   `v1.2.09` counts as a higher patch than `v1.2.8`.
+3. Catastrophic backtracking (CWE-1333): bound every repeat that can restart at a later
+   position (`{0,8}`, not `*`), and anchor optional prefixes to a word start. Time a long
+   input in the self-test for every such repeat, not only the one a review reported,
+   before a comment claims linear time.
+4. In a Python f-string, a quantifier needs doubled braces: `f"x{{0,8}}"`. `f"x{0,8}"`
+   becomes the text `x(0, 8)`.
+5. State the limit as the forms the code checks, and leave other forms to a person.
+
+```python
+# UNSAFE: optional path can start at any "/", and the option group repeats without a bound
+SHELL = re.compile(r"(?:/\S*/)?(?:sudo(?:\s+-\w+)*\s+)?(?:ba|z)?sh\b")
+# SAFE: anchored, bounded, and timed on a 100k-character line in the self-test
+SHELL = re.compile(r"(?<!\S)(?:/[\w./-]{1,64}/)?(?:sudo(?:\s+-\w+){0,8}\s+)?(?:ba|z)?sh\b")
+```
+
 ## Password Storage
 ```python
 # UNSAFE
