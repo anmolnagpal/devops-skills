@@ -136,7 +136,10 @@ seeing the values.
    mount it. `sync-wave: 0` for the SecretStore and ExternalSecret, `1` for the
    Deployment, or the first sync fails on a missing Secret and looks like a flake.
 6. **Check for a rotation path.** If rotating a credential requires a commit, a review,
-   and a sync, expect that it has never happened. Ask when it last did.
+   and a sync, expect that it has never happened. Ask when it last did. A rotation
+   step that writes a secret with a CLI must not print it: check the command's default
+   output before writing that it prints nothing. Example: `az keyvault secret set`
+   prints the whole secret bundle, value included, unless given `-o none`.
 
 ## What not to accept
 

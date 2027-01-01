@@ -6,6 +6,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Field lessons, as principles and notes (no new rule IDs): `github-repo` auto-approvers
+  pass an append-only record only with no deleted line, keep an owner on records already
+  under an ownerless path, send every file with no `patch` to a person, and check the PR
+  number in a file named after the PR; `github-actions` keeps one tool version across
+  workflows that run on the same code; `terraform-plan-review` counts resources from plan
+  addresses; `gitops` secret rotation steps check a CLI's default output; `owasp` adds
+  regex and hand-written parser checks (diff-test, leading zeros, backtracking bounds).
+
 ## [3.0.1] - 2026-12-25
 
 ### Added

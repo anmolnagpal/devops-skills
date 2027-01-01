@@ -181,8 +181,8 @@
       "description": "GitHub Actions workflow review, scaffolding, and security hardening. Use when user says 'review my workflow', 'check my actions', 'scaffold a workflow', 'is my CI correct', 'pin actions', 'OIDC to AWS', 'OIDC to Azure', or when working in .github/workflows/*.yml files.",
       "safety": "read-only",
       "category": "devops",
-      "version": "0.9.0",
-      "updated": "2026-12-25",
+      "version": "0.10.0",
+      "updated": "2027-01-01",
       "paths": [
         "**/.github/workflows/*.yml",
         "**/.github/workflows/*.yaml",
@@ -216,8 +216,8 @@
       "description": "GitHub repository operations: PRs, issues, releases, branch protection, CODEOWNERS, Dependabot, and repo settings audits. Use when user says 'review my PR', 'create a release', 'cut a release', 'tag a release', 'set up branch protection', 'add CODEOWNERS', 'audit repo settings', 'is Dependabot configured', or asks about GitHub repo configuration. Repo settings and metadata, not workflow files; /devops-skills:github-actions owns .github/workflows. For GitLab projects use /devops-skills:gitlab-repo.",
       "safety": "runs-commands",
       "category": "devops",
-      "version": "0.9.0",
-      "updated": "2026-12-25",
+      "version": "0.10.0",
+      "updated": "2027-01-01",
       "paths": [
         "**/.github/CODEOWNERS",
         "**/CODEOWNERS",
@@ -336,8 +336,8 @@
       "description": "Argo CD and Flux review and scaffolding: mutable source refs, AppProject wildcard grants, unguarded auto-prune, sync waves and dependency ordering, selfHeal drift enforcement, and per-environment separation. Use when user says 'review my argocd', 'review my Application', 'check my flux config', 'set up gitops', 'why did argo delete my resources', 'app of apps', 'review my Kustomization', or when working in argocd/, flux-system/, AppProject, ApplicationSet, or Flux GitRepository/Kustomization/HelmRelease manifests.",
       "safety": "read-only",
       "category": "devops",
-      "version": "0.2.0",
-      "updated": "2026-12-22",
+      "version": "0.3.0",
+      "updated": "2027-01-01",
       "paths": [
         "**/argocd/**/*.yaml",
         "**/flux-system/**/*.yaml",
@@ -477,8 +477,8 @@
       "description": "Security review requiring judgment about exploitability: injection and input handling, authentication and session management, authorization, secret storage and cryptography, and Agentic AI risks, against OWASP Top 10:2025 and ASVS 5.0. Use when user says 'review for security', 'is this secure', 'review this endpoint for injection', 'check for SQL injection or XSS', 'review auth/authorization', 'how are we storing secrets', 'check how we store secrets in this service', 'is this crypto correct', or when writing cryptography, session management, or AI agent code. Judges reachability and impact in this codebase; /devops-skills:app-security-scan owns the deterministic checks a tool can answer (lockfile CVEs, missing headers, wildcard CORS).",
       "safety": "read-only",
       "category": "devops",
-      "version": "1.5.1",
-      "updated": "2026-12-22",
+      "version": "1.6.0",
+      "updated": "2027-01-01",
       "paths": [],
       "allowed_tools": [
         "Glob",
@@ -618,8 +618,8 @@
       "description": "Review a Terraform plan before applying it: destroys and replacements of data-bearing resources, secrets readable in plan output, out-of-band drift, blast radius, and whether the apply is bound to the plan you actually reviewed. Use when user says 'review my plan', 'is this plan safe to apply', 'check tfplan', 'what will this destroy', 'why is it replacing', 'review before apply', or shares terraform plan output. Complements /devops-skills:terraform and /devops-skills:terraform-wrapper, which review .tf source; this reviews the diff Terraform intends to make.",
       "safety": "read-only",
       "category": "devops",
-      "version": "0.2.0",
-      "updated": "2026-12-22",
+      "version": "0.3.0",
+      "updated": "2027-01-01",
       "paths": [
         "**/tfplan*.json",
         "**/*.tfplan.json"

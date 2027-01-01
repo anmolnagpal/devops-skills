@@ -3,10 +3,10 @@ name: github-repo
 description: "GitHub repository operations: PRs, issues, releases, branch protection, CODEOWNERS, Dependabot, and repo settings audits. Use when user says 'review my PR', 'create a release', 'cut a release', 'tag a release', 'set up branch protection', 'add CODEOWNERS', 'audit repo settings', 'is Dependabot configured', or asks about GitHub repo configuration. Repo settings and metadata, not workflow files; /devops-skills:github-actions owns .github/workflows. For GitLab projects use /devops-skills:gitlab-repo."
 safety: runs-commands
 metadata:
-  version: 0.9.0
+  version: 0.10.0
   author: Anmol Nagpal
   category: devops
-  updated: 2026-12-25
+  updated: 2027-01-01
 frameworks:
   mitre_attack:
     - T1195
@@ -272,7 +272,9 @@ Notes:
   - It passes a short allowlist of paths, never "everything minus a denylist": a denylist misses the next file that matters. Example: `*.md` minus a denylist also passes `CLAUDE.local.md` and a module README that a plan workflow reads.
   - It matches paths the way CODEOWNERS does, with a test for it. In `fnmatch` and many glob libraries `*` crosses `/`; in CODEOWNERS it does not.
   - Compare the allowlist and CODEOWNERS both ways on every tracked file: an allowed path needs no owner review, and a file the approver refuses keeps an owner, also inside an allowed folder. Change both in one PR, with one self-test case per path.
-  - Change records (worklogs, changelog fragments, audit evidence) pass only when the PR adds them. Read each file's `status` from the API, refuse `modified`, `removed` and `renamed`, and test each status; otherwise a reviewed record can be rewritten with no person approving.
+  - Change records (worklogs, changelog fragments, audit evidence) pass only when the PR adds them. Read each file's `status` from the API, refuse `modified`, `removed` and `renamed`, and test each status; otherwise a reviewed record can be rewritten with no person approving. An append-only record such as `CHANGELOG.md` passes only when the PR deletes no line. CODEOWNERS cannot tell an added file from an edit, so when you take such a path off CODEOWNERS, give each file already there its own owner line below the ownerless pattern.
+  - A file with no `patch` in the files API goes to a person, renames included. The API shows a binary rewrite as `+0 -0` with no `patch`, and a renamed binary with new content the same way, so a rule that reads line counts or the patch fails closed when the patch is missing.
+  - A file named after the PR passes only for that PR: compare the number in `lessons/pr-<N>.md` with the PR number in code, and test both a match and another number.
   - It trusts only a signal the PR author cannot write: a review state, check run or commit status from an identity the author does not share. A comment is not one: anyone with write access can edit or delete other people's comments, and agents often share one login. Test a forged, an edited and a deleted verdict, and fail closed while that identity is not set.
   - Adding or changing an approver changes change control: update the change-management policy and evidence docs in the same PR, and record the decision in an ADR.
 
